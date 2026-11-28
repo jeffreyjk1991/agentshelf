@@ -157,3 +157,10 @@ test('growth pages retain all catalog entries and record only known referral cha
 });
 
 test('newsletter is a single-step subscription with visible consent notice',()=>{for(const file of ['index.html','blog.html','newsletter.html']){const html=read(file);const form=html.match(/<form class="weekly-form"[\s\S]*?<\/form>/)?.[0];assert.ok(form,file);assert.ok(form.includes('By subscribing, you agree'));assert.ok(!form.includes('type="checkbox"'));assert.ok(!form.includes('Confirm by email'));}});
+
+test('priority discovery links and complete organization metadata are present',()=>{
+ for(const route of ['index','make-agent','open-source','blog']){const h=read(route+'.html');assert.ok(h.includes('href="/ai-agent-directory"'),route);assert.ok(h.includes('href="/ai-marketplace-platforms"'),route);}
+ for(const route of ['blog/ai-agent-for-job-search','automations/flight-price-watcher','agents/professional-headshot-maker']){const h=read(route+'.html');if(indexed){assert.ok(h.includes('/assets/icon-512.png'));assert.ok(h.includes('"position":3'));}}
+ const h=read('blog/ai-agent-for-job-search.html');if(indexed)assert.ok(h.includes('"image":["https://www.aibin.me/assets/social-card.png"]'));
+ assert.ok(read('index.html').match(/<meta name="description" content="([^"]+)"/)[1].length<=160);
+});
