@@ -241,6 +241,11 @@
       "source": "/newsletter.html",
       "destination": "/newsletter",
       "permanent": true
+    },
+    {
+      "source": "/personal-ai.html",
+      "destination": "/personal-ai",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -403,6 +408,10 @@
     {
       "source": "/newsletter",
       "destination": "/newsletter.html"
+    },
+    {
+      "source": "/personal-ai",
+      "destination": "/personal-ai.html"
     }
   ]
 }
