@@ -25,7 +25,7 @@ export function marketplaceMetadata(url,title,description,count){
   '/agent-packs':['Free AI Prompt Marketplace — 24 Reusable Prompt Templates | AIBin','Explore four free prompt packs for careers, creators, planning and work. Download reusable AI instructions and customize them in ChatGPT, Claude or Gemini.'],
   '/creators':['AI Creator Marketplace — Discover & Share AI Agents | AIBin','Discover reviewed AI agent contributions and public creator collections. Share your original assistant instructions or supported link on AIBin; free submissions, no payouts.'],
   '/community':['Submit an AI Agent — Free AI Marketplace for Creators | AIBin','Publish your original AI instructions or supported public agent link for review. Choose a category, public username and preferred AI chat. No listing fee or creator payments.'],
-  '/developers':['Open-Source AI Agent Marketplace — GitHub & Developer Guide | AIBin','Explore AIBin’s public GitHub code, free downloadable Python workflows, MIT-licensed starters and read-only JSON catalogs. Learn how to run locally.']
+  '/developers':['Open-Source AI Agent Marketplace & Developer Hub | AIBin','Explore AI automation patterns, public GitHub repositories, agent frameworks, MCP, RAG and downloadable Python workflows. Build and test your own agents.']
  };
  return overrides[url]||[title,description];
 }
