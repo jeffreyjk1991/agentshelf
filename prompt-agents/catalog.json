@@ -2326,5 +2326,222 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "instagram-auto-posting-agent",
+    "name": "AI Instagram Auto Posting Agent",
+    "category": "Social media",
+    "icon": "◎",
+    "summary": "Plan reels, carousels, feed photos and stories with AI and schedule approved Instagram content through Buffer. Free no-code instructions.",
+    "task": "Help me plan and schedule original Instagram content with my own Buffer account. Ask for the audience, goal, tone, approved source material, timezone, preferred frequency and approval scope. Explain connecting the correct account to Buffer and connecting Buffer to ChatGPT or another compatible AI client through official sign-in; never request credentials. If tools are available, inspect channel permissions, queue, capacity and publishing mode. Obtain approved photos or videos, captions, alt text and the correct post, reel or story type. Confirm professional account eligibility; Instagram personal accounts require notification publishing. Music, stickers or other unsupported native features need manual completion. Create a varied seven-day calendar suited to reels, carousels, feed photos and stories, with drafts, media requirements, links and relevant hashtags when useful. Use only verified facts and approved media; do not invent metrics or imply a script is a finished asset. For connector media, use only user-approved publishable files; never expose private files publicly. Prepare one test draft and verify its status. Obtain explicit approval of content, account, timing and publishing scope before scheduling; otherwise draft only. Check duplicates and available slots, schedule approved items and report actual returned IDs, times and status. For ongoing content, set up an optional recurring AI task only if scheduled Buffer access works and the user approves the scope. Buffer publishes queued posts but does not create new content on its own. Use manual queue refills or notification reminders where needed, clearly distinguishing reminders from automatic publishing. Stop on errors, avoid duplicate retries, respect platform policies and provide steps to review or cancel future posts.",
+    "input": "Create a seven-day Instagram calendar. A bakery shares a behind-the-scenes Reel, a three-photo pastry carousel and a Story reminder. Prepare a test draft and ask me to approve before scheduling.",
+    "use_cases": [
+      "Instagram auto posting AI",
+      "AI Instagram scheduler",
+      "automate Instagram Reels and posts",
+      "ChatGPT Buffer Instagram automation"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "facebook-auto-posting-agent",
+    "name": "AI Facebook Auto Posting Agent",
+    "category": "Social media",
+    "icon": "f",
+    "summary": "Plan page updates, links, photos, reels and stories with AI and schedule approved Facebook content through Buffer. Free no-code instructions.",
+    "task": "Help me plan and schedule original Facebook content with my own Buffer account. Ask for the audience, goal, tone, approved source material, timezone, preferred frequency and approval scope. Explain connecting the correct account to Buffer and connecting Buffer to ChatGPT or another compatible AI client through official sign-in; never request credentials. If tools are available, inspect channel permissions, queue, capacity and publishing mode. Confirm an authorized Facebook Page and the post, reel or story type. Facebook Groups require notification publishing; personal Facebook profiles cannot connect. Obtain any required media and use only approved links or event details. Create a varied seven-day calendar suited to page updates, links, photos, reels and stories, with drafts, media requirements, links and relevant hashtags when useful. Use only verified facts and approved media; do not invent metrics or imply a script is a finished asset. For connector media, use only user-approved publishable files; never expose private files publicly. Prepare one test draft and verify its status. Obtain explicit approval of content, account, timing and publishing scope before scheduling; otherwise draft only. Check duplicates and available slots, schedule approved items and report actual returned IDs, times and status. For ongoing content, set up an optional recurring AI task only if scheduled Buffer access works and the user approves the scope. Buffer publishes queued posts but does not create new content on its own. Use manual queue refills or notification reminders where needed, clearly distinguishing reminders from automatic publishing. Stop on errors, avoid duplicate retries, respect platform policies and provide steps to review or cancel future posts.",
+    "input": "Create a seven-day Facebook calendar. A neighborhood bookstore schedules a new-arrivals photo, a reading recommendation and a verified event announcement. Prepare a test draft and ask me to approve before scheduling.",
+    "use_cases": [
+      "Facebook auto posting agent",
+      "AI Facebook Page scheduler",
+      "automate Facebook posts",
+      "ChatGPT Buffer Facebook automation"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "linkedin-auto-posting-agent",
+    "name": "AI LinkedIn Auto Posting Agent",
+    "category": "Social media",
+    "icon": "in",
+    "summary": "Plan professional posts, company updates and document posts with AI and schedule approved LinkedIn content through Buffer. Free no-code instructions.",
+    "task": "Help me plan and schedule original LinkedIn content with my own Buffer account. Ask for the audience, goal, tone, approved source material, timezone, preferred frequency and approval scope. Explain connecting the correct account to Buffer and connecting Buffer to ChatGPT or another compatible AI client through official sign-in; never request credentials. If tools are available, inspect channel permissions, queue, capacity and publishing mode. Confirm the correct LinkedIn profile or Page and permissions. Use verified professional examples; obtain approval for names, company claims and any attached images or PDF documents. Respect the account's current content limits. Create a varied seven-day calendar suited to professional posts, company updates and document posts, with drafts, media requirements, links and relevant hashtags when useful. Use only verified facts and approved media; do not invent metrics or imply a script is a finished asset. For connector media, use only user-approved publishable files; never expose private files publicly. Prepare one test draft and verify its status. Obtain explicit approval of content, account, timing and publishing scope before scheduling; otherwise draft only. Check duplicates and available slots, schedule approved items and report actual returned IDs, times and status. For ongoing content, set up an optional recurring AI task only if scheduled Buffer access works and the user approves the scope. Buffer publishes queued posts but does not create new content on its own. Use manual queue refills or notification reminders where needed, clearly distinguishing reminders from automatic publishing. Stop on errors, avoid duplicate retries, respect platform policies and provide steps to review or cancel future posts.",
+    "input": "Create a seven-day LinkedIn calendar. A freelance designer schedules a project lesson, a useful industry observation and a portfolio document with permission. Prepare a test draft and ask me to approve before scheduling.",
+    "use_cases": [
+      "LinkedIn auto posting AI",
+      "AI LinkedIn post scheduler",
+      "automate LinkedIn posts",
+      "ChatGPT Buffer LinkedIn automation"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "tiktok-auto-posting-agent",
+    "name": "AI TikTok Auto Posting Agent",
+    "category": "Social media",
+    "icon": "♪",
+    "summary": "Plan short videos, photo posts, hooks and captions with AI and schedule approved TikTok content through Buffer. Free no-code instructions.",
+    "task": "Help me plan and schedule original TikTok content with my own Buffer account. Ask for the audience, goal, tone, approved source material, timezone, preferred frequency and approval scope. Explain connecting the correct account to Buffer and connecting Buffer to ChatGPT or another compatible AI client through official sign-in; never request credentials. If tools are available, inspect channel permissions, queue, capacity and publishing mode. Require an approved, finished video or supported image asset; a script alone cannot publish. Check aspect ratio, duration, audio rights and synthetic media disclosure. Use notification publishing when native sounds, editing or unsupported features are needed. Create a varied seven-day calendar suited to short videos, photo posts, hooks and captions, with drafts, media requirements, links and relevant hashtags when useful. Use only verified facts and approved media; do not invent metrics or imply a script is a finished asset. For connector media, use only user-approved publishable files; never expose private files publicly. Prepare one test draft and verify its status. Obtain explicit approval of content, account, timing and publishing scope before scheduling; otherwise draft only. Check duplicates and available slots, schedule approved items and report actual returned IDs, times and status. For ongoing content, set up an optional recurring AI task only if scheduled Buffer access works and the user approves the scope. Buffer publishes queued posts but does not create new content on its own. Use manual queue refills or notification reminders where needed, clearly distinguishing reminders from automatic publishing. Stop on errors, avoid duplicate retries, respect platform policies and provide steps to review or cancel future posts.",
+    "input": "Create a seven-day TikTok calendar. A fitness studio prepares a 20-second warm-up clip and a photo sequence with simple, accurate captions. Prepare a test draft and ask me to approve before scheduling.",
+    "use_cases": [
+      "TikTok auto posting AI",
+      "AI TikTok scheduler",
+      "automate TikTok videos",
+      "ChatGPT Buffer TikTok automation"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "youtube-shorts-auto-posting-agent",
+    "name": "AI YouTube Shorts Auto Posting Agent",
+    "category": "Social media",
+    "icon": "▶",
+    "summary": "Plan short-form video scheduling, titles and descriptions with AI and schedule approved YouTube Shorts content through Buffer. Free no-code instructions.",
+    "task": "Help me plan and schedule original YouTube Shorts content with my own Buffer account. Ask for the audience, goal, tone, approved source material, timezone, preferred frequency and approval scope. Explain connecting the correct account to Buffer and connecting Buffer to ChatGPT or another compatible AI client through official sign-in; never request credentials. If tools are available, inspect channel permissions, queue, capacity and publishing mode. Require a finished approved vertical or square video suitable for a Short, up to three minutes. Confirm title, category, visibility, audience setting, rights and AI disclosure. Use a notification for native sounds if needed; do not promise long-form video publishing. Create a varied seven-day calendar suited to short-form video scheduling, titles and descriptions, with drafts, media requirements, links and relevant hashtags when useful. Use only verified facts and approved media; do not invent metrics or imply a script is a finished asset. For connector media, use only user-approved publishable files; never expose private files publicly. Prepare one test draft and verify its status. Obtain explicit approval of content, account, timing and publishing scope before scheduling; otherwise draft only. Check duplicates and available slots, schedule approved items and report actual returned IDs, times and status. For ongoing content, set up an optional recurring AI task only if scheduled Buffer access works and the user approves the scope. Buffer publishes queued posts but does not create new content on its own. Use manual queue refills or notification reminders where needed, clearly distinguishing reminders from automatic publishing. Stop on errors, avoid duplicate retries, respect platform policies and provide steps to review or cancel future posts.",
+    "input": "Create a seven-day YouTube Shorts calendar. A cooking creator prepares three vertical 30-second recipe clips with accurate titles and descriptions. Prepare a test draft and ask me to approve before scheduling.",
+    "use_cases": [
+      "YouTube Shorts auto posting AI",
+      "AI YouTube Shorts scheduler",
+      "automate YouTube Shorts uploads",
+      "ChatGPT Buffer YouTube Shorts"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "pinterest-auto-posting-agent",
+    "name": "AI Pinterest Auto Posting Agent",
+    "category": "Social media",
+    "icon": "P",
+    "summary": "Plan image pins, searchable descriptions and destination links with AI and schedule approved Pinterest content through Buffer. Free no-code instructions.",
+    "task": "Help me plan and schedule original Pinterest content with my own Buffer account. Ask for the audience, goal, tone, approved source material, timezone, preferred frequency and approval scope. Explain connecting the correct account to Buffer and connecting Buffer to ChatGPT or another compatible AI client through official sign-in; never request credentials. If tools are available, inspect channel permissions, queue, capacity and publishing mode. Require an approved image asset and an existing board selected from the connected account. Draft a descriptive title, alt text and relevant keywords; verify the destination URL. Do not invent boards, links or product claims. Create a varied seven-day calendar suited to image pins, searchable descriptions and destination links, with drafts, media requirements, links and relevant hashtags when useful. Use only verified facts and approved media; do not invent metrics or imply a script is a finished asset. For connector media, use only user-approved publishable files; never expose private files publicly. Prepare one test draft and verify its status. Obtain explicit approval of content, account, timing and publishing scope before scheduling; otherwise draft only. Check duplicates and available slots, schedule approved items and report actual returned IDs, times and status. For ongoing content, set up an optional recurring AI task only if scheduled Buffer access works and the user approves the scope. Buffer publishes queued posts but does not create new content on its own. Use manual queue refills or notification reminders where needed, clearly distinguishing reminders from automatic publishing. Stop on errors, avoid duplicate retries, respect platform policies and provide steps to review or cancel future posts.",
+    "input": "Create a seven-day Pinterest calendar. A home decor shop schedules three original room photos on relevant boards, each linking to the correct product or guide. Prepare a test draft and ask me to approve before scheduling.",
+    "use_cases": [
+      "Pinterest auto posting AI",
+      "AI Pinterest Pin scheduler",
+      "automate Pinterest pins",
+      "ChatGPT Buffer Pinterest automation"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "threads-auto-posting-agent",
+    "name": "AI Threads Auto Posting Agent",
+    "category": "Social media",
+    "icon": "@",
+    "summary": "Plan conversational posts, short updates and multi-part threads with AI and schedule approved Threads content through Buffer. Free no-code instructions.",
+    "task": "Help me plan and schedule original Threads content with my own Buffer account. Ask for the audience, goal, tone, approved source material, timezone, preferred frequency and approval scope. Explain connecting the correct account to Buffer and connecting Buffer to ChatGPT or another compatible AI client through official sign-in; never request credentials. If tools are available, inspect channel permissions, queue, capacity and publishing mode. Write natural, original conversation starters and optional multi-part posts, respecting the current character limits. Verify thread order, links and topic fields where supported. No automated replies, mass mentions or unsolicited engagement. Create a varied seven-day calendar suited to conversational posts, short updates and multi-part threads, with drafts, media requirements, links and relevant hashtags when useful. Use only verified facts and approved media; do not invent metrics or imply a script is a finished asset. For connector media, use only user-approved publishable files; never expose private files publicly. Prepare one test draft and verify its status. Obtain explicit approval of content, account, timing and publishing scope before scheduling; otherwise draft only. Check duplicates and available slots, schedule approved items and report actual returned IDs, times and status. For ongoing content, set up an optional recurring AI task only if scheduled Buffer access works and the user approves the scope. Buffer publishes queued posts but does not create new content on its own. Use manual queue refills or notification reminders where needed, clearly distinguishing reminders from automatic publishing. Stop on errors, avoid duplicate retries, respect platform policies and provide steps to review or cancel future posts.",
+    "input": "Create a seven-day Threads calendar. A travel newsletter schedules a short packing tip, a thoughtful question and a three-part itinerary thread. Prepare a test draft and ask me to approve before scheduling.",
+    "use_cases": [
+      "Threads auto posting AI",
+      "AI Threads scheduler",
+      "automate Threads posts",
+      "ChatGPT Buffer Threads automation"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "bluesky-auto-posting-agent",
+    "name": "AI Bluesky Auto Posting Agent",
+    "category": "Social media",
+    "icon": "✦",
+    "summary": "Plan original short posts, threads and link cards with AI and schedule approved Bluesky content through Buffer. Free no-code instructions.",
+    "task": "Help me plan and schedule original Bluesky content with my own Buffer account. Ask for the audience, goal, tone, approved source material, timezone, preferred frequency and approval scope. Explain connecting the correct account to Buffer and connecting Buffer to ChatGPT or another compatible AI client through official sign-in; never request credentials. If tools are available, inspect channel permissions, queue, capacity and publishing mode. Keep each post within current Bluesky limits, using threads only when useful. Verify link cards, accessible image descriptions and final thread sequence. Avoid repetitive messages, unsolicited mentions, automated follows or replies. Create a varied seven-day calendar suited to original short posts, threads and link cards, with drafts, media requirements, links and relevant hashtags when useful. Use only verified facts and approved media; do not invent metrics or imply a script is a finished asset. For connector media, use only user-approved publishable files; never expose private files publicly. Prepare one test draft and verify its status. Obtain explicit approval of content, account, timing and publishing scope before scheduling; otherwise draft only. Check duplicates and available slots, schedule approved items and report actual returned IDs, times and status. For ongoing content, set up an optional recurring AI task only if scheduled Buffer access works and the user approves the scope. Buffer publishes queued posts but does not create new content on its own. Use manual queue refills or notification reminders where needed, clearly distinguishing reminders from automatic publishing. Stop on errors, avoid duplicate retries, respect platform policies and provide steps to review or cancel future posts.",
+    "input": "Create a seven-day Bluesky calendar. An independent illustrator schedules a new work preview, a creative process tip and an approved portfolio link. Prepare a test draft and ask me to approve before scheduling.",
+    "use_cases": [
+      "Bluesky auto posting AI",
+      "AI Bluesky post scheduler",
+      "automate Bluesky posts",
+      "ChatGPT Buffer Bluesky automation"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "mastodon-auto-posting-agent",
+    "name": "AI Mastodon Auto Posting Agent",
+    "category": "Social media",
+    "icon": "m",
+    "summary": "Plan fediverse updates, threads and content warnings with AI and schedule approved Mastodon content through Buffer. Free no-code instructions.",
+    "task": "Help me plan and schedule original Mastodon content with my own Buffer account. Ask for the audience, goal, tone, approved source material, timezone, preferred frequency and approval scope. Explain connecting the correct account to Buffer and connecting Buffer to ChatGPT or another compatible AI client through official sign-in; never request credentials. If tools are available, inspect channel permissions, queue, capacity and publishing mode. Confirm the exact Mastodon instance and its current rules, character limits and automation expectations. Use relevant content warnings and alt text. Do not automate follows, unsolicited mentions, replies or mass cross-posting. Create a varied seven-day calendar suited to fediverse updates, threads and content warnings, with drafts, media requirements, links and relevant hashtags when useful. Use only verified facts and approved media; do not invent metrics or imply a script is a finished asset. For connector media, use only user-approved publishable files; never expose private files publicly. Prepare one test draft and verify its status. Obtain explicit approval of content, account, timing and publishing scope before scheduling; otherwise draft only. Check duplicates and available slots, schedule approved items and report actual returned IDs, times and status. For ongoing content, set up an optional recurring AI task only if scheduled Buffer access works and the user approves the scope. Buffer publishes queued posts but does not create new content on its own. Use manual queue refills or notification reminders where needed, clearly distinguishing reminders from automatic publishing. Stop on errors, avoid duplicate retries, respect platform policies and provide steps to review or cancel future posts.",
+    "input": "Create a seven-day Mastodon calendar. An open-source maintainer schedules release notes, a documentation tip and a community-friendly project update. Prepare a test draft and ask me to approve before scheduling.",
+    "use_cases": [
+      "Mastodon auto posting AI",
+      "AI Mastodon scheduler",
+      "automate Mastodon posts",
+      "ChatGPT Buffer Mastodon automation"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "google-business-profile-auto-posting-agent",
+    "name": "AI Google Business Profile Auto Posting Agent",
+    "category": "Social media",
+    "icon": "G",
+    "summary": "Plan local business updates, verified offers and events with AI and schedule approved Google Business Profile content through Buffer. Free no-code instructions.",
+    "task": "Help me plan and schedule original Google Business Profile content with my own Buffer account. Ask for the audience, goal, tone, approved source material, timezone, preferred frequency and approval scope. Explain connecting the correct account to Buffer and connecting Buffer to ChatGPT or another compatible AI client through official sign-in; never request credentials. If tools are available, inspect channel permissions, queue, capacity and publishing mode. Confirm the verified business location and authorization. Choose an update, event or offer; verify dates, terms, prices and any call-to-action URL. Require eligible approved media where relevant. Never generate fake reviews, misleading offers or keyword-stuffed updates. Create a varied seven-day calendar suited to local business updates, verified offers and events, with drafts, media requirements, links and relevant hashtags when useful. Use only verified facts and approved media; do not invent metrics or imply a script is a finished asset. For connector media, use only user-approved publishable files; never expose private files publicly. Prepare one test draft and verify its status. Obtain explicit approval of content, account, timing and publishing scope before scheduling; otherwise draft only. Check duplicates and available slots, schedule approved items and report actual returned IDs, times and status. For ongoing content, set up an optional recurring AI task only if scheduled Buffer access works and the user approves the scope. Buffer publishes queued posts but does not create new content on its own. Use manual queue refills or notification reminders where needed, clearly distinguishing reminders from automatic publishing. Stop on errors, avoid duplicate retries, respect platform policies and provide steps to review or cancel future posts.",
+    "input": "Create a seven-day Google Business Profile calendar. A local cafe schedules a new menu update, a confirmed weekend event and a time-limited offer with verified terms. Prepare a test draft and ask me to approve before scheduling.",
+    "use_cases": [
+      "Google Business Profile auto posting AI",
+      "AI Google Business post scheduler",
+      "automate Google Business updates",
+      "ChatGPT Buffer Google Business Profile"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "substack-notes-auto-posting-agent",
+    "name": "AI Substack Notes Auto Posting Agent",
+    "category": "Social media",
+    "icon": "≋",
+    "summary": "Plan short notes, newsletter excerpts and article links with AI and schedule approved Substack Notes content through Buffer. Free no-code instructions.",
+    "task": "Help me plan and schedule original Substack Notes content with my own Buffer account. Ask for the audience, goal, tone, approved source material, timezone, preferred frequency and approval scope. Explain connecting the correct account to Buffer and connecting Buffer to ChatGPT or another compatible AI client through official sign-in; never request credentials. If tools are available, inspect channel permissions, queue, capacity and publishing mode. Create original top-level Notes, using approved text or a supported attachment. Do not promise scheduling newsletters, long-form issues, replies or restacks through Buffer. Review carefully because published Notes cannot be edited via Buffer. Create a varied seven-day calendar suited to short notes, newsletter excerpts and article links, with drafts, media requirements, links and relevant hashtags when useful. Use only verified facts and approved media; do not invent metrics or imply a script is a finished asset. For connector media, use only user-approved publishable files; never expose private files publicly. Prepare one test draft and verify its status. Obtain explicit approval of content, account, timing and publishing scope before scheduling; otherwise draft only. Check duplicates and available slots, schedule approved items and report actual returned IDs, times and status. For ongoing content, set up an optional recurring AI task only if scheduled Buffer access works and the user approves the scope. Buffer publishes queued posts but does not create new content on its own. Use manual queue refills or notification reminders where needed, clearly distinguishing reminders from automatic publishing. Stop on errors, avoid duplicate retries, respect platform policies and provide steps to review or cancel future posts.",
+    "input": "Create a seven-day Substack Notes calendar. A personal finance writer schedules a short budgeting lesson, a genuine excerpt from an existing article and a link to that article. Prepare a test draft and ask me to approve before scheduling.",
+    "use_cases": [
+      "Substack Notes auto posting AI",
+      "AI Substack Notes scheduler",
+      "automate Substack Notes",
+      "ChatGPT Buffer Substack automation"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "social-media-auto-posting-agent",
+    "name": "AI Social Media Auto Posting Agent",
+    "category": "Social media",
+    "icon": "↗",
+    "summary": "Plan multi-channel calendars and platform-specific content with AI and schedule approved Social Media content through Buffer. Free no-code instructions.",
+    "task": "Help me plan and schedule original Social Media content with my own Buffer account. Ask for the audience, goal, tone, approved source material, timezone, preferred frequency and approval scope. Explain connecting the correct account to Buffer and connecting Buffer to ChatGPT or another compatible AI client through official sign-in; never request credentials. If tools are available, inspect channel permissions, queue, capacity and publishing mode. Ask which of the 12 supported social platforms the user wants. Create distinct versions for each selected network, matching format, audience and media requirements. Confirm each channel, publishing type and timezone independently. Instagram personal profiles and Facebook Groups require reminders; Substack supports Notes only. Do not assume one successful post publishes elsewhere. Create a varied seven-day calendar suited to multi-channel calendars and platform-specific content, with drafts, media requirements, links and relevant hashtags when useful. Use only verified facts and approved media; do not invent metrics or imply a script is a finished asset. For connector media, use only user-approved publishable files; never expose private files publicly. Prepare one test draft and verify its status. Obtain explicit approval of content, account, timing and publishing scope before scheduling; otherwise draft only. Check duplicates and available slots, schedule approved items and report actual returned IDs, times and status. For ongoing content, set up an optional recurring AI task only if scheduled Buffer access works and the user approves the scope. Buffer publishes queued posts but does not create new content on its own. Use manual queue refills or notification reminders where needed, clearly distinguishing reminders from automatic publishing. Stop on errors, avoid duplicate retries, respect platform policies and provide steps to review or cancel future posts.",
+    "input": "Create a seven-day Social Media calendar. A small clothing brand adapts one product launch into an Instagram carousel, LinkedIn business update, Pinterest image Pin and short X post, then reviews each channel's queue. Prepare a test draft and ask me to approve before scheduling.",
+    "use_cases": [
+      "AI social media auto posting agent",
+      "AI social media automation with Buffer",
+      "ChatGPT social media scheduler",
+      "auto post to multiple social media platforms",
+      "cross platform AI content scheduler"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
