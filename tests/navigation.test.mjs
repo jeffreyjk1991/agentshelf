@@ -19,7 +19,7 @@ test('five primary sections use real static links, with a single current section
  const links=read('open-source.html').match(/<div class="agent-section-links"[^>]*>[\s\S]*?<\/div>/)[0];
  for(const href of ['/make-agent','/automations','/my-agents']){assert.ok(links.includes('href="'+href+'"'));assert.ok(home.includes('href="'+href+'"'));assert.ok(fs.existsSync('dist'+href+'.html'));assert.ok(!nav.includes('href="'+href+'"'));}
  assert.ok(home.includes('href="/community">+ Submit agent'));
- assert.equal((home.match(/ data-agent /g)||[]).length,214);
+ assert.equal((home.match(/ data-agent /g)||[]).length,215);
 });
 test('tools landing page covers every existing browser tool and live workflow without duplicating detail pages',()=>{
  const html=read('tools.html');

@@ -34,6 +34,7 @@ export const CHATS={
   }
 };
 const choices={
+  "x-auto-posting-agent": "chatgpt",
   "floor-plan-to-3d-model": "claude",
   "seo-article-writer": "claude",
   "seo-faq-builder": "claude",

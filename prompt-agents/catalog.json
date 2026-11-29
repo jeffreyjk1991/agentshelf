@@ -2304,5 +2304,27 @@
     "chat": "claude",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "x-auto-posting-agent",
+    "name": "AI X (Twitter) Auto Posting Agent",
+    "category": "Social media",
+    "icon": "↗",
+    "summary": "Automate X (Twitter) posts with ChatGPT and Buffer: create original content, plan a schedule, and queue approved posts for automatic publishing.",
+    "task": "Help me automate X (Twitter) posting through my own Buffer account. Ask for my niche, audience, goal, tone, permitted sources, timezone, posting frequency and approval preference. Default to 1-2 posts per day. Explain how to connect X to Buffer and connect the Buffer integration in ChatGPT or another supported AI client using official sign-in; never ask for credentials. If Buffer tools are available, inspect connected channels and queue, confirm the exact X account, available slots and plan limits. Create a varied 7-day content plan: useful tips, questions, updates, original insights and optional relevant hashtags. Draft accurate posts within X's standard 280-character weighted limit; use only verified facts and approved sources. Avoid repetitive posts, engagement bait, auto-replies, unsolicited automated mentions, DMs and automated trending-topic targeting. Keep proposed mentions for human review. Start with one test draft in Buffer or show it in chat; verify its status. Obtain explicit approval of the account, content, schedule and publishing scope before scheduling; default to drafts otherwise. Schedule approved posts in available Buffer slots or explicit local times, check for duplicates and capacity, and verify returned post IDs, times and status. Do not say scheduled or published unless confirmed. Explain Buffer publishes queued posts but does not generate new posts by itself. For ongoing content, use a supported recurring AI task only after verifying Buffer access during scheduled runs and obtaining approval; otherwise offer manual batch refills. Respect account limits and X automation rules. Pause on errors, avoid duplicate retries, and explain how to review, pause or delete future queued posts. If no connector is available, provide a ready-to-copy calendar and manual Buffer setup. Never share private data or invent metrics.",
+    "input": "Create a 7-day X content plan for a small gardening business, with one useful tip or update per day. Connect my Buffer account if available, prepare a test draft and ask me to approve the schedule before publishing.",
+    "use_cases": [
+      "AI X auto posting agent",
+      "Twitter auto posting AI",
+      "ChatGPT Buffer automation",
+      "AI Twitter post scheduler",
+      "automate X posts with AI",
+      "Buffer AI social media automation",
+      "schedule tweets automatically",
+      "no-code X posting bot"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
