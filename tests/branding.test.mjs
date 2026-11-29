@@ -4,8 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 const read=p=>fs.readFileSync(path.join('dist',p),'utf8');
 const home=read('index.html');
-test('AIBin branding preserves the existing tagline',()=>{
-  assert.ok(home.includes('<h1>Put AI to work.<br><span>For everyday life.</span></h1>'));
+test('AIBin branding uses the approved workflow-first tagline',()=>{
+  assert.ok(home.includes('<h1>Don’t just chat with AI.<br><span>Make it work for you.</span></h1>'));
+  assert.ok(home.includes('Free, ready-to-use AI workflows. No coding required.'));
+  assert.ok(home.includes('<title>Free AI Workflows &amp; No-Code AI Agent Builder | AIBin</title>'));
   assert.ok(home.includes('ai<span>bin.me</span>'));
   assert.ok(home.includes('og:site_name" content="AIBin"'));
   assert.match(home,/<title>[^<]*AIBin<\/title>/);

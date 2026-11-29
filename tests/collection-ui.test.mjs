@@ -14,7 +14,7 @@ test('team and prompt pages share one accessible local workflow illustration and
 
 test('home robot is decorative and stays within the original hero; library actions and search stay intact',()=>{
  const home=read('index.html'),agents=read('open-source.html'),tools=read('tools.html'),css=read('assets/experience.css');
- assert.ok(home.includes('<h1>Put AI to work.<br><span>For everyday life.</span></h1>'));
+ assert.ok(home.includes('<h1>Don’t just chat with AI.<br><span>Make it work for you.</span></h1>'));
  assert.equal((home.match(/class="home-robot"/g)||[]).length,1);
  assert.match(home,/<div class="home-headline"><div class="hero-kicker">[\s\S]*?<\/h1><span class="home-robot" aria-hidden="true">[\s\S]*?<\/svg><\/span><\/div>/);
  assert.match(css,/\.home-robot\{position:absolute;/);
