@@ -273,6 +273,11 @@
       "source": "/newsletter.html",
       "destination": "/newsletter",
       "permanent": true
+    },
+    {
+      "source": "/social-media-auto-posting.html",
+      "destination": "/social-media-auto-posting",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -435,6 +440,10 @@
     {
       "source": "/newsletter",
       "destination": "/newsletter.html"
+    },
+    {
+      "source": "/social-media-auto-posting",
+      "destination": "/social-media-auto-posting.html"
     }
   ]
 }

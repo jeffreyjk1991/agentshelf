@@ -34,6 +34,13 @@ export const CHATS={
   }
 };
 const choices={
+  "gta-6-map-guide": "chatgpt",
+  "gta-6-mission-walkthrough": "chatgpt",
+  "gta-6-cheats-money-guide": "chatgpt",
+  "gta-6-best-settings-fixes": "chatgpt",
+  "gta-6-price-pc-online-guide": "gemini",
+  "x-auto-posting-agent": "chatgpt",
+  "floor-plan-to-3d-model": "claude",
   "seo-article-writer": "claude",
   "seo-faq-builder": "claude",
   "seo-content-gap": "gemini",

@@ -6,8 +6,8 @@ import {normalizeEngagement} from '../lib/growth.mjs';
 import {searchRobots} from '../scripts/discovery.mjs';
 const read=p=>fs.readFileSync('dist/'+p,'utf8'),home=read('index.html'),map=read('sitemap.xml'),indexed=home.includes('content="index,follow"');
 const directory=JSON.parse(read('agent-directory.json'));
-test('complete public reference covers 213 canonical existing agent pages',()=>{
- assert.equal(directory.count,213);assert.equal(new Set(directory.entries.map(a=>a.path)).size,213);
+test('complete public reference covers 232 canonical existing agent pages',()=>{
+ assert.equal(directory.count,232);assert.equal(new Set(directory.entries.map(a=>a.path)).size,232);
  const full=read('llms-full.txt'),hub=read('ai-agent-directory.html');
  for(const e of directory.entries){
   const h=read(e.path.slice(1)+'.html');assert.ok(h.includes('class="quiet-details discovery-answer"'),e.path);
@@ -22,7 +22,7 @@ test('provider and builder discovery pages contain real links and useful instruc
  assert.ok(read('make-agent.html').includes('Free AI Agent Builder'));
  assert.ok(read('make-agent.html').includes('not an autonomous hosted agent builder'));
  assert.ok(home.includes('href="/ai-agent-directory"'));
- assert.equal((home.match(/ data-agent /g)||[]).length,213);
+ assert.equal((home.match(/ data-agent /g)||[]).length,232);
  assert.ok(!home.includes('class="recurring-strip"'));assert.ok(!home.includes('class="intent-shortcuts"'));
 });
 test('explicit crawler access on production only',()=>{
@@ -151,7 +151,7 @@ test('growth pages retain all catalog entries and record only known referral cha
  const origin='https://www.aibin.me';
  for(const name of ['instagram','tiktok','youtube','reddit','linkedin','newsletter','agent_share']){assert.equal(classifyReferral('?utm_source='+name,'',origin),name);assert.equal(normalizeEngagement({type:'first_visit',slug:'site',source:name,landingKind:'home'}).source,name);}
  assert.equal(classifyReferral('','https://www.reddit.com/r/example/',origin),'reddit');assert.equal(classifyReferral('','https://instagram.com.evil.test/',origin),'other_referral');
- const picks=JSON.parse(read('growth-picks.json'));assert.equal(picks.rotation.length,14);assert.ok(picks.rotation.every(id=>picks.agents.some(a=>a.slug===id)));assert.equal(picks.agents.length,213);
+ const picks=JSON.parse(read('growth-picks.json'));assert.equal(picks.rotation.length,14);assert.ok(picks.rotation.every(id=>picks.agents.some(a=>a.slug===id)));assert.equal(picks.agents.length,232);
  assert.ok(home.includes('id="daily-agent"')&&home.includes('class="weekly-form"')&&home.includes('href="/newsletter">Newsletter'));
  assert.ok(read('blog.html').includes('class="weekly-form"'));assert.ok(read('newsletter.html').includes('id="weekly-manage"'));assert.ok(read('privacy.html').includes('AIBin Weekly newsletter'));
 });
@@ -160,4 +160,4 @@ test('newsletter is a single-step subscription with visible consent notice',()=>
 
 test('developer hub contains technical workflows and ten distinct public repositories',()=>{const h=read('developers.html');assert.ok(h.includes('5 technical AI automation patterns'));assert.ok(h.includes('10 public GitHub repositories'));assert.ok(h.includes('github.com/langchain-ai/langgraph'));assert.ok(h.includes('github.com/modelcontextprotocol/servers'));assert.ok(h.includes('href="/blog/what-is-mcp-for-ai-agents"'));assert.ok(home.includes('href="/developers">Developers'));});
 
-test('official X profile is visible in the shared footer',()=>{for(const file of ['index.html','open-source.html','about.html','blog.html']){const h=read(file);assert.ok(h.includes('href="https://x.com/aibinme?s=11" target="_blank" rel="noopener noreferrer" aria-label="Follow AIBin on X"'),file);}if(indexed)assert.ok(home.includes('"sameAs":["https://x.com/aibinme"]'));});
+test('homepage excludes category disclosure and trending, which belongs in Agents',()=>{assert.ok(!home.includes('class="quiet-details home-categories"'));assert.ok(!home.includes('id="trending-panel"'));const agents=read('open-source.html');assert.ok(agents.includes('id="trending-panel"'));assert.ok(agents.includes('Browse assistant categories'));assert.ok(!agents.includes('id="daily-agent"'));});
