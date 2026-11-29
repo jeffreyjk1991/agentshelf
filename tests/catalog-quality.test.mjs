@@ -45,4 +45,4 @@ for(const {route,kind,a} of all)test(kind+': '+a.slug,()=>{
  }
 });
 
-test('dedicated media category landing pages and passport photo limitations',()=>{for(const [category,slug] of [['Social media','social-media'],['Photography','photography'],['Video','video']]){assert.ok(home.includes('data-filter="'+category+'"'));assert.ok(read('dist/categories/'+slug+'.html').includes(category+' AI agents'));}const p=read('dist/agents/passport-photo-maker.html');assert.ok(p.includes('digitally altered photos'));});
+test('dedicated media category landing pages and passport photo limitations',()=>{for(const [category,slug] of [['Social media','social-media'],['Photography','photography'],['Video','video']]){assert.ok(home.includes('data-filter="'+category+'"'));assert.ok(read('dist/categories/'+slug+'.html').includes(category==='Video'?'Free AI video tools &amp; prompts':category+' AI agents'));}const p=read('dist/agents/passport-photo-maker.html');assert.ok(p.includes('digitally altered photos'));});

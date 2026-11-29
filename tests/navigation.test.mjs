@@ -24,9 +24,9 @@ test('five primary sections use real static links, with a single current section
 test('tools landing page covers every existing browser tool and live workflow without duplicating detail pages',()=>{
  const html=read('tools.html');
  const catalog=JSON.parse(fs.readFileSync('everyday/catalog.json','utf8')),live=JSON.parse(fs.readFileSync('live-agents/catalog.json','utf8'));
- assert.equal(catalog.length,41);assert.equal(live.length,5);assert.equal((html.match(/ data-agent /g)||[]).length,46);
+ assert.equal(catalog.length,41);assert.equal(live.length,5);assert.equal((html.match(/ data-agent /g)||[]).length,catalog.length+live.length+1);assert.ok(html.includes('href="/tools/product-demo-reel-maker"'));
  for(const [prefix,items] of [['/tools/',catalog],['/live-agents/',live]])for(const a of items){assert.ok(html.includes('href="'+prefix+a.slug+'"'));assert.ok(fs.existsSync('dist'+prefix+a.slug+'.html'));}
- assert.ok(html.includes('Browser tools use deterministic rules'));assert.ok(html.includes('aria-label="Search online tools"'));assert.ok(read('llms.txt').includes('/tools)'));
+ assert.ok(html.includes('Browser tools, including the Reel Maker, operate on your device'));assert.ok(html.includes('aria-label="Search online tools"'));assert.ok(read('llms.txt').includes('/tools)'));
  assert.equal(landingKind('/tools'),'directory');assert.equal(landingKind('/agent-packs'),'directory');
  if(home.includes('content="index,follow"')){assert.ok(read('sitemap.xml').includes('/tools</loc>'));assert.ok(html.includes('content="index,follow"'));assert.ok(html.includes('"@type":"ItemList"'));}
 });
