@@ -1,3 +1,4 @@
+import {recordProviderOpen} from './provider-usage.mjs';
 import {mergePreferences} from './customize-agent.mjs';
 import {CHATS} from './chat-fit.mjs';
 import {SCHEDULERS} from './schedule-engine.mjs';
@@ -49,7 +50,7 @@ for(const panel of document.querySelectorAll('[data-ready-agent]')){
   const next=plan();
   if(next.mode==='prefill'){recordHandoff();return;} // Native trusted click; never gated on clipboard.
   e.preventDefault();busy=true;use.setAttribute('aria-busy','true');
-  try{if(await copy()){recordHandoff();location.assign(next.open);}}
+  try{if(await copy()){recordHandoff();recordProviderOpen(next.open);location.assign(next.open);}}
   finally{busy=false;use.removeAttribute('aria-busy');}
  });
  for(const a of [open,backup])a.addEventListener('click',()=>{if(valid()&&attributeGuide()){event('open_chat',slug);event('open_chat',jobGuideHandoffSlug);}});

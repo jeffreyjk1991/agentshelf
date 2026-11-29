@@ -1,3 +1,4 @@
+import {recordProviderOpen} from './provider-usage.mjs';
 import {buildVibeAgent,frequencies,groupCreators,publicAgentPath} from './experience-core.mjs';
 import {CHATS} from './chat-fit.mjs';
 import {copyAgentText} from './chat-launch.mjs';
@@ -30,7 +31,7 @@ for(const form of document.querySelectorAll('.vibe-form')){
    message.textContent='';status.textContent='';result.hidden=false;event('create','custom');result.scrollIntoView({behavior:'smooth',block:'nearest'});
   }catch(e){status.textContent=e.message;result.hidden=true;item=null;}finally{submit.disabled=false;}
  });
- open.addEventListener('click',async()=>{if(!item)return;const active=item;open.disabled=true;try{const copied=await copyAgentText(active.prompt);if(item!==active)return;if(copied){event('copy','custom');event('open_chat','custom');fallback.hidden=false;message.textContent='Copied. Paste into your chat to start.';location.assign(CHATS[item.provider].url);}else{fallback.hidden=false;prompt.closest('details').open=true;prompt.focus();prompt.select();message.textContent='Clipboard blocked. Copy the selected instructions and open your chat.';}}finally{open.disabled=false;}});
+ open.addEventListener('click',async()=>{if(!item)return;const active=item;open.disabled=true;try{const copied=await copyAgentText(active.prompt);if(item!==active)return;if(copied){event('copy','custom');event('open_chat','custom');fallback.hidden=false;message.textContent='Copied. Paste into your chat to start.';recordProviderOpen(CHATS[item.provider].url);location.assign(CHATS[item.provider].url);}else{fallback.hidden=false;prompt.closest('details').open=true;prompt.focus();prompt.select();message.textContent='Clipboard blocked. Copy the selected instructions and open your chat.';}}finally{open.disabled=false;}});
  $('.vibe-copy',parent).addEventListener('click',async()=>{if(!item)return;if(await copyAgentText(item.prompt)){event('copy','custom');message.textContent='Instructions copied.';}else{prompt.closest('details').open=true;prompt.focus();prompt.select();message.textContent='Copy the selected instructions manually.';}});
  $('.vibe-download',parent).addEventListener('click',()=>{if(item)download(new Blob([item.prompt+'\n'],{type:'text/plain;charset=utf-8'}),'aibin-custom-agent.txt');});
  $('.vibe-share',parent)?.addEventListener('click',()=>{if(!item||!confirm('Your share link contains the complete instructions and anyone with the link can read them. The card itself contains no personal task details. Continue only if the instructions contain no private information.'))return;try{shareCard('My AI agent','Reusable AI instructions. Share the link to open your exact agent.','/make-agent',item);}catch{message.textContent='Unable to create a share card.';}});

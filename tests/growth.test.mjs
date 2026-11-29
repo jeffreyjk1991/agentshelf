@@ -19,3 +19,30 @@ test('attribute one Scout handoff from the same-site job guide only, without cop
  assert.throws(()=>normalizeEngagement({type:'copy',slug:jobGuideHandoffSlug}));
  assert.deepEqual(normalizeEngagement({type:'open_chat',slug:jobGuideHandoffSlug,referrer,prompt:'discard'}),{type:'open_chat',slug:jobGuideHandoffSlug});
 });
+
+import {aiProviderFor} from '../assets/provider-usage.mjs';
+import {createProviderUsageHandler} from '../api/provider-usage.js';
+test('provider usage detects real chat links, not help pages or lookalikes',()=>{
+ for(const [href,p] of [['https://chatgpt.com/?q=test','chatgpt'],['https://chatgpt.com/g/example','chatgpt'],['https://claude.ai/new','claude'],['https://gemini.google.com/app','gemini']])assert.equal(aiProviderFor(href),p);
+ for(const href of ['https://help.openai.com/','https://chatgpt.com/features','https://claude.ai.example.com/new','http://gemini.google.com/app','https://name:pw@claude.ai/new','https://github.com/foo'])assert.equal(aiProviderFor(href),null);
+});
+test('provider counts accept only a supported provider on production with opt-out respected',async()=>{
+ const writes=[];
+ const sql=async(strings,...params)=>writes.push({statement:strings.join('?'),params});
+ const h=createProviderUsageHandler({getDatabase:async()=>sql,limit:async()=>true,env:{VERCEL_ENV:'production'}});
+ const invoke=async(body,extras={},host='www.aibin.me')=>{
+  const req={method:'POST',headers:{'content-type':'application/json',origin:'https://'+host,host,'user-agent':'Mozilla/5.0',...extras},body};
+  const res={statusCode:null,setHeader(){},status(n){this.statusCode=n;return this;},json(){return this.statusCode;}};
+  return h(req,res);
+ };
+ assert.equal(await invoke({provider:'claude'}),201);
+ assert.deepEqual(writes[0].params,['claude']);
+ assert.match(writes[0].statement,/ON CONFLICT \(day,provider\).*opens\+1/);
+ assert.equal(await invoke({provider:'gemini'},{dnt:'1'}),200);
+ assert.equal(await invoke({provider:'gemini'},{'sec-gpc':'1'}),200);
+ assert.equal(await invoke({provider:'gemini'},{'user-agent':'HeadlessChrome'}),200);
+ assert.equal(await invoke({provider:'gemini'}, {},'example.com'),200);
+ assert.equal(await invoke({provider:'x'}),400);
+ assert.equal(await invoke({provider:'claude',prompt:'secret'}),400);
+ assert.equal(writes.length,1);
+});

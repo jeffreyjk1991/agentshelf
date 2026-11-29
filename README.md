@@ -93,3 +93,7 @@ Media listings now have separate Social media, Photography and Video discovery f
 
 ## Robot brand and search demand collection
 The same lightweight robot SVG is used for the header, footer and favicon. The catalog contains 213 built-in helpers, including 208 ready-to-use chat instructions. The Top 25 AI tasks hub groups similar search queries and maps published search-volume estimates to existing canonical detail pages; it is not a comprehensive global ranking or a measure of agent usage. Six new templates fill gaps, and existing instructions were improved. AIBin does not claim to host external media generation, produce reliable authorship-detection scores, or guarantee acceptance of identity photos. The hub, structured catalog, internal links, sitemap and llms.txt are generated at build time. The existing production QA workflow checks the live hub and form, sends one clearly labeled pending submission, and verifies it is not publicly visible. The test must not publish or approve that probe.
+
+### AI provider usage counts
+
+Apply `db/ai-provider-usage.sql` to the dedicated AIBin Neon database. The private `ai_provider_daily` table contains daily America/Detroit open counts; `ai_provider_leaderboard` ranks ChatGPT, Claude, and Gemini over 30 days and includes today, 7 days, and all-time totals. These are outbound link opens, not unique users or chats run. The website respects its existing analytics opt-out, Do Not Track and Global Privacy Control. No public read endpoint.
