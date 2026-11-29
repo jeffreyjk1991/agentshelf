@@ -1,3 +1,4 @@
+import {workflowContent} from './task-workflows.mjs';
 import {gamingExample,gamingIntro,gamingDiscovery} from './gaming-agents.mjs';
 import {socialPostingExample,socialPostingLink,addSocialPostingHub,socialPostingDiscovery} from './social-posting.mjs';
 import {xAutoPostingExample} from './x-auto-posting-example.mjs';
@@ -68,6 +69,8 @@ function page(url,title,description,body,{index=true,tool=null,discoverySchema=n
   const entry=discoveryByPath.get(url);
   if(entry)body+='<div class="simple-page">'+discoveryAnswer(entry,esc)+packLinks(entry,esc)+'</div>';
   if(url==='/make-agent')body+='<div class="simple-page">'+builderAnswer(esc)+'</div>';
+  const workflow=workflowContent(url,esc);
+  if(workflow){const boundary=body.indexOf('<section class="related-section"');if(boundary>=0)body=body.slice(0,boundary)+workflow+body.slice(boundary);else body+='<div class="simple-page">'+workflow+'</div>';}
   body+=blogRelated(url,esc);
   if(url==='/developers')body+=developerHub(esc);
   if(url==='/')body+=dailyPanel(esc,discovery);

@@ -1,0 +1,281 @@
+// Original, illustrative workflows for existing pages; no new routes or hosted automation.
+export const recurringExamples=Object.freeze({
+  "flight-price-watcher": "Check a round trip from Detroit to Boston for two adults each morning. Notify me only if the total with a checked bag is below $450. Include the airline link and observation time; stop on departure day.",
+  "product-deal-watcher": "Check the exact headphone model I specify at my preferred retailers each morning. Alert me only when a verified new-condition offer costs $120 or less including delivery. Include the return terms and link.",
+  "job-opening-scout": "Every weekday morning, find up to five newly verified remote data analyst roles requiring two to four years of experience. Include employer career links and posted dates; do not apply.",
+  "daily-news-brief": "At 7 AM, give me five significant energy and technology developments from the past 24 hours with dates, source links and one sentence explaining why each matters.",
+  "grocery-deal-scout": "Every Sunday, compare public weekly ads for my two preferred stores for eggs, rice and produce. Show unit prices, offer expiry dates and a grocery list within my stated budget.",
+  "weekly-meal-planner": "Every Sunday, suggest five simple dinners for two using staples I already have, with a combined grocery list, quantities and two ingredient substitutions. Respect my allergies.",
+  "weekend-activity-finder": "Every Friday, suggest three family activities within my chosen travel radius, under $40 per person. Check event dates, venue links and an indoor alternative.",
+  "inbox-priority-brief": "On workdays, use only my authorized work mailbox to list messages that contain a deadline in the next two days. Show the deadline and a suggested next action; do not send replies.",
+  "weekly-spending-checkin": "Every Sunday evening, remind me to enter my weekly grocery, transport and dining totals. Compare the numbers I provide with my budget and suggest one category to review.",
+  "apartment-listing-watch": "Each morning, check public two-bedroom rental listings in my selected neighborhood under $1,800 a month. Include published fees and direct listing links; do not contact anyone.",
+  "morning-weather-plan": "At 7 AM, check the current forecast for my city, summarize precipitation and temperature, suggest clothing and an indoor alternative for my evening walk.",
+  "package-status-watch": "Once a day, check the carrier status using the tracking details I provide directly in my authorized chat. Tell me about meaningful status changes and stop after confirmed delivery.",
+  "subscription-review": "On the first of each month, remind me to review my music, video and software subscriptions. Ask for current prices and renewal dates; suggest what to review without canceling anything.",
+  "bill-reminder": "On the 25th of each month, remind me to check the bills due next month using my own list. Ask me to confirm payment status without requesting account numbers.",
+  "daily-learning": "Every morning, teach me one beginner spreadsheet concept in ten minutes, with an example and a short practice question. Avoid repeating concepts when prior context is available.",
+  "language-practice-routine": "Each evening, give me a ten-minute beginner Spanish roleplay for a cafe, hotel or train station. Ask one question, then explain corrections after I answer.",
+  "weekly-cleaning-plan": "Every Saturday, give me a 45-minute checklist for the kitchen and living room, with smaller optional tasks for weekdays. Avoid unsafe chemical combinations.",
+  "home-maintenance-review": "On the first of each month, suggest three safe seasonal visual checks for my home, with time estimates and a note about jobs that require qualified help.",
+  "pet-care-routine": "Every evening, remind me to check my dog's usual feeding, water, walk and supplies routine. Use the schedule I provide and leave medical decisions to my vet.",
+  "calendar-day-ahead": "At 8 PM, summarize tomorrow's appointments from my authorized calendar, note preparation items and any overlapping times. If calendar access is unavailable, ask for my agenda.",
+  "work-priority-planner": "Each workday morning, ask me for my three most important tasks and deadlines, then suggest time blocks and one next action. Use only the information I provide or authorize.",
+  "industry-news-monitor": "Every Monday, summarize five recent developments in the renewable energy industry with source links and dates. Separate confirmed announcements from analysis.",
+  "sports-weekly-recap": "Every Monday, recap the results and upcoming fixtures for the basketball teams I follow, with dates and official league or team links. Mark any unconfirmed information.",
+  "local-restaurant-discovery": "Each Friday, find three interesting dinner options in my chosen neighborhood under $35 per person. Include menu links and published hours; do not claim tables are available.",
+  "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
+});
+export const taskWorkflows=Object.freeze({
+  "/tools/flight-tracker": {
+    "heading": "If your flight is delayed or canceled",
+    "copy": "Start with your airline's official flight status for your exact flight and travel date. If plans change, save the airline's notice and ask the assistant to compare rebooking or refund options. Rules depend on the airline, itinerary and applicable passenger protections; confirm before accepting a change.",
+    "links": [
+      [
+        "/agents/flight-disruption-help",
+        "Get delay and cancellation help"
+      ],
+      [
+        "/tools/cheap-flight-finder",
+        "Compare replacement flights"
+      ]
+    ]
+  },
+  "/agents/flight-disruption-help": {
+    "heading": "Check flight status before rebooking",
+    "copy": "Look up your flight first, then give the assistant the airline notice, travel date and what you need to change. Ask for official policy links, realistic alternatives and a short checklist. Do not share booking references or payment details; the assistant does not rebook on your behalf.",
+    "links": [
+      [
+        "/tools/flight-tracker",
+        "Look up your flight"
+      ],
+      [
+        "/tools/cheap-flight-finder",
+        "Search alternative flights"
+      ]
+    ]
+  },
+  "/tools/cheap-flight-finder": {
+    "heading": "Compare alternatives if travel plans change",
+    "copy": "Compare the total price, arrival time, baggage and restrictions before changing your itinerary. For an existing disrupted booking, check your airline's options first rather than assuming you need to buy another ticket.",
+    "links": [
+      [
+        "/agents/flight-disruption-help",
+        "Flight disruption help"
+      ],
+      [
+        "/tools/flight-tracker",
+        "Check flight status"
+      ]
+    ]
+  },
+  "/blog/ai-agent-for-flight-deals": {
+    "heading": "Already booked? Track your holiday flight",
+    "copy": "Fare alerts are useful before buying a ticket. After booking, check official flight status and use the cancellation assistant if travel is disrupted. A fare-watching template is not a real-time delay alert.",
+    "links": [
+      [
+        "/tools/flight-tracker",
+        "Find flight status sources"
+      ],
+      [
+        "/agents/flight-disruption-help",
+        "Plan your next steps after a cancellation"
+      ]
+    ]
+  },
+  "/how-to/track-cheap-flights": {
+    "heading": "After you book",
+    "copy": "Check your airline's status page before leaving for the airport. If the flight is delayed or canceled, compare your airline's rebooking options and verify the applicable policy before purchasing a replacement.",
+    "links": [
+      [
+        "/tools/flight-tracker",
+        "Flight tracker"
+      ],
+      [
+        "/agents/flight-disruption-help",
+        "Flight delay and cancellation help"
+      ]
+    ]
+  },
+  "/blog/ai-agent-for-online-shopping": {
+    "heading": "From a holiday deal to a return deadline",
+    "copy": "Save the exact model and verified price in your watchlist before buying. If you purchase, check the retailer's holiday return policy and whether the window starts on purchase or delivery. Record the deadline separately; a saved quote is not a background price alert.",
+    "links": [
+      [
+        "/tools/price-watchlist",
+        "Save a target price"
+      ],
+      [
+        "/tools/return-deadline",
+        "Calculate your return deadline"
+      ],
+      [
+        "/automations/product-deal-watcher",
+        "Set up a recurring price check"
+      ]
+    ]
+  },
+  "/how-to/find-cheapest-product": {
+    "heading": "Keep track of prices and returns",
+    "copy": "Save the quote you actually found, check it against your target price and confirm the seller's return terms. After buying, calculate the date using the applicable policy rather than assuming every retailer offers the same window.",
+    "links": [
+      [
+        "/tools/price-watchlist",
+        "Price watchlist"
+      ],
+      [
+        "/tools/return-deadline",
+        "Return deadline calculator"
+      ]
+    ]
+  },
+  "/tools/product-finder": {
+    "heading": "Found a product? Keep the deal useful",
+    "copy": "Compare verified delivered prices for the same model and condition. Save the observed quote for later, and check the seller's return terms before purchasing.",
+    "links": [
+      [
+        "/tools/price-watchlist",
+        "Save a price to your watchlist"
+      ],
+      [
+        "/tools/return-deadline",
+        "Calculate a return date"
+      ],
+      [
+        "/tools/price-compare",
+        "Compare total costs"
+      ]
+    ]
+  },
+  "/tools/price-compare": {
+    "heading": "Compare more than the total price",
+    "copy": "Check whether the seller, warranty, delivery date and return terms are equivalent. A cheaper quote with a restrictive return policy may not be the better deal.",
+    "links": [
+      [
+        "/tools/price-watchlist",
+        "Save the observed price"
+      ],
+      [
+        "/tools/return-deadline",
+        "Check the return window"
+      ]
+    ]
+  },
+  "/tools/discount-calculator": {
+    "heading": "Before buying a discounted item",
+    "copy": "Confirm whether the coupon applies, whether the item is final sale and whether a holiday return window changes the normal policy. Save the verified price and calculate your deadline after purchasing.",
+    "links": [
+      [
+        "/tools/price-watchlist",
+        "Save the verified quote"
+      ],
+      [
+        "/tools/return-deadline",
+        "Return deadline calculator"
+      ]
+    ]
+  },
+  "/tools/price-watchlist": {
+    "heading": "Manual watchlist or recurring price alert?",
+    "copy": "This browser tool compares the quote you enter with your target and stores inputs on your device if you choose to save them. To request recurring checks, use the separate scheduling template in a compatible chat and confirm the task there. After buying, check the actual return deadline.",
+    "links": [
+      [
+        "/automations/product-deal-watcher",
+        "Set up a recurring price check"
+      ],
+      [
+        "/tools/return-deadline",
+        "Calculate a return deadline"
+      ]
+    ]
+  },
+  "/tools/return-deadline": {
+    "heading": "How to calculate a holiday return deadline",
+    "copy": "Enter the date that the retailer's policy uses, such as purchase or delivery, and the stated number of calendar days. Some stores use a fixed holiday deadline, different start-day conventions, exclusions or final-sale rules; use the policy's exact date instead when one is specified. Check whether the item must be shipped, received or brought to a store by that date. This calculator does not verify policies or send reminders.",
+    "links": [
+      [
+        "/blog/ai-agent-for-online-shopping",
+        "Holiday shopping and deal checklist"
+      ],
+      [
+        "/tools/price-watchlist",
+        "Save a product quote"
+      ]
+    ]
+  },
+  "/automations/product-deal-watcher": {
+    "heading": "Start with a saved price",
+    "copy": "Use your actual observed quote and the exact model to set a realistic target. Review a returned offer and seller policy before buying; after purchase, use the applicable return window.",
+    "links": [
+      [
+        "/tools/price-watchlist",
+        "Save your observed quote"
+      ],
+      [
+        "/tools/return-deadline",
+        "Calculate the return date"
+      ]
+    ]
+  },
+  "/automations/flight-price-watcher": {
+    "heading": "Before and after booking",
+    "copy": "Use the one-time flight finder to establish a comparable baseline. After you book, use official flight status sources and the disruption assistant instead of a fare alert.",
+    "links": [
+      [
+        "/tools/cheap-flight-finder",
+        "Compare initial fares"
+      ],
+      [
+        "/tools/flight-tracker",
+        "Check flight status"
+      ],
+      [
+        "/agents/flight-disruption-help",
+        "Get rebooking guidance"
+      ]
+    ]
+  },
+  "/categories/shopping": {
+    "heading": "Compare prices and avoid missed returns",
+    "copy": "Search for the exact product, check total costs, save an observed price, then check the applicable return window after buying.",
+    "links": [
+      [
+        "/tools/product-finder",
+        "Find a product"
+      ],
+      [
+        "/tools/price-watchlist",
+        "Save a target price"
+      ],
+      [
+        "/tools/return-deadline",
+        "Return deadline calculator"
+      ]
+    ]
+  },
+  "/automations": {
+    "heading": "How to set up a recurring AI task",
+    "copy": "Choose a template, add your goal, schedule and notification preference, and confirm the task in your AI chat. Examples include a verified fare under your target, a new job posting that matches your criteria or a weekly meal plan. If the provider cannot schedule or access current sources, run a one-time check instead. AIBin supplies instructions, not background monitoring.",
+    "links": [
+      [
+        "/automations/flight-price-watcher",
+        "Flight price watcher"
+      ],
+      [
+        "/automations/product-deal-watcher",
+        "Product deal watcher"
+      ],
+      [
+        "/automations/job-opening-scout",
+        "Job opening scout"
+      ]
+    ]
+  }
+});
+export function workflowContent(url,esc){
+ const example=url.startsWith('/automations/')?recurringExamples[url.slice('/automations/'.length)]:null;
+ const workflow=taskWorkflows[url];if(!example&&!workflow)return '';
+ const exampleHtml=example?'<h2>Example request for your AI chat</h2><p>'+esc(example)+'</p><p class="muted">Illustrative request. Confirm the schedule, access and notification preferences in your chosen chat before relying on recurring checks.</p>':'';
+ const linksHtml=workflow?'<h2>'+esc(workflow.heading)+'</h2><p>'+esc(workflow.copy)+'</p><p>'+workflow.links.map(([path,label])=>'<a href="'+esc(path)+'">'+esc(label)+'</a>').join(' · ')+'</p>':'';
+ return '<section class="related-section" data-task-workflow>'+exampleHtml+linksHtml+'</section>';
+}

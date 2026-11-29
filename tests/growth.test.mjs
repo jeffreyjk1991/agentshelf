@@ -46,3 +46,40 @@ test('provider counts accept only a supported provider on production with opt-ou
  assert.equal(await invoke({provider:'claude',prompt:'secret'}),400);
  assert.equal(writes.length,1);
 });
+
+import {recurringExamples,taskWorkflows,workflowContent} from '../scripts/task-workflows.mjs';
+test('all recurring tasks include unique illustrative requests and provider limits',()=>{
+ assert.deepEqual(Object.keys(recurringExamples).sort(),a.map(x=>x.slug).sort());
+ assert.equal(new Set(Object.values(recurringExamples)).size,25);
+ for(const x of a){
+  const html=fs.readFileSync('dist/automations/'+x.slug+'.html','utf8');
+  assert.ok(html.includes('data-task-workflow'));
+  assert.ok(html.includes('Example request for your AI chat'));
+  assert.ok(html.includes('Confirm the schedule, access and notification preferences'));
+  assert.ok(recurringExamples[x.slug].length>80);
+ }
+});
+test('task workflows link existing public routes without changing indexing behavior',()=>{
+ const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
+ const indexed=sitemap.includes('<loc>');
+ const origin=process.env.VERCEL_ENV==='production'?'https://www.aibin.me':process.env.SITE_URL?new URL(process.env.SITE_URL).origin:'';
+ const routes=new Set([...Object.keys(taskWorkflows),...a.map(x=>'/automations/'+x.slug)]);
+ for(const route of routes){
+  const html=fs.readFileSync('dist'+route+'.html','utf8');
+  const section=html.match(/<section class="related-section" data-task-workflow>[\s\S]*?<\/section>/);
+  assert.ok(section,route);
+  for(const [path] of taskWorkflows[route]?.links||[]){
+   assert.ok(fs.existsSync('dist'+path+'.html'),path);
+   assert.ok(section[0].includes('href="'+path+'"'),route+' -> '+path);
+  }
+  if(origin)assert.ok(html.includes('rel="canonical" href="'+origin+route+'"'));
+  assert.ok(html.includes('content="'+(indexed?'index,follow':'noindex,follow')+'"'),route);
+  if(indexed)assert.ok(sitemap.includes(route+'</loc>'),route);
+ }
+ for(const route of ['/my-agents','/shared-agent']){
+  const html=fs.readFileSync('dist'+route+'.html','utf8');
+  assert.ok(html.includes('noindex,follow'));
+  assert.ok(!sitemap.includes(route+'</loc>'));
+ }
+ assert.equal(workflowContent('/my-agents',String),'');
+});
