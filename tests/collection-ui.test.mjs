@@ -20,10 +20,10 @@ test('home robot is decorative and stays within the original hero; library actio
  assert.match(css,/\.home-robot\{position:absolute;/);
  assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('animation:home-robot-greet 2.15s ease-in-out 2'));assert.ok(css.includes('padding-right:calc(var(--robot-size) + 8px);text-indent:0'));assert.ok(css.includes('h1>span{display:block;width:calc(100% + var(--robot-size) + 8px)'));assert.ok(css.includes('animation:home-robot-wave 1.2s ease-in-out .2s 3'));
  assert.ok(!css.match(/animation:home-robot-[^;]*infinite/));
- assert.equal((agents.match(/ data-agent /g)||[]).length,142);assert.equal((tools.match(/ data-agent /g)||[]).length,47);
+ assert.equal((agents.match(/ data-agent /g)||[]).length,143);assert.equal((tools.match(/ data-agent /g)||[]).length,47);
  assert.ok(agents.includes('class="agent-section-links"'));assert.ok(agents.includes('aria-label="Search AI assistants"'));assert.ok(tools.includes('aria-label="Search online tools"'));
  assert.ok(agents.includes('Ready for your AI chat'));assert.ok(tools.includes('Result in your browser'));
- assert.equal((home.match(/ data-agent /g)||[]).length,213);
+ assert.equal((home.match(/ data-agent /g)||[]).length,214);
 });
 
 test('each collection illustrates a different relevant task and preserves the real execution boundary',()=>{

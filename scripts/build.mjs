@@ -1,3 +1,4 @@
+import {floorPlanExample} from './floor-plan-example.mjs';
 import {reelCard,addReelPage,writeReelVoice} from './reel-maker.mjs';
 import {developerHub} from './developer-hub.mjs';
 import {addBlogPages,blogRelated,blogDiscovery} from './blog.mjs';
@@ -90,7 +91,7 @@ for(const a of catalog){
 }
 for(const a of promptAgents){
  const similar=assistants.filter(x=>x.category===a.category&&x.slug!==a.slug).slice(0,3);
- page(`/agents/${a.slug}`,`${a.name} — Free AI Agent Prompt | AIBin`,a.summary+' Use the free ready-made instructions in ChatGPT, Claude or Gemini. No coding.',`<div class="simple-page agent-page"><a class="back-link" href="/open-source">← Explore agents</a><section class="toolhead"><span class="agenticon large" aria-hidden="true">${esc(a.icon)}</span><div><h1>${esc(a.name)}</h1><p class="lead">${esc(a.summary)}</p></div></section>${noCodePanel({esc,name:a.name,slug:a.slug,goal:a.task,example:a.input})}<details class="quiet-details"><summary>Try an example</summary><p>${esc(a.input)}</p></details><details class="quiet-details"><summary>What this assistant does</summary><p>${esc(a.task)}</p><p class="muted">Free ready-made instructions, not a hosted agent. Results, tools and account limits depend on your selected chat app.</p></details>${similar.length?`<section class="related-section"><h2>Related assistants</h2><div class="mini-grid">${similar.map(card).join('')}</div></section>`:''}</div>`);
+ page(`/agents/${a.slug}`,`${a.name} — Free AI Agent Prompt | AIBin`,a.summary+' Use the free ready-made instructions in ChatGPT, Claude or Gemini. No coding.',`<div class="simple-page agent-page"><a class="back-link" href="/open-source">← Explore agents</a><section class="toolhead"><span class="agenticon large" aria-hidden="true">${esc(a.icon)}</span><div><h1>${esc(a.name)}</h1><p class="lead">${esc(a.summary)}</p></div></section>${noCodePanel({esc,name:a.name,slug:a.slug,goal:a.task,example:a.input})}${floorPlanExample(a.slug)}<details class="quiet-details"><summary>Try an example</summary><p>${esc(a.input)}</p></details><details class="quiet-details"><summary>What this assistant does</summary><p>${esc(a.task)}</p><p class="muted">Free ready-made instructions, not a hosted agent. Results, tools and account limits depend on your selected chat app.</p></details>${similar.length?`<section class="related-section"><h2>Related assistants</h2><div class="mini-grid">${similar.map(card).join('')}</div></section>`:''}</div>`);
 }
 for(const c of assistantCategories){
  const xs=assistants.filter(a=>a.category===c), video=c==='Video';

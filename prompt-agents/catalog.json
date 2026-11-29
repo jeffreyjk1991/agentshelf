@@ -2282,5 +2282,27 @@
     "evidence": [
       "2026 public search-demand research"
     ]
+  },
+  {
+    "slug": "floor-plan-to-3d-model",
+    "name": "AI Floor Plan to 3D Model",
+    "category": "Home",
+    "icon": "⌂",
+    "summary": "Turn a 2D house floor plan into an interactive 3D walkthrough with furnished rooms using a free AI prompt.",
+    "task": "Turn my uploaded 2D house floor plan (image, PDF or sketch) into a genuinely interactive, furnished 3D house walkthrough, not just a static render. Read room labels, dimensions, scale, walls, doors, windows and floor levels. List any ambiguous geometry and use clearly marked assumptions only where necessary; preserve the layout. If no attachment is supplied, offer to use this sample: single-story 12 x 10 m rectangle; north row three 4 x 4 m bedrooms, central 12 x 1.5 m hall, south row living room 5 x 4.5 m, kitchen/dining 4 x 4.5 m, bathroom/laundry 3 x 4.5 m. Front entry at west hall end; every room opens to hall. Ask for my plan or use the sample if requested. Build walls with door openings, floors, windows, ceilings and appropriately scaled furniture in every room. Default to warm modern interiors, 2.7 m ceilings, and soft daylight. If interactive app/artifact creation is supported, create and render a complete browser-based 3D scene (for example WebGL/Three.js where supported), with first-person WASD or arrow-key movement, drag-to-look, mobile touch controls, collision detection, roof-off orbit/dollhouse mode, and clickable room navigation. Include reset view, readable control instructions and furniture clearance checks. Test scene loading, controls and room access if your tools permit. Provide the actual interactive artifact or downloadable HTML when possible; otherwise give complete runnable source and clear launch steps, explicitly stating what could not be rendered or tested. Do not claim a live link, exact dimensions or successful testing without verification; never publish a private plan without permission. Concept visualization only, not a construction drawing or professional architectural approval.",
+    "input": "Use the sample 3-bedroom floor plan and create a furnished, interactive 3D house model I can walk through on my phone or desktop.",
+    "use_cases": [
+      "AI floor plan to 3D model",
+      "2D to 3D house plan",
+      "AI 3D floor plan generator prompt",
+      "interactive 3D house walkthrough",
+      "floor plan to 3D walkthrough",
+      "Claude floor plan prompt",
+      "ChatGPT 3D house model",
+      "AI interior design and virtual home tour"
+    ],
+    "chat": "claude",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
