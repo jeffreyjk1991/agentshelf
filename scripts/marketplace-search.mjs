@@ -20,7 +20,7 @@ const questions=[
 ];
 export function marketplaceMetadata(url,title,description,count){
  const overrides={
-  '/':['Free AI Agent Marketplace & No-Code AI Agent Builder | AIBin','Explore '+count+' free AI helpers: reusable agents, prompt templates, browser tools and automation instructions. Create an AI agent for ChatGPT, Claude or Gemini without coding.'],
+  '/':['Free AI Workflows & No-Code AI Agent Builder | AIBin','Free, ready-to-use AI workflows for ChatGPT, Claude and Gemini. Describe a task, build an agent or use a browser tool. No coding required.'],
   '/ai-agent-directory':['Free AI Agent Directory — '+count+' Agents & Tools | AIBin','Browse the complete AIBin catalog by execution type: free AI chat instructions, scheduled task templates, browser tools and on-demand data workflows.'],
   '/agent-packs':['Free AI Prompt Marketplace — 24 Reusable Prompt Templates | AIBin','Explore four free prompt packs for careers, creators, planning and work. Download reusable AI instructions and customize them in ChatGPT, Claude or Gemini.'],
   '/creators':['AI Creator Marketplace — Discover & Share AI Agents | AIBin','Discover reviewed AI agent contributions and public creator collections. Share your original assistant instructions or supported link on AIBin; free submissions, no payouts.'],
