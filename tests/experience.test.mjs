@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync('dist/'+p,'utf8');
 const templates=JSON.parse(read('agent-experience.json')).templates;
 const home=read('index.html'),builder=read('make-agent.html');
 test('task-first builder creates tailored instructions locally with a supported provider',()=>{
- assert.equal(templates.length,167);
+ assert.equal(templates.length,168);
  const request='Find job openings for a data analyst every morning';
  const x=buildVibeAgent({goal:request,templates});
  assert.equal(x.frequency,'daily');assert.equal(x.template.path,'/automations/job-opening-scout');
