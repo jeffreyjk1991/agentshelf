@@ -5,6 +5,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createServer} from 'node:http';
 const root=path.resolve('dist');
+const homepageCatalogs=['catalog.json','prompt-agents/catalog.json','automations/catalog.json','everyday/catalog.json','live-agents/catalog.json'];
+const [baseAgents,promptAgents,automations,browserTools,liveTools]=await Promise.all(
+ homepageCatalogs.map(async file=>JSON.parse(await fs.readFile(file,'utf8')).length));
+const agentCardCount=baseAgents+promptAgents;
+const homepageCardCount=agentCardCount+automations+browserTools+liveTools;
+const toolsCardCount=browserTools+liveTools+1; // Reel Maker is generated separately.
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml','.txt':'text/plain'};
 const events=[],traffic=[],newsletterRequests=[];
 let community=[],catalogFailures=0;
@@ -119,14 +125,14 @@ try{
  await run('Homepage responsive, compact and fully navigable',async()=>{
   for(const w of [360,390,768,1280]){const {c,p,errors}=await ctx(w);try{
    await go(p,'/');await p.waitForSelector('#search-grid.library-ready');assert.equal(await p.locator('.vibe-form').count(),1);assert.equal(await p.locator('#search-grid > [data-agent]:visible').count(),6);
-   assert.equal(await p.locator('#search-grid > [data-agent]').count(),213);assert.equal(await p.locator('.recurring-strip,.intent-shortcuts,.home-actions').count(),0);
+   assert.equal(await p.locator('#search-grid > [data-agent]').count(),homepageCardCount);assert.equal(await p.locator('.recurring-strip,.intent-shortcuts,.home-actions').count(),0);
    assert.equal(await p.locator('.home-category-filters [data-filter="All"]').getAttribute('aria-pressed'),'true');
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow at '+w);
    await p.locator('[data-filter="Photography"]').click();assert.equal(await p.locator('[data-filter="Photography"]').getAttribute('aria-pressed'),'true');
    assert.ok((await p.locator('#search-grid > [data-agent]:visible').count())>0);
    assert.ok(await p.locator('#search-grid > [data-agent]:visible').evaluateAll(nodes=>nodes.every(n=>n.dataset.category==='Photography')));
    await p.locator('[data-filter="All"]').click();await p.locator('#search').fill('passport photo');assert.ok((await p.locator('#search-grid > [data-agent]:visible').first().textContent()).includes('Passport Photo'));
-   await p.locator('#search').fill('zzzzzznotanagent');await visible(p,'#empty');await p.locator('#search').fill('');await p.locator('#show-more').click();assert.equal(await p.locator('#search-grid > [data-agent]:visible').count(),213);
+   await p.locator('#search').fill('zzzzzznotanagent');await visible(p,'#empty');await p.locator('#search').fill('');await p.locator('#show-more').click();assert.equal(await p.locator('#search-grid > [data-agent]:visible').count(),homepageCardCount);
    assert.deepEqual(errors,[]);
   }finally{await c.close();}}
  });
@@ -140,7 +146,7 @@ try{
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Header overflow at '+w);
    if(w===390||w===1280){for(const [name,path] of paths){await nav.getByRole('link',{name,exact:true}).click();await p.waitForLoadState('domcontentloaded');assert.equal(new URL(p.url()).pathname,path);assert.equal(await p.locator('.market-nav [aria-current]').count(),1);assert.ok(await p.locator('.market-nav [aria-current]').textContent()===name);}}
    if(w===390||w===1280){for(const [name,path] of [['Create an agent','/make-agent'],['Automations','/automations'],['My Agents','/my-agents']]){await nav.getByRole('link',{name:'Agents',exact:true}).click();await p.locator('.agent-section-links').getByRole('link',{name,exact:true}).click();await p.waitForLoadState('domcontentloaded');assert.equal(new URL(p.url()).pathname,path);assert.equal(await p.locator('.market-nav [aria-current]').textContent(),'Agents');}}
-   await nav.getByRole('link',{name:'Tools',exact:true}).click();await p.waitForSelector('#search-grid.library-ready');assert.equal(await p.locator('#search-grid > [data-agent]').count(),46);assert.equal(await p.locator('#search-grid > [data-agent]:visible').count(),12);await p.locator('#search').fill('unit price');assert.match(await p.locator('#search-grid > [data-agent]:visible').first().textContent(),/Unit Price/i);await p.locator('#search').fill('');await p.locator('#show-more').click();assert.equal(await p.locator('#search-grid > [data-agent]:visible').count(),46);assert.deepEqual(errors,[]);
+   await nav.getByRole('link',{name:'Tools',exact:true}).click();await p.waitForSelector('#search-grid.library-ready');assert.equal(await p.locator('#search-grid > [data-agent]').count(),toolsCardCount);assert.equal(await p.locator('#search-grid > [data-agent]:visible').count(),12);await p.locator('#search').fill('unit price');assert.match(await p.locator('#search-grid > [data-agent]:visible').first().textContent(),/Unit Price/i);await p.locator('#search').fill('');await p.locator('#show-more').click();assert.equal(await p.locator('#search-grid > [data-agent]:visible').count(),toolsCardCount);assert.deepEqual(errors,[]);
   }finally{await c.close();}}
  });
  await run('Personalized builder, retry, invalidation, clipboard, download and save',async()=>{
@@ -191,7 +197,7 @@ try{
    assert.equal(bounds.collision,false,'Robot overlaps text at '+w+': '+JSON.stringify(bounds.geometry));assert.equal(bounds.textClipped,false,'Headline clipped at '+w+': '+JSON.stringify(bounds.geometry));assert.equal(bounds.contained,true,'Robot clipped at '+w);assert.ok(bounds.before.every((v,i)=>v<=bounds.after[i]+1),'Robot adds hero space at '+w+': '+JSON.stringify(bounds));assert.equal(bounds.motion,'none');assert.ok(bounds.size>=(w>=1024?100:60),'Robot too small at '+w);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await p.emulateMedia({reducedMotion:'no-preference'});
    assert.ok(await p.locator('.robot-wave').evaluate(node=>{const a=node.getAnimations()[0];if(!a)return false;a.pause();a.currentTime=200;const x=getComputedStyle(node).transform;a.currentTime=650;const y=getComputedStyle(node).transform;a.play();return x!==y;}),'Robot wave is not visibly moving');
-   for(const [url,total,query,match] of [['/open-source',142,'passport photo',/Passport Photo/i],['/tools',46,'unit price',/Unit Price/i]]){
+   for(const [url,total,query,match] of [['/open-source',agentCardCount,'passport photo',/Passport Photo/i],['/tools',toolsCardCount,'unit price',/Unit Price/i]]){
     await go(p,url);await p.waitForSelector('#search-grid.library-ready');await visible(p,'.collection-flow');assert.equal(await p.locator('.flow-node').count(),3);await visible(p,'.flow-example');await visible(p,'.flow-output strong');await visible(p,'.flow-replay');assert.equal(await p.locator('#search-grid > [data-agent]').count(),total);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Library overflow '+url+' at '+w);
     assert.ok(await p.locator('.collection-flow,.mini-card:visible').evaluateAll(nodes=>nodes.every(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;})));
     if(w===390){const motion=await p.locator('.flow-track>span').evaluate(node=>{const a=node.getAnimations()[0];if(!a)return false;a.pause();a.currentTime=100;const x=getComputedStyle(node).transform;a.currentTime=2400;const y=getComputedStyle(node).transform;a.finish();return x!==y;});assert.ok(motion,'Progress bar must visibly advance');await p.locator('.flow-replay').click();assert.ok(await p.locator('.flow-track>span').evaluate(node=>node.getAnimations().some(a=>a.playState==='running'&&a.currentTime<1000)),'Replay failed');}
