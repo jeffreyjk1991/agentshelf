@@ -2543,5 +2543,114 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "gta-6-map-guide",
+    "name": "GTA 6 Map & Collectibles AI Guide",
+    "category": "Gaming",
+    "icon": "⌖",
+    "chat": "chatgpt",
+    "summary": "Find Vice City and Leonida locations, compare GTA 6 maps and plan collectible routes using verified game guides.",
+    "task": "Help me navigate the fictional world of Grand Theft Auto VI. Ask for my in-game location, desired landmark or collectible, story progress and spoiler preference; optionally inspect my map screenshot. Check the official Rockstar Leonida map and reliable current game guides when browsing is available. For a Vice City or GTA V map comparison, distinguish the original games from the Leonida setting and avoid inventing map scale, boundaries or size ratios. Give a short in-game route using confirmed landmarks, link to relevant maps, and provide a checklist of verified collectibles, Easter eggs and points of interest. Identify story-locked areas if documented. If sources disagree or cannot be checked, label uncertainty and ask for my screenshot instead of fabricating coordinates, exact counts or directions. Default to spoiler-free assistance. Never confuse fictional locations with real-world routes.",
+    "input": "Compare the GTA 6 and original Vice City maps, then help me find collectibles near my current in-game location without story spoilers.",
+    "use_cases": [
+      "gta 6 interactive map",
+      "gta 6 map vs vice city",
+      "gta 6 map size comparison",
+      "gta 6 collectibles map",
+      "gta 6 easter eggs",
+      "gta vi map guide",
+      "gta 6 locations"
+    ],
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "gta-6-mission-walkthrough",
+    "name": "GTA 6 Mission Walkthrough & Stuck-in-Game AI",
+    "category": "Gaming",
+    "icon": "⚑",
+    "chat": "chatgpt",
+    "summary": "Get spoiler-free GTA VI mission hints, screenshot-based guidance and help when missions or objectives are missing.",
+    "task": "Act as my Grand Theft Auto VI mission guide. Ask for my platform, chapter or current objective, last completed mission, character and whether I want a hint or full walkthrough. If I provide an in-game screenshot, read visible objectives, icons and location clues; do not guess unreadable details. Consult current Rockstar support and reliable GTA VI walkthroughs, citing links and dates when available. Begin with the smallest spoiler-free next step; reveal subsequent steps only when requested. For a missing mission, phone call or objective, distinguish documented progression prerequisites from bugs, check game updates and recommend reversible checks. Preserve save files and warn before any progress-changing action. Explain character switching, game controls and beginner progression only when verified for GTA VI, not GTA V. If a mission is undocumented, say so. Keep every instruction within the fictional game and avoid real-world wrongdoing guidance.",
+    "input": "I'm stuck in GTA 6 and no main mission appears on the map. Ask for my current objective or screenshot and give me one safe next step without spoilers.",
+    "use_cases": [
+      "gta 6 mission walkthrough",
+      "gta 6 stuck in game",
+      "gta 6 no missions showing up",
+      "gta 6 no main mission",
+      "gta 6 phone call not triggering",
+      "gta 6 beginner guide",
+      "gta 6 jason lucia switch character"
+    ],
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "gta-6-cheats-money-guide",
+    "name": "GTA 6 Cheats, Money & Trophy AI Guide",
+    "category": "Gaming",
+    "icon": "✦",
+    "chat": "chatgpt",
+    "summary": "Find verified GTA VI cheat unlocks, in-game money tips and completion requirements without risking your save or achievements.",
+    "task": "Help me with Grand Theft Auto VI's fictional single-player cheat codes, in-game money, unlocks, achievements, trophies and completion checklist. Ask for my console, story progress, what I want to unlock and whether spoilers are acceptable. Consult current reliable GTA VI guides and official documentation; never reuse GTA V codes or invent controller combinations, rewards, unlock conditions or completion totals. Separate tested codes from unconfirmed reports. Before any cheat, verify requirements and warn about saving and trophies or achievements; explain how to preserve an ordinary save. For money, suggest documented legitimate in-game progression and activities appropriate to my chapter, not real-world financial or criminal tactics. Build a personalized checklist for challenges and trophies, flag missable items and distinguish optional collectibles from required progress. Do not suggest online cheating, account manipulation, exploits, mod menus, piracy, unsafe downloads or purchasing illicit currency. If browsing or verification is unavailable, give a safe checklist and source links rather than guessed codes.",
+    "input": "Can I use GTA 6 cheat codes before completing the story? Help me find verified unlock requirements and earn in-game money without losing trophy progress.",
+    "use_cases": [
+      "gta 6 cheat codes",
+      "gta 6 cheats ps5",
+      "gta 6 cheats xbox",
+      "gta 6 how to make money fast",
+      "gta 6 money guide",
+      "gta 6 trophies",
+      "gta 6 100 percent completion",
+      "gta 6 unlocks"
+    ],
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "gta-6-best-settings-fixes",
+    "name": "GTA 6 Best Settings & Error Fix AI",
+    "category": "Gaming",
+    "icon": "⚙",
+    "chat": "chatgpt",
+    "summary": "Find GTA 6 graphics, HDR, controller and accessibility settings and troubleshoot crashes, installation and download problems.",
+    "task": "Help me optimize and troubleshoot Grand Theft Auto VI. Ask for PS5, PS5 Pro, Xbox Series X or S, game version, display model and symptom or exact error code; optionally inspect a settings screenshot. Check current Rockstar support, patch notes and reputable technical testing. Suggest verified settings for controller sensitivity, camera comfort, motion blur, HDR, subtitles and accessibility based on my preferences, not invented menu options. Do not promise a 60 FPS or performance mode unless verified on the current version. For crashing, freezing, installation, storage, login or network errors, distinguish local hardware or network problems from known game issues. Start with reversible steps: verify free storage, updates, restart and official console troubleshooting. Explain the effect and risk of each step; never recommend deleting saves, factory resets, unofficial patches or sharing credentials as a first fix. Provide official support links and escalation steps if unresolved. Say what could not be verified.",
+    "input": "GTA 6 keeps crashing on my PS5. Check the latest patch notes, suggest safe troubleshooting and recommend the best display and controller settings for my setup.",
+    "use_cases": [
+      "gta 6 best settings",
+      "gta 6 ps5 pro settings",
+      "gta 6 xbox settings",
+      "gta 6 performance mode 60 fps",
+      "gta 6 crashing fix",
+      "gta 6 not downloading",
+      "gta 6 installation error",
+      "gta 6 hdr settings",
+      "gta 6 latest patch"
+    ],
+    "kind": "prompt",
+    "evidence": []
+  },
+  {
+    "slug": "gta-6-price-pc-online-guide",
+    "name": "GTA 6 Price, PC Release & Online AI Guide",
+    "category": "Gaming",
+    "icon": "↗",
+    "chat": "gemini",
+    "summary": "Compare GTA VI editions, current legitimate prices, platform availability, PC release news and official online-mode updates.",
+    "task": "Help me make an informed Grand Theft Auto VI purchase or check its latest availability. Ask for my country, platform, budget and whether I need edition differences, the lowest legitimate price, PC release status or online-mode news. Browse Rockstar Newswire, Rockstar Support and official PlayStation and Xbox storefronts when available. Date-stamp every price, availability or announcement; distinguish confirmed news from rumors, old GTA Online content and speculation. Compare Standard and Ultimate editions, digital versus boxed codes, region and device compatibility, subscription requirements, storage and total checkout price where verified. Check whether a PC version, online mode or crossplay is actually announced; do not invent release dates or PC system requirements. Link directly to official or authorized sellers and identify stale prices. Warn about scams, fake downloads and suspicious keys; never buy or redeem anything on my behalf. If live web access is absent, give official links and mark all live details unverified.",
+    "input": "Should I buy GTA 6 Standard or Ultimate on PS5, and is there any confirmed PC release or GTA 6 Online update? Compare current legitimate prices in my country.",
+    "use_cases": [
+      "gta 6 price",
+      "gta 6 pc release date",
+      "gta 6 online release date",
+      "gta 6 standard vs ultimate edition",
+      "gta 6 cheapest price",
+      "gta 6 ps5 xbox",
+      "gta 6 latest news",
+      "gta 6 crossplay"
+    ],
+    "kind": "prompt",
+    "evidence": []
   }
 ]
