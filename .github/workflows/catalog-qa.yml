@@ -17,6 +17,8 @@ jobs:
           persist-credentials: false
       - name: Runtime versions
         run: node --version && python3 --version
+      - name: Install build dependencies
+        run: npm install --package-lock=false --ignore-scripts
       - name: Build and run all existing tests
         run: npm run verify:deploy
   public-data-providers:
@@ -47,6 +49,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Install build dependencies
+        run: npm install --package-lock=false --ignore-scripts
       - name: Build catalog
         run: npm run build
       - name: Install isolated browser test dependency
