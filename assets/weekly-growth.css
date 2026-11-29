@@ -17,43 +17,20 @@
 .weekly-manage{padding:15px;border:1px solid var(--border);border-radius:11px;background:var(--card);margin:16px 0}
 @media(max-width:650px){.weekly-signup{grid-template-columns:1fr;gap:12px;padding:14px;margin-top:22px}.weekly-copy h2{font-size:17px}.daily-pick{flex-direction:column;align-items:flex-start;gap:5px}.daily-pick p{max-width:none;text-align:left;font-size:12px}.weekly-email-visible{font-size:16px}.weekly-input-row .btn{padding:8px 10px}}
 
-/* Homepage: all supporting panels align to the same edges as the agent grid.
-   Keep the hero, the blog signup and the standalone newsletter unchanged. */
-main.wrap:has(> #agents .home-agent-grid) {
- --home-panel-gap:10px;
- --home-panel-padding:14px;
- --home-panel-radius:12px;
-}
-main.wrap:has(> #agents .home-agent-grid) > :is(.home-categories,.growth-discovery,.weekly-signup){
- width:100%;max-width:none;margin-inline:0;box-sizing:border-box;
-}
-main.wrap:has(> #agents .home-agent-grid) > .home-help{
- margin:16px 0 12px;line-height:1.65;
-}
-main.wrap:has(> #agents .home-agent-grid) > .home-categories{
- background:#fffefa;border:1px solid var(--border);border-radius:var(--home-panel-radius);
- padding:0 var(--home-panel-padding);margin-block:0;
-}
-main.wrap:has(> #agents .home-agent-grid) > .home-categories[open]{padding-bottom:var(--home-panel-padding)}
-main.wrap:has(> #agents .home-agent-grid) > .growth-discovery{
- display:grid;gap:var(--home-panel-gap);margin-block:var(--home-panel-gap) 0;
-}
-main.wrap:has(> #agents .home-agent-grid) :is(.daily-pick,.growth-trending){
- width:100%;margin:0;border-radius:var(--home-panel-radius);padding:var(--home-panel-padding);
-}
-main.wrap:has(> #agents .home-agent-grid) .growth-trending{padding-block:0}
-main.wrap:has(> #agents .home-agent-grid) .growth-trending[open]{padding-bottom:var(--home-panel-padding)}
-main.wrap:has(> #agents .home-agent-grid) :is(.home-categories,.growth-trending)>summary{
- min-height:46px;padding:12px 0;font-size:14px;line-height:1.4;
-}
-main.wrap:has(> #agents .home-agent-grid) > .weekly-signup{
- margin-block:var(--home-panel-gap) 0;padding:var(--home-panel-padding);border-radius:var(--home-panel-radius);gap:18px;
-}
+/* Keep the remaining home panels on one grid; trending belongs in the Agents library. */
+main.wrap:has(> #agents .home-agent-grid){--home-panel-gap:10px;--home-panel-padding:14px;--home-panel-radius:12px}
+main.wrap:has(> #agents .home-agent-grid)>:is(.growth-discovery,.weekly-signup){width:100%;max-width:none;margin:var(--home-panel-gap) 0 0;box-sizing:border-box}
+main.wrap:has(> #agents .home-agent-grid)>.home-help{margin:16px 0 12px;line-height:1.65}
+main.wrap:has(> #agents .home-agent-grid) .daily-pick{width:100%;margin:0;border-radius:var(--home-panel-radius);padding:var(--home-panel-padding)}
+main.wrap:has(> #agents .home-agent-grid)>.weekly-signup{padding:var(--home-panel-padding);border-radius:var(--home-panel-radius);gap:18px}
 main.wrap:has(> #agents .home-agent-grid) .weekly-copy h2{font-size:18px;line-height:1.3}
-main.wrap:has(> #agents .home-agent-grid) .weekly-form{align-self:center}
 main.wrap:has(> #agents .home-agent-grid) .weekly-hint{margin-bottom:0}
+.agents-collection>.growth-trending{width:100%;max-width:none;margin:14px 0;padding:0 14px;border-radius:12px;box-sizing:border-box}
+.agents-collection>.growth-trending>summary{min-height:44px;padding:10px 0;font-size:14px;line-height:1.4}
+.agents-collection>.growth-trending[open]{padding-bottom:12px}
 @media(max-width:650px){
  main.wrap:has(> #agents .home-agent-grid){--home-panel-padding:12px}
- main.wrap:has(> #agents .home-agent-grid) > .weekly-signup{gap:12px}
+ main.wrap:has(> #agents .home-agent-grid)>.weekly-signup{gap:12px}
  main.wrap:has(> #agents .home-agent-grid) .weekly-copy h2{font-size:17px}
+ .agents-collection>.growth-trending{padding-inline:12px}
 }
