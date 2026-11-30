@@ -238,3 +238,51 @@ test('reader creator and everyday practice examples use existing public routes',
  assert.ok(read('my-agents.html').includes('content="noindex,follow"'));
  assert.ok(!map.includes('/my-agents</loc>'));
 });
+
+
+test('builder, coding and competitor gap workflows give concrete evidence-first examples',()=>{
+ const cases=[
+  [
+    "/make-agent",
+    "Test your first AI agent with a real example",
+    [
+      "/blog/write-ai-agent-instructions",
+      "/blog/test-ai-agent-workflows",
+      "/automations/weekly-meal-planner"
+    ],
+    "Example: create an assistant that turns your weekly grocery budget and pantry list into five dinners and a shopping list"
+  ],
+  [
+    "/agents/seo-content-gap",
+    "Example: turn a competitor content gap into a useful page update",
+    [
+      "/agents/seo-auditor",
+      "/agents/content-brief-creator",
+      "/blog/ai-agents-for-seo"
+    ],
+    "Suppose your bicycle repair page explains prices, while two fictional comparison pages cover appointment preparation but neither answers how long a basic tune-up takes"
+  ],
+  [
+    "/categories/coding",
+    "Choose an AI coding assistant for debugging, review or tests",
+    [
+      "/agents/bug-explainer",
+      "/agents/coding-assistant",
+      "/agents/code-review-helper",
+      "/agents/test-plan-generator",
+      "/blog/ai-agents-for-coding"
+    ],
+    "If a small Python function returns the wrong total, start with the exact error or wrong output, a minimal snippet and the expected result"
+  ]
+];
+ for(const [route,heading,targets,marker] of cases){
+  const html=read(route.slice(1)+'.html');
+  const workflow=html.match(/<section class="related-section" data-task-workflow>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(workflow?.includes(heading),route);assert.ok(workflow.includes(marker),route);
+  for(const target of targets){assert.ok(workflow.includes('href="'+target+'"'),target);assert.ok(fs.existsSync('dist'+target+'.html'),target);}
+  if(indexed){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(map.includes('https://www.aibin.me'+route+'</loc>'));}
+  else assert.ok(html.includes('content="noindex,follow"'),route);
+ }
+ assert.ok(read('my-agents.html').includes('content="noindex,follow"'));
+ assert.ok(!map.includes('/my-agents</loc>'));
+});
