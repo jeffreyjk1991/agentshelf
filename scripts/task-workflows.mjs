@@ -27,6 +27,68 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/make-agent": {
+    "heading": "Test your first AI agent with a real example",
+    "copy": "Example: create an assistant that turns your weekly grocery budget and pantry list into five dinners and a shopping list. Describe the job, expected output and constraints: two people, $60 total, no peanuts, use pantry items first, ask before substituting an allergy-sensitive ingredient. Create the instructions, copy them into your chosen chat and try a fictional pantry list. Check the budget arithmetic, quantities and allergy constraints; then test with a missing budget to see whether it asks instead of guessing. Edit the instructions if either test fails. Save the prompt for reuse; a recurring run needs scheduling support and confirmation in your chat.",
+    "links": [
+      [
+        "/blog/write-ai-agent-instructions",
+        "Write clearer agent instructions"
+      ],
+      [
+        "/blog/test-ai-agent-workflows",
+        "Test an AI agent before relying on it"
+      ],
+      [
+        "/automations/weekly-meal-planner",
+        "Use a recurring meal plan template"
+      ]
+    ]
+  },
+  "/agents/seo-content-gap": {
+    "heading": "Example: turn a competitor content gap into a useful page update",
+    "copy": "Suppose your bicycle repair page explains prices, while two fictional comparison pages cover appointment preparation but neither answers how long a basic tune-up takes. Ask the agent for a matrix of question, evidence URL or supplied excerpt, coverage, missing information and proposed improvement. Mark the turnaround question as a hypothesis until you confirm demand with actual customer questions or Search Console; publish a realistic answer only after your shop verifies its turnaround range and exceptions. Link to relevant service details instead of copying competitors. A missing topic is not proof of search volume or a ranking opportunity.",
+    "links": [
+      [
+        "/agents/seo-auditor",
+        "Audit the current page"
+      ],
+      [
+        "/agents/content-brief-creator",
+        "Turn verified gaps into a content brief"
+      ],
+      [
+        "/blog/ai-agents-for-seo",
+        "Read the SEO workflow guide"
+      ]
+    ]
+  },
+  "/categories/coding": {
+    "heading": "Choose an AI coding assistant for debugging, review or tests",
+    "copy": "If a small Python function returns the wrong total, start with the exact error or wrong output, a minimal snippet and the expected result. Use the bug explainer to identify the cause, the coding assistant to propose a minimal fix, then the code review helper and test plan generator to check empty inputs, normal values and edge cases. Remove API keys, private URLs and customer data before sharing code. These are free reusable instructions, not a hosted code runner: run the proposed tests in your own environment and review the diff before applying changes.",
+    "links": [
+      [
+        "/agents/bug-explainer",
+        "Explain an error in plain language"
+      ],
+      [
+        "/agents/coding-assistant",
+        "Draft a small code fix"
+      ],
+      [
+        "/agents/code-review-helper",
+        "Review the proposed change"
+      ],
+      [
+        "/agents/test-plan-generator",
+        "Generate a test plan"
+      ],
+      [
+        "/blog/ai-agents-for-coding",
+        "Read the coding workflow guide"
+      ]
+    ]
+  },
   "/agents/fictional-character-builder": {
     "heading": "Create an original character sheet and test the voice",
     "copy": "Example: a retired lighthouse keeper who wants to solve a missing-logbook mystery but dislikes asking for help. Ask for a compact character sheet with motive, contradiction, knowledge limits, voice, three sample lines and an opening scene. Test the same character in a friendly exchange and a disagreement; revise any contradictions before reusing the sheet in another scene. Keep fictional facts in a separate continuity note. This prompt creates text instructions for your chat, not a hosted roleplay character or an image.",
