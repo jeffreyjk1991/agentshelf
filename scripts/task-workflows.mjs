@@ -27,6 +27,64 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/fictional-character-builder": {
+    "heading": "Create an original character sheet and test the voice",
+    "copy": "Example: a retired lighthouse keeper who wants to solve a missing-logbook mystery but dislikes asking for help. Ask for a compact character sheet with motive, contradiction, knowledge limits, voice, three sample lines and an opening scene. Test the same character in a friendly exchange and a disagreement; revise any contradictions before reusing the sheet in another scene. Keep fictional facts in a separate continuity note. This prompt creates text instructions for your chat, not a hosted roleplay character or an image.",
+    "links": [
+      [
+        "/agents/story-outline-writer",
+        "Turn the character into a story outline"
+      ]
+    ]
+  },
+  "/agents/bug-explainer": {
+    "heading": "How to ask AI to explain a Python error",
+    "copy": "Example: a list contains two items, but your code asks for the item at index 2 and raises IndexError. Share the exact error, a minimal reproducible snippet, Python version, expected result and actual result; remove secrets and private paths. Ask why the error happens, which index values are valid, whether the code should skip missing items or report them, and for a small test covering empty and two-item lists. Run the test yourself before accepting the fix; this assistant does not execute or verify your code.",
+    "links": [
+      [
+        "/categories/coding",
+        "Explore coding assistants"
+      ]
+    ]
+  },
+  "/agents/book-recommendation": {
+    "heading": "Get a spoiler-free reading list based on books you liked",
+    "copy": "Example: I enjoy locked-room mysteries with fair clues, little violence and a short reading commitment; I have already read three titles that I will list. Ask for five different books, with author, why each matches those preferences, tone and approximate length if known. Request a mix of close matches and one clearly labeled stretch pick. Verify author and title in a library catalog before borrowing, and ask for edition-specific page counts only when a reliable source is available. Do not request plot twists or current stock unless the chat can check them.",
+    "links": [
+      [
+        "/agents/research-brief-builder",
+        "Research a nonfiction reading topic"
+      ]
+    ]
+  },
+  "/agents/language-practice": {
+    "heading": "Practice a ten-minute conversation with AI",
+    "copy": "Example: practice beginner Italian at a train ticket counter. Ask the chat to play the clerk and wait after one short question at a time. After five turns, request two important corrections, three useful phrases and a replay of the same scene with a different destination. Type your answers or use voice only if your chat supports it; check important translations independently. To repeat the exercise daily, confirm a schedule in a compatible chat rather than assuming the prompt runs in the background.",
+    "links": [
+      [
+        "/automations/language-practice-routine",
+        "Set up a recurring language practice routine"
+      ]
+    ]
+  },
+  "/agents/personal-ai-assistant": {
+    "heading": "Plan your day and decide what needs a reminder",
+    "copy": "Example: you have three hours of flexible time, a report due at 4 PM, a grocery stop and a call with a friend. Ask for a time-blocked plan, two buffers, the first concrete action and one task to defer if time runs short. Share only the information necessary for the plan. For recurring check-ins or calendar summaries, choose a compatible scheduling template and confirm access and timing in your chat. AIBin supplies instructions and does not read your calendar or send reminders.",
+    "links": [
+      [
+        "/automations/work-priority-planner",
+        "Set up a workday priority check-in"
+      ],
+      [
+        "/automations/calendar-day-ahead",
+        "Plan tomorrow from your calendar"
+      ],
+      [
+        "/make-agent",
+        "Customize your own assistant"
+      ]
+    ]
+  },
   "/agents/ai-tool-selector": {
     "heading": "How to choose an AI assistant for your actual work",
     "copy": "Start with one repeatable task rather than a brand ranking. For example, compare ChatGPT, Claude and Gemini using the same fictional meeting notes: ask for a five-line summary, a list of decisions and action items with owners. Score each result for accuracy, omissions, useful formatting and editing time. Then check your own account for file support, browsing, usage limits, privacy settings and current cost. Do not upload confidential notes until you have verified the provider and your organization's policy. AIBin provides the comparison instructions, not subscriptions or a live benchmark.",

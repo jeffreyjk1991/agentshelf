@@ -180,3 +180,61 @@ test('task-first AI selection and marketing examples link to real canonical work
  assert.ok(read('my-agents.html').includes('content="noindex,follow"'));
  assert.ok(!map.includes('/my-agents</loc>'));
 });
+
+
+test('reader creator and everyday practice examples use existing public routes',()=>{
+ const cases=[
+  [
+    "/agents/fictional-character-builder",
+    "Create an original character sheet and test the voice",
+    [
+      "/agents/story-outline-writer"
+    ],
+    "Example: a retired lighthouse keeper who wants to solve a missing-logbook mystery but dislikes asking for help"
+  ],
+  [
+    "/agents/bug-explainer",
+    "How to ask AI to explain a Python error",
+    [
+      "/categories/coding"
+    ],
+    "Example: a list contains two items, but your code asks for the item at index 2 and raises IndexError"
+  ],
+  [
+    "/agents/book-recommendation",
+    "Get a spoiler-free reading list based on books you liked",
+    [
+      "/agents/research-brief-builder"
+    ],
+    "Example: I enjoy locked-room mysteries with fair clues, little violence and a short reading commitment; I have already read three titles that I will list"
+  ],
+  [
+    "/agents/language-practice",
+    "Practice a ten-minute conversation with AI",
+    [
+      "/automations/language-practice-routine"
+    ],
+    "Example: practice beginner Italian at a train ticket counter"
+  ],
+  [
+    "/agents/personal-ai-assistant",
+    "Plan your day and decide what needs a reminder",
+    [
+      "/automations/work-priority-planner",
+      "/automations/calendar-day-ahead",
+      "/make-agent"
+    ],
+    "Example: you have three hours of flexible time, a report due at 4 PM, a grocery stop and a call with a friend"
+  ]
+];
+ for(const [route,heading,targets,marker] of cases){
+  const html=read(route.slice(1)+'.html');
+  const workflow=html.match(/<section class="related-section" data-task-workflow>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(workflow?.includes(heading),route);assert.ok(workflow.includes(marker),route);
+  for(const target of targets){assert.ok(workflow.includes('href="'+target+'"'),target);assert.ok(fs.existsSync('dist'+target+'.html'),target);}
+  if(indexed){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(map.includes('https://www.aibin.me'+route+'</loc>'));}
+  else assert.ok(html.includes('content="noindex,follow"'),route);
+ }
+ assert.ok(read('my-agents.html').includes('content="noindex,follow"'));
+ assert.ok(!map.includes('/my-agents</loc>'));
+});
