@@ -161,3 +161,22 @@ test('newsletter is a single-step subscription with visible consent notice',()=>
 test('developer hub contains technical workflows and ten distinct public repositories',()=>{const h=read('developers.html');assert.ok(h.includes('5 technical AI automation patterns'));assert.ok(h.includes('10 public GitHub repositories'));assert.ok(h.includes('github.com/langchain-ai/langgraph'));assert.ok(h.includes('github.com/modelcontextprotocol/servers'));assert.ok(h.includes('href="/blog/what-is-mcp-for-ai-agents"'));assert.ok(home.includes('href="/developers">Developers'));});
 
 test('homepage excludes category disclosure and trending, which belongs in Agents',()=>{assert.ok(!home.includes('class="quiet-details home-categories"'));assert.ok(!home.includes('id="trending-panel"'));const agents=read('open-source.html');assert.ok(agents.includes('id="trending-panel"'));assert.ok(agents.includes('Browse assistant categories'));assert.ok(!agents.includes('id="daily-agent"'));});
+
+test('task-first AI selection and marketing examples link to real canonical workflows',()=>{
+ const cases=[
+ ['/agents/ai-tool-selector','How to choose an AI assistant for your actual work',['/ai-agents-for-chatgpt','/ai-agents-for-claude','/ai-agents-for-gemini'],'fictional meeting notes'],
+ ['/categories/marketing','A simple AI marketing workflow for a small business',['/agents/content-brief-creator','/agents/content-calendar','/agents/social-caption-writer','/blog/ai-agent-for-social-media-content'],'confirmed opening hours'],
+ ['/blog/ai-agent-for-social-media-content','Turn one approved idea into a scheduled content workflow',['/agents/content-calendar','/agents/social-caption-writer','/social-media-auto-posting'],'does not publish or schedule posts'],
+ ['/agents/content-calendar','Example: a one-week content calendar with a review step',['/agents/content-brief-creator','/agents/social-caption-writer','/blog/ai-agent-for-social-media-content'],'approval status']
+ ];
+ for(const [route,heading,targets,marker] of cases){
+  const html=read(route.slice(1)+'.html');
+  const workflow=html.match(/<section class="related-section" data-task-workflow>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(workflow?.includes(heading),route);assert.ok(workflow.includes(marker),route);
+  for(const target of targets){assert.ok(workflow.includes('href="'+target+'"'),target);assert.ok(fs.existsSync('dist'+target+'.html'),target);}
+  if(indexed){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(map.includes('https://www.aibin.me'+route+'</loc>'));}
+  else assert.ok(html.includes('content="noindex,follow"'),route);
+ }
+ assert.ok(read('my-agents.html').includes('content="noindex,follow"'));
+ assert.ok(!map.includes('/my-agents</loc>'));
+});
