@@ -27,6 +27,60 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/image-prompt-builder": {
+    "heading": "Turn a visual idea into a reusable image prompt",
+    "copy": "Example: create a 4:5 product announcement for a fictional ceramic mug: matte blue glaze on a pale oak table, soft side lighting, eye-level composition, empty space above the mug for a headline, no logos or lettering. Ask for the prompt and a second version with a plain background. In a chat with image generation, render a draft and check the mug handle, framing and consistency with your brief. Change one variable at a time to see what improves the result. If your chat only returns text, copy the prompt into a compatible image tool; AIBin does not render or host the image.",
+    "links": [
+      [
+        "/agents/social-post-image-prompt",
+        "Adapt a visual for social media"
+      ],
+      [
+        "/agents/illustration-prompt",
+        "Build an illustration prompt"
+      ],
+      [
+        "/agents/poster-brief",
+        "Prepare a poster layout brief"
+      ]
+    ]
+  },
+  "/agents/seo-article-rewriter": {
+    "heading": "Refresh an existing article without losing its evidence",
+    "copy": "Example: your own guide to cleaning a reusable water bottle has a long introduction and an outdated product-care claim. Supply the draft, its intended reader, the question it should answer and the current manufacturer instructions you have verified. Ask for a concise answer up front, clearer steps, a list of claims that need evidence and a before-and-after change summary. Keep your original observations and citations; do not invent tests, quotes or statistics. Review the suggested edits against the source and retain the existing URL when the topic remains the same. A rewrite is not a ranking guarantee.",
+    "links": [
+      [
+        "/agents/seo-auditor",
+        "Audit the existing page"
+      ],
+      [
+        "/agents/content-brief-creator",
+        "Plan missing useful sections"
+      ],
+      [
+        "/agents/seo-content-gap",
+        "Check evidence for content gaps"
+      ]
+    ]
+  },
+  "/agents/family-vacation-planner": {
+    "heading": "Plan a family itinerary around energy, budget and downtime",
+    "copy": "Example: plan three days in a city for two adults, one preschooler and one school-age child, with $600 for local transport, meals and activities excluding lodging. Ask for one main activity each morning, a lunch and rest break, optional afternoons, a rainy-day swap and a cost table for the whole family. Group nearby stops and identify which transport times, child admission rules and opening hours still need checking. Use age bands rather than names or birthdates. Confirm actual prices and availability with providers before booking; the planner produces a draft, not reservations.",
+    "links": [
+      [
+        "/tools/trip-budget",
+        "Calculate a trip budget"
+      ],
+      [
+        "/tools/travel-itinerary",
+        "Organize the daily itinerary"
+      ],
+      [
+        "/tools/packing-list",
+        "Build a family packing checklist"
+      ]
+    ]
+  },
   "/make-agent": {
     "heading": "Test your first AI agent with a real example",
     "copy": "Example: create an assistant that turns your weekly grocery budget and pantry list into five dinners and a shopping list. Describe the job, expected output and constraints: two people, $60 total, no peanuts, use pantry items first, ask before substituting an allergy-sensitive ingredient. Create the instructions, copy them into your chosen chat and try a fictional pantry list. Check the budget arithmetic, quantities and allergy constraints; then test with a missing budget to see whether it asks instead of guessing. Edit the instructions if either test fails. Save the prompt for reuse; a recurring run needs scheduling support and confirmation in your chat.",
