@@ -355,3 +355,24 @@ test('negotiation and consumer tool workflows explain real capabilities and pres
  assert.ok(read('my-agents.html').includes('content="noindex,follow"'));
  assert.ok(!map.includes('/my-agents</loc>'));
 });
+
+
+test('research, ecommerce, study and document workflows add source-aware practical examples',()=>{
+ const cases=[
+ ['/agents/research-brief-builder','Turn research notes into a source-backed decision brief','Keep the missing fee unresolved',['/agents/citation-helper','/agents/fact-check-guide','/agents/long-document-reader']],
+ ['/agents/product-description-writer','Write an ecommerce product description from verified specifications','hand wash only',['/agents/content-brief-creator','/agents/fact-check-guide','/agents/research-brief-builder']],
+ ['/agents/flashcard-maker','Turn study notes into flashcards and active recall questions','single answer on each card',['/agents/practice-quiz','/agents/study-schedule','/agents/long-document-reader']],
+ ['/agents/long-document-reader','Read a long document with a traceable evidence table','deadline on page 3 and an exception on page 8',['/agents/pdf-question-helper','/agents/research-brief-builder','/agents/citation-helper']]
+ ];
+ for(const [route,heading,marker,targets] of cases){
+  const html=read(route.slice(1)+'.html');
+  const workflow=html.match(/<section class="related-section" data-task-workflow>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(workflow?.includes(heading),route);assert.ok(workflow.includes(marker),route);
+  for(const target of targets){assert.ok(workflow.includes('href="'+target+'"'),target);assert.ok(fs.existsSync('dist'+target+'.html'),target);}
+  assert.ok(html.includes('data-ready-agent'),route);
+  if(indexed){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(map.includes('https://www.aibin.me'+route+'</loc>'));}
+  else assert.ok(html.includes('content="noindex,follow"'),route);
+ }
+ assert.ok(read('my-agents.html').includes('content="noindex,follow"'));
+ assert.ok(!map.includes('/my-agents</loc>'));
+});

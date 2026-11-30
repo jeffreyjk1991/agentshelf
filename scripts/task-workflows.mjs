@@ -27,6 +27,78 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/research-brief-builder": {
+    "heading": "Turn research notes into a source-backed decision brief",
+    "copy": "Example: you are comparing two fictional delivery options. Source A is a dated supplier quote for $120; Source B is a $95 quote with an unspecified delivery fee. Ask the AI to produce a short decision brief with a claim, source, date and uncertainty column. Keep the missing fee unresolved rather than declaring B cheaper. Separate your recommendation from the evidence; ask for the next question that would change the decision. Supply or authorize the sources yourself and verify citations before sharing the brief.",
+    "links": [
+      [
+        "/agents/citation-helper",
+        "Check citations"
+      ],
+      [
+        "/agents/fact-check-guide",
+        "Review factual claims"
+      ],
+      [
+        "/agents/long-document-reader",
+        "Read a longer source"
+      ]
+    ]
+  },
+  "/agents/product-description-writer": {
+    "heading": "Write an ecommerce product description from verified specifications",
+    "copy": "Example: your fictional ceramic mug is 12 oz, blue glazed stoneware, with a listed care instruction of hand wash only. Ask for a short title, two-sentence description and three product bullets using only these facts. Do not claim it is dishwasher safe, insulated, handmade or sustainably certified without evidence. Request an alternative description for a product listing with a clear customer benefit, and review dimensions, materials and care instructions before publishing.",
+    "links": [
+      [
+        "/agents/content-brief-creator",
+        "Prepare a product content brief"
+      ],
+      [
+        "/agents/fact-check-guide",
+        "Check product claims"
+      ],
+      [
+        "/agents/research-brief-builder",
+        "Organize supporting specifications"
+      ]
+    ]
+  },
+  "/agents/flashcard-maker": {
+    "heading": "Turn study notes into flashcards and active recall questions",
+    "copy": "Example: your supplied notes say that photosynthesis uses light energy to convert carbon dioxide and water into sugars and oxygen. Ask for one question about energy, one about inputs and one about outputs. Put a single answer on each card, label the source section, and ask the questions before showing the answers. Flag any inferred material instead of adding unsupported facts. After practice, separate missed cards from remembered ones and revisit the missed material later.",
+    "links": [
+      [
+        "/agents/practice-quiz",
+        "Create a practice quiz"
+      ],
+      [
+        "/agents/study-schedule",
+        "Plan review sessions"
+      ],
+      [
+        "/agents/long-document-reader",
+        "Extract relevant study notes"
+      ]
+    ]
+  },
+  "/agents/long-document-reader": {
+    "heading": "Read a long document with a traceable evidence table",
+    "copy": "Example: you upload a fictional policy document with a deadline on page 3 and an exception on page 8. Ask for a five-line summary followed by a table with the claim, page or section, short supporting passage and unresolved question. Check the exception before applying the deadline. If a page is unreadable or the chat cannot inspect the attachment, ask it to identify that gap rather than invent a reference. Use authorized documents only and verify important decisions against the original.",
+    "links": [
+      [
+        "/agents/pdf-question-helper",
+        "Ask targeted PDF questions"
+      ],
+      [
+        "/agents/research-brief-builder",
+        "Build a structured briefing"
+      ],
+      [
+        "/agents/citation-helper",
+        "Verify references"
+      ]
+    ]
+  },
   "/agents/salary-negotiation-coach": {
     "heading": "Rehearse a salary counteroffer with an AI coach",
     "copy": "Example: a fictional offer has $75,000 base pay and a $5,000 bonus. Your target is $82,000 base pay. Ask your chat to role-play a recruiter who says the salary band is fixed, one turn at a time. Practice a respectful counteroffer using two real achievements, then ask for feedback on clarity, evidence and alternatives such as a signing bonus or review date. Compare guaranteed pay separately from conditional bonuses and equity. Use anonymized figures if the offer is confidential; verify market data independently and send nothing without your review.",
