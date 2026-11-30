@@ -286,3 +286,50 @@ test('builder, coding and competitor gap workflows give concrete evidence-first 
  assert.ok(read('my-agents.html').includes('content="noindex,follow"'));
  assert.ok(!map.includes('/my-agents</loc>'));
 });
+
+
+test('image, article refresh and family planning workflows preserve existing public routes',()=>{
+ const cases=[
+  [
+    "/agents/image-prompt-builder",
+    "Turn a visual idea into a reusable image prompt",
+    [
+      "/agents/social-post-image-prompt",
+      "/agents/illustration-prompt",
+      "/agents/poster-brief"
+    ],
+    "Example: create a 4:5 product announcement for a fictional ceramic mug: matte blue glaze on a pale oak table, soft side lighting, eye-level composition, empty space above the mug for a headline, no logos or lettering"
+  ],
+  [
+    "/agents/seo-article-rewriter",
+    "Refresh an existing article without losing its evidence",
+    [
+      "/agents/seo-auditor",
+      "/agents/content-brief-creator",
+      "/agents/seo-content-gap"
+    ],
+    "Example: your own guide to cleaning a reusable water bottle has a long introduction and an outdated product-care claim"
+  ],
+  [
+    "/agents/family-vacation-planner",
+    "Plan a family itinerary around energy, budget and downtime",
+    [
+      "/tools/trip-budget",
+      "/tools/travel-itinerary",
+      "/tools/packing-list"
+    ],
+    "Example: plan three days in a city for two adults, one preschooler and one school-age child, with $600 for local transport, meals and activities excluding lodging"
+  ]
+];
+ for(const [route,heading,targets,marker] of cases){
+  const html=read(route.slice(1)+'.html');
+  const workflow=html.match(/<section class="related-section" data-task-workflow>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(workflow?.includes(heading),route);assert.ok(workflow.includes(marker),route);
+  for(const target of targets){assert.ok(workflow.includes('href="'+target+'"'),target);assert.ok(fs.existsSync('dist'+target+'.html'),target);}
+  assert.ok(html.includes('data-ready-agent'),route);
+  if(indexed){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(map.includes('https://www.aibin.me'+route+'</loc>'));}
+  else assert.ok(html.includes('content="noindex,follow"'),route);
+ }
+ assert.ok(read('my-agents.html').includes('content="noindex,follow"'));
+ assert.ok(!map.includes('/my-agents</loc>'));
+});
