@@ -333,3 +333,25 @@ test('image, article refresh and family planning workflows preserve existing pub
  assert.ok(read('my-agents.html').includes('content="noindex,follow"'));
  assert.ok(!map.includes('/my-agents</loc>'));
 });
+
+
+test('negotiation and consumer tool workflows explain real capabilities and preserve routes',()=>{
+ const cases=[
+  ['/agents/salary-negotiation-coach','Rehearse a salary counteroffer with an AI coach','one turn at a time',['/agents/job-offer-compare','/agents/interview-practice']],
+  ['/tools/meal-planner','Build a weekly dinner plan and grocery list on a budget','not exact grocery weights or live prices',['/tools/grocery-list','/tools/grocery-budget','/tools/recipe-scaler','/automations/weekly-meal-planner']],
+  ['/tools/grocery-list','Turn a meal plan into an aisle-by-aisle grocery checklist','remove the exact duplicate',['/tools/meal-planner','/tools/grocery-budget']],
+  ['/tools/road-trip-cost','Calculate round-trip gas cost and the share per traveler','$60 total, or $20 per traveler',['/tools/trip-budget','/tools/travel-itinerary','/tools/bill-split']]
+ ];
+ for(const [route,heading,marker,targets] of cases){
+  const html=read(route.slice(1)+'.html');
+  const workflow=html.match(/<section class="related-section" data-task-workflow>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(workflow?.includes(heading),route);assert.ok(workflow.includes(marker),route);
+  for(const target of targets){assert.ok(workflow.includes('href="'+target+'"'),target);assert.ok(fs.existsSync('dist'+target+'.html'),target);}
+  assert.ok(html.includes('data-ready-agent'),route);
+  if(route.startsWith('/tools/'))assert.ok(html.includes('data-tool'),route);
+  if(indexed){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(map.includes('https://www.aibin.me'+route+'</loc>'));}
+  else assert.ok(html.includes('content="noindex,follow"'),route);
+ }
+ assert.ok(read('my-agents.html').includes('content="noindex,follow"'));
+ assert.ok(!map.includes('/my-agents</loc>'));
+});

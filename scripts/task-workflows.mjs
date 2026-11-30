@@ -27,6 +27,74 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/salary-negotiation-coach": {
+    "heading": "Rehearse a salary counteroffer with an AI coach",
+    "copy": "Example: a fictional offer has $75,000 base pay and a $5,000 bonus. Your target is $82,000 base pay. Ask your chat to role-play a recruiter who says the salary band is fixed, one turn at a time. Practice a respectful counteroffer using two real achievements, then ask for feedback on clarity, evidence and alternatives such as a signing bonus or review date. Compare guaranteed pay separately from conditional bonuses and equity. Use anonymized figures if the offer is confidential; verify market data independently and send nothing without your review.",
+    "links": [
+      [
+        "/agents/job-offer-compare",
+        "Compare total compensation"
+      ],
+      [
+        "/agents/interview-practice",
+        "Practice the conversation"
+      ]
+    ]
+  },
+  "/tools/meal-planner": {
+    "heading": "Build a weekly dinner plan and grocery list on a budget",
+    "copy": "Example: choose five days, two people and Vegetarian, then select Plan meals. Review the suggested dinners, remove ingredients already in your pantry from the copied list, and use the recipe scaler to adjust actual recipe quantities. Enter store prices and package counts in the grocery budget calculator before shopping. The browser planner suggests dinners from a curated list and combines ingredient names, not exact grocery weights or live prices. For allergies or a shared household, review ingredients and send the copied plan to others for feedback; this is not a live collaborative cart.",
+    "links": [
+      [
+        "/tools/grocery-list",
+        "Organize the remaining groceries"
+      ],
+      [
+        "/tools/grocery-budget",
+        "Check the grocery budget"
+      ],
+      [
+        "/tools/recipe-scaler",
+        "Scale recipe quantities"
+      ],
+      [
+        "/automations/weekly-meal-planner",
+        "Set up an optional weekly AI planning routine"
+      ]
+    ]
+  },
+  "/tools/grocery-list": {
+    "heading": "Turn a meal plan into an aisle-by-aisle grocery checklist",
+    "copy": "Example: enter milk, eggs, spinach, rice and bananas on separate lines, then enter rice a second time. Run the grocery list maker to group recognized items into departments and remove the exact duplicate. Check your pantry first, add package quantities where needed and review anything under Other. Copy the result to share it with a roommate or family member; live multi-user sync and retailer checkout are not part of this browser tool.",
+    "links": [
+      [
+        "/tools/meal-planner",
+        "Start with a weekly meal plan"
+      ],
+      [
+        "/tools/grocery-budget",
+        "Estimate the shopping total"
+      ]
+    ]
+  },
+  "/tools/road-trip-cost": {
+    "heading": "Calculate round-trip gas cost and the share per traveler",
+    "copy": "Example: a 240-mile outbound drive and 240-mile return equal 480 miles. Enter 480 miles, 30 MPG, an illustrative $3.75 per gallon and three people. Fuel estimate = 480 divided by 30 multiplied by 3.75 = $60 total, or $20 per traveler. Enter the complete distance including detours and use your own current fuel price. This estimate excludes tolls, parking, lodging, maintenance and rental charges; calculate those separately for the full trip budget.",
+    "links": [
+      [
+        "/tools/trip-budget",
+        "Estimate the full trip budget"
+      ],
+      [
+        "/tools/travel-itinerary",
+        "Plan the driving stops"
+      ],
+      [
+        "/tools/bill-split",
+        "Split other shared trip expenses"
+      ]
+    ]
+  },
   "/agents/image-prompt-builder": {
     "heading": "Turn a visual idea into a reusable image prompt",
     "copy": "Example: create a 4:5 product announcement for a fictional ceramic mug: matte blue glaze on a pale oak table, soft side lighting, eye-level composition, empty space above the mug for a headline, no logos or lettering. Ask for the prompt and a second version with a plain background. In a chat with image generation, render a draft and check the mug handle, framing and consistency with your brief. Change one variable at a time to see what improves the result. If your chat only returns text, copy the prompt into a compatible image tool; AIBin does not render or host the image.",
