@@ -27,6 +27,82 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/ai-tool-selector": {
+    "heading": "How to choose an AI assistant for your actual work",
+    "copy": "Start with one repeatable task rather than a brand ranking. For example, compare ChatGPT, Claude and Gemini using the same fictional meeting notes: ask for a five-line summary, a list of decisions and action items with owners. Score each result for accuracy, omissions, useful formatting and editing time. Then check your own account for file support, browsing, usage limits, privacy settings and current cost. Do not upload confidential notes until you have verified the provider and your organization's policy. AIBin provides the comparison instructions, not subscriptions or a live benchmark.",
+    "links": [
+      [
+        "/ai-agents-for-chatgpt",
+        "Browse ChatGPT workflows"
+      ],
+      [
+        "/ai-agents-for-claude",
+        "Browse Claude workflows"
+      ],
+      [
+        "/ai-agents-for-gemini",
+        "Browse Gemini workflows"
+      ]
+    ]
+  },
+  "/categories/marketing": {
+    "heading": "A simple AI marketing workflow for a small business",
+    "copy": "Begin with a factual brief: your audience, offer, actual price or availability, channel and one goal. For example, a local bicycle shop could plan a weekend repair-clinic campaign from its confirmed opening hours and service list. Draft a brief, turn it into a calendar, then write and review the captions. Check claims, image rights and any required disclosures before publishing. Keep actual campaign results separate from AI suggestions.",
+    "links": [
+      [
+        "/agents/content-brief-creator",
+        "Create the marketing brief"
+      ],
+      [
+        "/agents/content-calendar",
+        "Build the posting calendar"
+      ],
+      [
+        "/agents/social-caption-writer",
+        "Draft channel-specific captions"
+      ],
+      [
+        "/blog/ai-agent-for-social-media-content",
+        "Read the social content workflow"
+      ]
+    ]
+  },
+  "/blog/ai-agent-for-social-media-content": {
+    "heading": "Turn one approved idea into a scheduled content workflow",
+    "copy": "For example, use a confirmed bicycle repair clinic to draft three distinct posts: an announcement with verified event details, a maintenance tip, and a reminder. Ask the calendar assistant for a table with publish date, channel, draft caption, required asset and review status. Only schedule approved items. A posting integration needs separate account access and permissions; copying a prompt into a chat alone does not publish or schedule posts.",
+    "links": [
+      [
+        "/agents/content-calendar",
+        "Plan dates and topics"
+      ],
+      [
+        "/agents/social-caption-writer",
+        "Generate caption variants"
+      ],
+      [
+        "/social-media-auto-posting",
+        "Explore connected posting instructions"
+      ]
+    ]
+  },
+  "/agents/content-calendar": {
+    "heading": "Example: a one-week content calendar with a review step",
+    "copy": "Give the assistant one goal, two channels, three confirmed business facts and the number of posts you can make. Ask for a table with date, channel, topic, draft hook, asset needed and approval status. For example, plan three posts for a fictional bicycle repair clinic without inventing dates, prices or testimonials. Fill in missing facts before approving captions or scheduling publication.",
+    "links": [
+      [
+        "/agents/content-brief-creator",
+        "Prepare a factual content brief"
+      ],
+      [
+        "/agents/social-caption-writer",
+        "Draft individual captions"
+      ],
+      [
+        "/blog/ai-agent-for-social-media-content",
+        "Read the complete workflow"
+      ]
+    ]
+  },
   "/tools/flight-tracker": {
     "heading": "If your flight is delayed or canceled",
     "copy": "Start with your airline's official flight status for your exact flight and travel date. If plans change, save the airline's notice and ask the assistant to compare rebooking or refund options. Rules depend on the airline, itinerary and applicable passenger protections; confirm before accepting a change.",
