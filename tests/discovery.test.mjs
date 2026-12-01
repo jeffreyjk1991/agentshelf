@@ -376,3 +376,25 @@ test('research, ecommerce, study and document workflows add source-aware practic
  assert.ok(read('my-agents.html').includes('content="noindex,follow"'));
  assert.ok(!map.includes('/my-agents</loc>'));
 });
+
+test('travel, shared expense and business naming workflows use accurate examples',()=>{
+ const cases=[
+ ["/agents/weekend-getaway","Compare three weekend trips before committing","three two-night destinations",["/tools/trip-budget","/tools/travel-itinerary","/tools/road-trip-cost"]],
+ ["/tools/travel-itinerary","Make a flexible two-day itinerary from your own stops","does not research new attractions or optimize a route",["/agents/weekend-getaway","/tools/trip-budget","/tools/packing-list"]],
+ ["/tools/trip-budget","Calculate a two-night trip budget per person","$860 total, or $430 each",["/tools/road-trip-cost","/tools/travel-itinerary","/tools/bill-split"]],
+ ["/tools/bill-split","Split a shared restaurant bill including tax and tip","$25.25 each",["/tools/trip-budget","/tools/road-trip-cost"]],
+ ["/agents/business-name-ideas","Shortlist business names and check them before launch","does not verify availability or provide legal clearance",["/agents/small-business-plan","/agents/research-brief-builder"]]
+ ];
+ for(const [route,heading,marker,targets] of cases){
+  const html=read(route.slice(1)+'.html');
+  const workflow=html.match(/<section class="related-section" data-task-workflow>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(workflow?.includes(heading),route);assert.ok(workflow.includes(marker),route);
+  for(const target of targets){assert.ok(workflow.includes('href="'+target+'"'),target);assert.ok(fs.existsSync('dist'+target+'.html'),target);}
+  assert.ok(html.includes('data-ready-agent'),route);
+  if(route.startsWith('/tools/'))assert.ok(html.includes('data-tool'),route);
+  if(indexed){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(map.includes('https://www.aibin.me'+route+'</loc>'));}
+  else assert.ok(html.includes('content="noindex,follow"'),route);
+ }
+ assert.ok(read('my-agents.html').includes('content="noindex,follow"'));
+ assert.ok(!map.includes('/my-agents</loc>'));
+});

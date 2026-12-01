@@ -643,6 +643,88 @@ export const taskWorkflows=Object.freeze({
       ]
     ]
   },
+  "/agents/weekend-getaway": {
+    "heading": "Compare three weekend trips before committing",
+    "copy": "Example: ask for three two-night destinations within a three-hour drive of your departure city, with a $500 total budget for two adults and a preference for museums and easy walks. Request a table of estimated drive time, lodging range, activities, total cost and a rainy-day alternative. If your chat can browse, ask for dated official sources for opening hours and closures; otherwise mark them as unverified. Once you choose a destination, enter your actual quotes in the trip budget calculator and your chosen stops in the itinerary planner. This agent does not book travel.",
+    "links": [
+      [
+        "/tools/trip-budget",
+        "Estimate the total weekend cost"
+      ],
+      [
+        "/tools/travel-itinerary",
+        "Organize your selected stops"
+      ],
+      [
+        "/tools/road-trip-cost",
+        "Estimate driving costs"
+      ]
+    ]
+  },
+  "/tools/travel-itinerary": {
+    "heading": "Make a flexible two-day itinerary from your own stops",
+    "copy": "Example: enter a destination, two days and five stops such as a museum, market, park, cafe and viewpoint, each on its own line. The browser tool distributes your list across days; it does not research new attractions or optimize a route. Check map links, actual opening hours and distances before rearranging stops. Leave time for transport and meals. If you have not picked a destination yet, use the weekend getaway assistant first; estimate costs separately.",
+    "links": [
+      [
+        "/agents/weekend-getaway",
+        "Find weekend destinations"
+      ],
+      [
+        "/tools/trip-budget",
+        "Estimate the itinerary budget"
+      ],
+      [
+        "/tools/packing-list",
+        "Create a packing checklist"
+      ]
+    ]
+  },
+  "/tools/trip-budget": {
+    "heading": "Calculate a two-night trip budget per person",
+    "copy": "Example: two travelers, two nights, $100 round-trip transport per person, $150 total lodging per night, $40 food per person per day and $60 activities and local transport per person. The estimate is $860 total, or $430 each, including three food days. Enter your own confirmed quotes; allow separately for taxes, fees and contingencies if not included. The calculator does not fetch prices or convert currencies. Use the same currency for every input.",
+    "links": [
+      [
+        "/tools/road-trip-cost",
+        "Estimate fuel before entering transport"
+      ],
+      [
+        "/tools/travel-itinerary",
+        "Plan the days"
+      ],
+      [
+        "/tools/bill-split",
+        "Split a shared meal or expense"
+      ]
+    ]
+  },
+  "/tools/bill-split": {
+    "heading": "Split a shared restaurant bill including tax and tip",
+    "copy": "Example: enter an $80 subtotal, $5 tax, 20% tip and four people. The tip is calculated on the subtotal ($16), so the total is $101 and the equal share is $25.25 each. If service is already included, enter zero additional tip unless your group chooses otherwise. For unequal orders or multiple currencies, calculate the appropriate shares separately; this tool is an equal-split calculator, not an expense ledger.",
+    "links": [
+      [
+        "/tools/trip-budget",
+        "Estimate a group trip budget"
+      ],
+      [
+        "/tools/road-trip-cost",
+        "Calculate shared fuel costs"
+      ]
+    ]
+  },
+  "/agents/business-name-ideas": {
+    "heading": "Shortlist business names and check them before launch",
+    "copy": "Example: describe a fictional neighborhood plant shop with a friendly tone, easy pronunciation and no personal names. Ask for 12 distinct candidates grouped by descriptive, invented and evocative names, with a reason and possible confusion for each. Shortlist three and check spelling, search results, relevant trademark registers, business registries and registrar availability separately. An available domain does not mean the name is legally clear; this prompt does not verify availability or provide legal clearance. Test the shortlist with potential customers before investing in branding.",
+    "links": [
+      [
+        "/agents/small-business-plan",
+        "Turn the idea into a first business plan"
+      ],
+      [
+        "/agents/research-brief-builder",
+        "Record naming research and evidence"
+      ]
+    ]
+  },
   "/automations": {
     "heading": "How to set up a recurring AI task",
     "copy": "Choose a template, add your goal, schedule and notification preference, and confirm the task in your AI chat. Examples include a verified fare under your target, a new job posting that matches your criteria or a weekly meal plan. If the provider cannot schedule or access current sources, run a one-time check instead. AIBin supplies instructions, not background monitoring.",
