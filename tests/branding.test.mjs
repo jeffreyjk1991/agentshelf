@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {marketplaceMetadata} from '../scripts/marketplace-search.mjs';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=p=>fs.readFileSync(path.join('dist',p),'utf8');
 const home=read('index.html');
 test('AIBin branding uses the approved workflow-first tagline',()=>{
@@ -48,7 +50,7 @@ test('robot brand and search-demand collection are crawlable and consistent',()=
  const data=JSON.parse(read('top-ai-agents.json')),hub=read('top-ai-agents.html');
  assert.equal(data.count,25);assert.equal(data.agents.length,25);assert.equal(new Set(data.agents.map(a=>a.slug)).size,25);
  assert.ok(home.includes('href="/top-ai-agents"'));assert.ok(read('llms.txt').includes('/top-ai-agents'));
- for(const a of data.agents){const html=read(a.path.slice(1)+'.html');assert.ok(hub.includes('href="'+a.path+'"'));assert.ok(html.includes(a.title+' | AIBin')||html.includes(a.title.replaceAll('&','&amp;')+' | AIBin'));assert.ok(html.includes('href="/top-ai-agents"'));assert.ok(fs.existsSync(path.join('dist','downloads',a.slug+'-agent.txt')));}
+ for(const a of data.agents){const html=read(a.path.slice(1)+'.html');assert.ok(hub.includes('href="'+a.path+'"'));assert.ok(html.includes('<title>'+esc(marketplaceMetadata(a.path,a.title+' | AIBin','',0)[0])+'</title>'),a.path);assert.ok(html.includes('href="/top-ai-agents"'));assert.ok(fs.existsSync(path.join('dist','downloads',a.slug+'-agent.txt')));}
  if(home.includes('content="index,follow"'))assert.ok(read('sitemap.xml').includes('/top-ai-agents</loc>'));
 });
 
