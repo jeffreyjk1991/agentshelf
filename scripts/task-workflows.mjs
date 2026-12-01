@@ -27,6 +27,82 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/how-to/summarize-news": {
+    "heading": "Build a daily AI briefing for your business",
+    "copy": "For a small retailer, request a weekday morning brief covering your industry, local business conditions and relevant supplier announcements. Ask for at most five items, each with the event date, source link, what changed, why it matters and one possible decision. Request a separate line for items that need verification. If nothing material changed, say so instead of repeating yesterday’s stories. Set the time and timezone in your chosen AI chat only if it supports scheduled tasks and current sources; otherwise run the request manually. For your own work deadlines, use a separate priority routine with information you provide or authorize.",
+    "links": [
+      [
+        "/automations/work-priority-planner",
+        "Plan the workday after the briefing"
+      ],
+      [
+        "/agents/fact-check-guide",
+        "Verify a consequential claim"
+      ],
+      [
+        "/agents/research-brief-builder",
+        "Turn the evidence into a decision brief"
+      ]
+    ]
+  },
+  "/agents/small-business-plan": {
+    "heading": "Test a one-page small business plan before spending money",
+    "copy": "Example: a hypothetical weekend coffee cart plans to sell drinks at $5 each, with $2 in ingredients and packaging per drink and $150 in fixed event costs. Ask the assistant to calculate a contribution of $3 per drink and an illustrative break-even point of 50 drinks, then list missing costs such as labor, permits, equipment, taxes and payment fees. Request a customer segment, three low-cost demand tests, a weekly milestone and a decision to continue, revise or stop. Replace every assumption with actual quotes and customer evidence; this is a planning prompt, not a financial forecast or guarantee.",
+    "links": [
+      [
+        "/agents/competitor-comparison",
+        "Compare verified competing offers"
+      ],
+      [
+        "/agents/business-name-ideas",
+        "Shortlist names for the concept"
+      ],
+      [
+        "/agents/research-brief-builder",
+        "Organize customer research"
+      ]
+    ]
+  },
+  "/categories/research": {
+    "heading": "Choose the right AI research workflow",
+    "copy": "Use the research brief builder when you already have source notes and need a decision summary; use the fact check assistant for a specific disputed claim; use the PDF question helper for a document you are authorized to share. For example, when evaluating a supplier claim, collect its dated specification and an independent test, compare the exact measures and units, and ask for a source-by-source table with disagreements and missing evidence. Verify links and page references yourself. These are reusable instructions for your chosen chat, not an independent search engine; browsing, document access and citations depend on the provider and supplied evidence.",
+    "links": [
+      [
+        "/agents/research-brief-builder",
+        "Synthesize supplied research"
+      ],
+      [
+        "/agents/fact-check-guide",
+        "Check a specific claim"
+      ],
+      [
+        "/agents/pdf-question-helper",
+        "Ask questions about a supplied PDF"
+      ],
+      [
+        "/agents/data-interpretation-guide",
+        "Interpret a dataset or chart"
+      ]
+    ]
+  },
+  "/automations/daily-news-brief": {
+    "heading": "Keep a business news brief useful from one day to the next",
+    "copy": "Choose an industry and geographic market, then ask for a short list of only material developments from the last 24 hours. For each item, request the original source, event date, publication date, potential operational impact and a confidence note. Keep a clear distinction between confirmed announcements and analysis. If your chat retains earlier briefs, ask it to identify what is new rather than repeat older items; if not, supply yesterday’s brief. Scheduling and web access depend on the AI provider, and AIBin does not deliver alerts itself.",
+    "links": [
+      [
+        "/how-to/summarize-news",
+        "Set up a daily business news briefing"
+      ],
+      [
+        "/agents/news-briefing",
+        "Run a one-time sourced news summary"
+      ],
+      [
+        "/automations/industry-news-monitor",
+        "Choose a weekly industry update"
+      ]
+    ]
+  },
   "/agents/research-brief-builder": {
     "heading": "Turn research notes into a source-backed decision brief",
     "copy": "Example: you are comparing two fictional delivery options. Source A is a dated supplier quote for $120; Source B is a $95 quote with an unspecified delivery fee. Ask the AI to produce a short decision brief with a claim, source, date and uncertainty column. Keep the missing fee unresolved rather than declaring B cheaper. Separate your recommendation from the evidence; ask for the next question that would change the decision. Supply or authorize the sources yourself and verify citations before sharing the brief.",

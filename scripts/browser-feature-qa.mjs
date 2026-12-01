@@ -110,14 +110,16 @@ try{
    assert.deepEqual(errors,[]);
   }finally{await c.close();}
  });
- await run('Sage dash canvas is consistent across the site without affecting controls or print',async()=>{
+ await run('Electric dash canvas is consistent across the site, reduced motion and print',async()=>{
   for(const w of [390,1280]){const {c,p,errors}=await ctx(w);try{
    for(const route of ['/','/open-source','/agent-teams','/agent-packs','/tools','/agents/social-caption-writer']){
     await go(p,route);
-    const bg=await p.evaluate(()=>{const s=getComputedStyle(document.body);return {image:s.backgroundImage,size:s.backgroundSize,repeat:s.backgroundRepeat,color:s.backgroundColor,overflow:document.documentElement.scrollWidth>innerWidth+1};});
-    assert.ok(bg.image.includes('data:image/svg+xml')&&bg.image.includes('radial-gradient'),'Missing layered canvas '+route);
-    assert.equal(bg.size,(w<=700?'22px 22px':'24px 24px')+', 100% 100%');assert.equal(bg.repeat,'repeat, no-repeat');assert.equal(bg.overflow,false);
-    await p.emulateMedia({media:'print'});assert.equal(await p.evaluate(()=>getComputedStyle(document.body).backgroundImage),'none');await p.emulateMedia({media:'screen'});
+    const bg=await p.evaluate(()=>{const s=getComputedStyle(document.body),main=document.querySelector('main.wrap');const layers=['::before','::after'].map(part=>{const t=getComputedStyle(main,part);return {image:t.backgroundImage,events:t.pointerEvents,motion:t.animationName,iterations:t.animationIterationCount};});return {image:s.backgroundImage,size:s.backgroundSize,repeat:s.backgroundRepeat,color:s.backgroundColor,layers,overflow:document.documentElement.scrollWidth>innerWidth+1};});
+    assert.ok(bg.image.includes('data:image/svg+xml'),'Missing dash canvas '+route);
+    assert.equal(bg.size,'24px 24px');assert.equal(bg.repeat,'repeat');assert.equal(bg.color,'rgb(250, 249, 244)');assert.equal(bg.overflow,false);
+    for(const layer of bg.layers){assert.ok(layer.image.includes('data:image/svg+xml'));assert.equal(layer.events,'none');assert.equal(layer.motion,'spatial-dashes');assert.equal(layer.iterations,route==='/'?'infinite':'1');}
+    await p.emulateMedia({reducedMotion:'reduce'});assert.ok(await p.evaluate(()=>['::before','::after'].every(part=>getComputedStyle(document.querySelector('main.wrap'),part).animationName==='none')));await p.emulateMedia({reducedMotion:'no-preference'});
+    await p.emulateMedia({media:'print'});assert.ok(await p.evaluate(()=>getComputedStyle(document.body).backgroundImage==='none'&&['::before','::after'].every(part=>getComputedStyle(document.querySelector('main.wrap'),part).display==='none')));await p.emulateMedia({media:'screen'});
    }
    assert.deepEqual(errors,[]);
   }finally{await c.close();}}
@@ -176,7 +178,7 @@ try{
    await go(p,'/tools/product-finder');await p.locator('.ai-alternative > summary').click();await p.locator('.ready-edit > summary').click();await p.locator('.ready-variables [data-label="What are you shopping for?"]').fill('Coffee grinder');assert.match(await p.locator('.ready-prompt').inputValue(),/Coffee grinder/);assert.deepEqual(errors,[]);
   }finally{await c.close();}
  });
- await run('Agents and Tools share the collection design; homepage mascot adds no layout height',async()=>{
+ await run('Agents and Tools share the collection design; spatial hero remains readable and compact',async()=>{
   for(const w of [320,360,390,430,540,700,701,768,1024,1280]){const {c,p,errors}=await ctx(w);try{
    await go(p,'/');await p.waitForSelector('#search-grid.library-ready');await p.emulateMedia({reducedMotion:'reduce'});
    const bounds=await p.evaluate(()=>{
@@ -187,16 +189,21 @@ try{
     const collision=texts.some(t=>r.left<t.right-1&&r.right>t.left+1&&r.top<t.bottom-1&&r.bottom>t.top+1);
     const textClipped=texts.some(t=>t.left<h.left-1||t.right>h.right+1);
     const geometry={robot:[r.left,r.top,r.right,r.bottom],text:texts.map(t=>[t.left,t.top,t.right,t.bottom])};
-    const before=[h.height,heading.getBoundingClientRect().top,builder.getBoundingClientRect().top,library.getBoundingClientRect().top];
     const contained=r.left>=h.left-1&&r.right<=h.right+1&&r.top>=h.top-1&&r.bottom<=h.bottom+1;
-    const motion=getComputedStyle(robot.querySelector('.home-robot-art')).animationName;
-    const size=r.width,wrapper=robot.parentElement;robot.hidden=true;wrapper.classList.remove('home-headline');
-    const after=[hero.getBoundingClientRect().height,heading.getBoundingClientRect().top,builder.getBoundingClientRect().top,library.getBoundingClientRect().top];
-    wrapper.classList.add('home-headline');robot.hidden=false;return {collision,textClipped,contained,before,after,motion,size,geometry};
+    const copy=hero.querySelector('.home-copy').getBoundingClientRect(),form=builder.getBoundingClientRect(),lib=library.getBoundingClientRect();
+    const layout=innerWidth<=700?r.top>=copy.bottom-1:r.left>=copy.right-1;
+    const usable=form.top>=Math.max(copy.bottom,r.bottom)-1&&lib.top>=h.bottom-1;
+    const motion=[...robot.querySelectorAll('.spatial-float,.spatial-tile,.spatial-glow,.spatial-orbit,.spatial-eyes')].every(n=>getComputedStyle(n).animationName==='none');
+    const tiles=[...robot.querySelectorAll('.spatial-tile')].map(n=>n.getBoundingClientRect());
+    const parallel=tiles.length===3&&tiles.every(t=>Math.abs(t.top-tiles[0].top)<=1)&&tiles.every((t,i)=>i===0||t.left>=tiles[i-1].right-1);
+    return {collision,textClipped,contained,layout,usable,motion,parallel,size:r.width,height:r.height,geometry,black:getComputedStyle(heading).color};
    });
-   assert.equal(bounds.collision,false,'Robot overlaps text at '+w+': '+JSON.stringify(bounds.geometry));assert.equal(bounds.textClipped,false,'Headline clipped at '+w+': '+JSON.stringify(bounds.geometry));assert.equal(bounds.contained,true,'Robot clipped at '+w);assert.ok(bounds.before.every((v,i)=>v<=bounds.after[i]+1),'Robot adds hero space at '+w+': '+JSON.stringify(bounds));assert.equal(bounds.motion,'none');assert.ok(bounds.size>=(w>=1024?100:60),'Robot too small at '+w);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   assert.equal(bounds.collision,false,'Robot overlaps text at '+w+': '+JSON.stringify(bounds.geometry));assert.equal(bounds.textClipped,false,'Headline clipped at '+w+': '+JSON.stringify(bounds.geometry));assert.equal(bounds.contained,true,'Robot clipped at '+w);assert.ok(bounds.layout&&bounds.usable,'Spatial hero obstructs builder or library at '+w+': '+JSON.stringify(bounds));assert.ok(bounds.motion,'Reduced motion must stop all mascot animations');assert.ok(bounds.parallel,'Provider tiles must remain parallel and separated');assert.equal(bounds.black,'rgb(0, 0, 0)');assert.ok(bounds.size>=100&&bounds.size<=461&&bounds.height<=296,'Robot sizing out of bounds at '+w);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   assert.equal(await p.locator('.home-free').count(),1);assert.ok(await p.locator('.home-free').isVisible());
+   assert.equal(await p.locator('.motion-toggle').isVisible(),false);
    await p.emulateMedia({reducedMotion:'no-preference'});
-   assert.ok(await p.locator('.robot-wave').evaluate(node=>{const a=node.getAnimations()[0];if(!a)return false;a.pause();a.currentTime=200;const x=getComputedStyle(node).transform;a.currentTime=650;const y=getComputedStyle(node).transform;a.play();return x!==y;}),'Robot wave is not visibly moving');
+   assert.ok(await p.locator('.spatial-float').evaluate(node=>{const a=node.getAnimations()[0];if(!a)return false;a.pause();a.currentTime=0;const x=getComputedStyle(node).transform;a.currentTime=3000;const y=getComputedStyle(node).transform;a.play();return x!==y;}),'Spatial robot is not visibly moving');
+   await visible(p,'.motion-toggle');await p.locator('.motion-toggle').click();assert.equal(await p.locator('.motion-toggle').getAttribute('aria-pressed'),'true');assert.equal(await p.locator('.spatial-float').evaluate(n=>getComputedStyle(n).animationPlayState),'paused');assert.equal(await p.evaluate(()=>getComputedStyle(document.querySelector('main.wrap'),'::before').animationPlayState),'paused');await p.locator('.motion-toggle').click();assert.equal(await p.locator('.motion-toggle').getAttribute('aria-pressed'),'false');
    for(const [url,total,query,match] of [['/open-source',agentCardCount,'passport photo',/Passport Photo/i],['/tools',toolsCardCount,'unit price',/Unit Price/i]]){
     await go(p,url);await p.waitForSelector('#search-grid.library-ready');await visible(p,'.collection-flow');assert.equal(await p.locator('.flow-node').count(),3);await visible(p,'.flow-example');await visible(p,'.flow-output strong');await visible(p,'.flow-replay');assert.equal(await p.locator('#search-grid > [data-agent]').count(),total);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Library overflow '+url+' at '+w);
     assert.ok(await p.locator('.collection-flow,.mini-card:visible').evaluateAll(nodes=>nodes.every(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;})));
