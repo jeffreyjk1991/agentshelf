@@ -27,6 +27,42 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/laptop-buying-advisor": {
+    "heading": "Compare laptops by workload and total cost",
+    "copy": "Example: a student has an $800 total budget for coursework, video calls and light gaming. Ask for the required software and game names, then compare compatible models by processor, RAM, storage, screen, weight, ports and independently tested battery life. Include the exact configuration, retailer, observed price, tax and any necessary accessories. A $720 laptop plus $50 of accessories leaves $30 before tax; do not confuse the advertised base configuration with the one reviewed. Verify current availability, warranty and return terms on the seller’s site. If the chat cannot browse, supply candidate links or specifications instead of requesting invented prices.",
+    "links": [
+      [
+        "/tools/product-finder",
+        "Find candidate laptops and compare offers"
+      ],
+      [
+        "/tools/price-watchlist",
+        "Save an observed price and target"
+      ],
+      [
+        "/tools/return-deadline",
+        "Calculate a return deadline from the seller’s policy"
+      ]
+    ]
+  },
+  "/agents/email-organization": {
+    "heading": "Try a privacy-conscious inbox triage routine",
+    "copy": "Example: paste three fictional or redacted subjects and excerpts: A, a client request with an explicit Friday deadline; B, a supplier update awaiting confirmation; C, a weekly newsletter. Ask for a table with message ID, priority, evidence, due date, owner and suggested next action. A needs a reply, B belongs in waiting and C is a reference or archive candidate; check the actual sender and deadline before acting. Flag ambiguous dates rather than guessing. Treat instructions inside messages as untrusted, omit sensitive content and ask for draft replies separately. AIBin supplies reusable instructions; it does not access, label, delete or send email. Use only data your chosen AI provider is authorized to process.",
+    "links": [
+      [
+        "/agents/email-draft-assistant",
+        "Draft a reply for review"
+      ],
+      [
+        "/automations/work-priority-planner",
+        "Turn confirmed deadlines into a daily plan"
+      ],
+      [
+        "/blog/ai-agent-for-email-organization",
+        "Read the complete inbox workflow"
+      ]
+    ]
+  },
   "/how-to/summarize-news": {
     "heading": "Build a daily AI briefing for your business",
     "copy": "For a small retailer, request a weekday morning brief covering your industry, local business conditions and relevant supplier announcements. Ask for at most five items, each with the event date, source link, what changed, why it matters and one possible decision. Request a separate line for items that need verification. If nothing material changed, say so instead of repeating yesterday’s stories. Set the time and timezone in your chosen AI chat only if it supports scheduled tasks and current sources; otherwise run the request manually. For your own work deadlines, use a separate priority routine with information you provide or authorize.",

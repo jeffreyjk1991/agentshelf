@@ -96,3 +96,14 @@ test('business briefing and evidence-first research examples remain crawlable',(
  assert.match(taskWorkflows['/agents/small-business-plan'].copy,/50 drinks/);
  assert.match(taskWorkflows['/how-to/summarize-news'].copy,/scheduled tasks and current sources/);
 });
+
+
+test('laptop comparison and privacy-conscious inbox examples remain crawlable',()=>{
+ for(const [route,marker] of [["/agents/laptop-buying-advisor","Compare laptops by workload and total cost"],["/agents/email-organization","Try a privacy-conscious inbox triage routine"]]){
+  const html=fs.readFileSync('dist'+route+'.html','utf8');
+  assert.ok(html.includes(marker),route);
+  assert.ok(html.includes('data-task-workflow'),route);
+ }
+ assert.match(taskWorkflows['/agents/laptop-buying-advisor'].copy,/independently tested battery life/);
+ assert.match(taskWorkflows['/agents/email-organization'].copy,/does not access, label, delete or send email/);
+});
