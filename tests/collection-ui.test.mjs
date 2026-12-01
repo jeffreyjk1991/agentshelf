@@ -16,10 +16,13 @@ test('home robot is decorative and stays within the original hero; library actio
  const home=read('index.html'),agents=read('open-source.html'),tools=read('tools.html'),css=read('assets/experience.css');
  assert.ok(home.includes('<h1>Don’t just chat with AI.<br><span>Make it work for you.</span></h1>'));
  assert.equal((home.match(/class="home-robot"/g)||[]).length,1);
- assert.match(home,/<div class="home-headline"><div class="hero-kicker">[\s\S]*?<\/h1><span class="home-robot" aria-hidden="true">[\s\S]*?<\/svg><\/span><\/div>/);
- assert.match(css,/\.home-robot\{position:absolute;/);
- assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('animation:home-robot-greet 2.15s ease-in-out 2'));assert.ok(css.includes('padding-right:calc(var(--robot-size) + 8px);text-indent:0'));assert.ok(css.includes('h1>span{display:block;width:calc(100% + var(--robot-size) + 8px)'));assert.ok(css.includes('animation:home-robot-wave 1.2s ease-in-out .2s 3'));
- assert.ok(!css.match(/animation:home-robot-[^;]*infinite/));
+ assert.match(home,/<div class="home-headline"><div class="home-copy">[\s\S]*?<\/h1><div class="home-benefits">[\s\S]*?<\/div><\/div><span class="home-robot" aria-hidden="true">[\s\S]*?<\/svg><\/span><\/div>/);
+ assert.ok(home.includes('✦ 100% FREE'));assert.ok(home.includes('No AIBin signup'));assert.ok(home.includes('✓ No coding'));
+ assert.equal((home.match(/100% FREE/g)||[]).length,1);assert.ok(!home.includes('<p>Free, ready-to-use AI workflows. No coding required.</p>'));
+ for(const id of ['chatgpt','claude','gemini'])assert.ok(home.includes('<image href="/assets/provider-'+id+'.svg"'));
+ assert.equal((home.match(/class="spatial-tile"/g)||[]).length,3);
+ assert.ok(home.includes('class="motion-toggle"'));assert.ok(css.includes('body.motion-paused'));assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('animation:spatial-float 6s ease-in-out infinite'));assert.ok(css.includes('color:#000;font-size:clamp(30px,5.2vw,56px)'));assert.ok(css.includes('animation:spatial-dashes'));
+ for(const page of ['open-source.html','agent-teams.html','agent-packs.html','tools.html','developers.html','blog.html','make-agent.html'])assert.ok(read(page).includes('/assets/experience.css'),page);
  assert.equal((agents.match(/ data-agent /g)||[]).length,161);assert.equal((tools.match(/ data-agent /g)||[]).length,47);
  assert.ok(agents.includes('class="agent-section-links"'));assert.ok(agents.includes('aria-label="Search AI assistants"'));assert.ok(tools.includes('aria-label="Search online tools"'));
  assert.ok(agents.includes('Ready for your AI chat'));assert.ok(tools.includes('Result in your browser'));

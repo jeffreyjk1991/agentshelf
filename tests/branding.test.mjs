@@ -6,7 +6,7 @@ const read=p=>fs.readFileSync(path.join('dist',p),'utf8');
 const home=read('index.html');
 test('AIBin branding uses the approved workflow-first tagline',()=>{
   assert.ok(home.includes('<h1>Don’t just chat with AI.<br><span>Make it work for you.</span></h1>'));
-  assert.ok(home.includes('Free, ready-to-use AI workflows. No coding required.'));
+  assert.ok(home.includes('✦ 100% FREE'));assert.ok(home.includes('No AIBin signup'));assert.ok(home.includes('✓ No coding'));
   assert.ok(home.includes('<title>Free AI Workflows &amp; No-Code AI Agent Builder | AIBin</title>'));
   assert.ok(home.includes('ai<span>bin.me</span>'));
   assert.ok(home.includes('og:site_name" content="AIBin"'));
