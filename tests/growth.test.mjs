@@ -85,3 +85,14 @@ test('task workflows link existing public routes without changing indexing behav
 });
 
 test('crawlable gaming and disruption links exist on public directory pages',()=>{for(const route of ['index','ai-agent-directory','open-source']){const html=fs.readFileSync('dist/'+route+'.html','utf8');for(const path of ['/categories/gaming','/agents/flight-disruption-help']){assert.ok(html.includes('href="'+path+'"'),route);assert.ok(fs.existsSync('dist'+path+'.html'),path);}}});
+
+
+test('business briefing and evidence-first research examples remain crawlable',()=>{
+ for(const [route,marker] of [["/how-to/summarize-news","Build a daily AI briefing for your business"],["/agents/small-business-plan","Test a one-page small business plan before spending money"],["/categories/research","Choose the right AI research workflow"],["/automations/daily-news-brief","Keep a business news brief useful from one day to the next"]]){
+  const html=fs.readFileSync('dist'+route+'.html','utf8');
+  assert.ok(html.includes(marker),route);
+  assert.ok(html.includes('data-task-workflow'),route);
+ }
+ assert.match(taskWorkflows['/agents/small-business-plan'].copy,/50 drinks/);
+ assert.match(taskWorkflows['/how-to/summarize-news'].copy,/scheduled tasks and current sources/);
+});
