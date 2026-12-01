@@ -19,6 +19,10 @@ test('home provider stack is decorative and stays within the original hero; libr
  assert.ok(home.includes('<span class="home-stack" aria-hidden="true"><svg class="home-stack-art"'));
  for(const id of ['chatgpt','claude','gemini'])assert.ok(home.includes('<image href="/assets/provider-'+id+'.svg"'));
  assert.equal((home.match(/class="stack-layer stack-layer-/g)||[]).length,4);
+ assert.equal((home.match(/class="stack-label" transform="translate\(120 53\)"/g)||[]).length,3);
+ assert.equal((home.match(/text-anchor="middle" dominant-baseline="central"/g)||[]).length,3);
+ assert.ok(css.includes("grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto"));
+ assert.ok(css.includes("grid-column:1;grid-row:3;justify-self:center"));
  assert.ok(!agents.includes('class="home-stack"'));assert.ok(!tools.includes('class="home-stack"'));
  assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('animation:home-stack-float 4.6s ease-in-out 1 both'));assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(!css.match(/animation:home-stack-[^;]*infinite/));
  assert.equal((agents.match(/ data-agent /g)||[]).length,161);assert.equal((tools.match(/ data-agent /g)||[]).length,47);

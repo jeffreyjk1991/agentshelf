@@ -183,10 +183,10 @@
  .library-collection .agent-section-links{gap:4px 12px;margin-bottom:11px}
 }
 
-/* Local, decorative provider stack in the existing home hero. */
-.home-headline{display:grid;grid-template-columns:minmax(0,1fr) clamp(136px,25vw,210px);grid-template-rows:auto 1fr;align-items:center;column-gap:20px;max-width:740px;margin-inline:auto}
+/* Local decorative stack, with full-width headline on mobile. */
+.home-headline{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,29vw,232px);grid-template-rows:auto 1fr;align-items:center;column-gap:22px;max-width:740px;margin-inline:auto}
 .home-headline .hero-kicker{grid-column:1;grid-row:1;justify-content:flex-start;text-align:left;margin-bottom:12px}
-.future-hero .home-headline h1{grid-column:1;grid-row:2;text-align:left;font-size:clamp(34px,5.7vw,59px);white-space:normal;line-height:1.04;letter-spacing:-.065em;text-wrap:balance;margin-bottom:12px}
+.future-hero .home-headline h1{grid-column:1;grid-row:2;min-width:0;text-align:left;font-size:clamp(34px,5.7vw,56px);white-space:normal;line-height:1.08;letter-spacing:-.055em;text-wrap:balance;margin-bottom:12px;overflow:visible}
 .future-hero .home-headline h1>span{display:inline}
 .home-stack{grid-column:2;grid-row:1/3;display:block;pointer-events:none;width:100%;align-self:center}
 .home-stack-art{display:block;width:100%;height:auto;overflow:visible}
@@ -199,9 +199,9 @@
 @keyframes home-stack-float{0%,100%{transform:translateY(0)}48%{transform:translateY(var(--lift))}}
 @keyframes home-stack-pulse{0%,100%{opacity:1}48%{opacity:.55}}
 @media(max-width:700px){
- .home-headline{grid-template-columns:minmax(0,1fr) clamp(91px,30vw,148px);column-gap:10px}
- .home-headline .hero-kicker{font-size:8px;letter-spacing:.09em;margin-bottom:8px;gap:5px}
- .future-hero .home-headline h1{font-size:clamp(25px,6.7vw,43px);margin-bottom:7px;line-height:1.06}
+ .home-headline{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:0}
+ .home-headline .hero-kicker{grid-column:1;grid-row:1;justify-content:center;text-align:center;font-size:9px;letter-spacing:.1em;margin-bottom:10px}
+ .future-hero .home-headline h1{grid-column:1;grid-row:2;text-align:center;font-size:clamp(27px,8vw,44px);margin-bottom:8px;line-height:1.1}
+ .home-stack{grid-column:1;grid-row:3;justify-self:center;width:min(56vw,214px);margin:0 auto 7px}
 }
-@media(max-width:360px){.home-headline{column-gap:6px;grid-template-columns:minmax(0,1fr) 91px}.home-headline .hero-kicker{font-size:7.5px;letter-spacing:.04em}}
 @media(prefers-reduced-motion:reduce){.home-stack .stack-layer,.home-stack .stack-light{animation:none!important}}
