@@ -12,14 +12,15 @@ test('team and prompt pages share one accessible local workflow illustration and
  const css=read('assets/experience.css');assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'));assert.ok(css.includes('animation:collection-stage .85s ease-in-out 1 both'));assert.ok(css.includes('animation:collection-result .55s ease-out 3.65s 1 both'));assert.ok(css.includes('animation:collection-sweep 4.15s linear 1 both'));assert.ok(!css.match(/animation:collection-[^;]*infinite/));
 });
 
-test('home robot is decorative and stays within the original hero; library actions and search stay intact',()=>{
+test('home provider stack is decorative and stays within the original hero; library actions and search stay intact',()=>{
  const home=read('index.html'),agents=read('open-source.html'),tools=read('tools.html'),css=read('assets/experience.css');
  assert.ok(home.includes('<h1>Don’t just chat with AI.<br><span>Make it work for you.</span></h1>'));
- assert.equal((home.match(/class="home-robot"/g)||[]).length,1);
- assert.match(home,/<div class="home-headline"><div class="hero-kicker">[\s\S]*?<\/h1><span class="home-robot" aria-hidden="true">[\s\S]*?<\/svg><\/span><\/div>/);
- assert.match(css,/\.home-robot\{position:absolute;/);
- assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('animation:home-robot-greet 2.15s ease-in-out 2'));assert.ok(css.includes('padding-right:calc(var(--robot-size) + 8px);text-indent:0'));assert.ok(css.includes('h1>span{display:block;width:calc(100% + var(--robot-size) + 8px)'));assert.ok(css.includes('animation:home-robot-wave 1.2s ease-in-out .2s 3'));
- assert.ok(!css.match(/animation:home-robot-[^;]*infinite/));
+ assert.equal((home.match(/class="home-stack"/g)||[]).length,1);
+ assert.ok(home.includes('<span class="home-stack" aria-hidden="true"><svg class="home-stack-art"'));
+ for(const id of ['chatgpt','claude','gemini'])assert.ok(home.includes('<image href="/assets/provider-'+id+'.svg"'));
+ assert.equal((home.match(/class="stack-layer stack-layer-/g)||[]).length,4);
+ assert.ok(!agents.includes('class="home-stack"'));assert.ok(!tools.includes('class="home-stack"'));
+ assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('animation:home-stack-float 4.6s ease-in-out 1 both'));assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(!css.match(/animation:home-stack-[^;]*infinite/));
  assert.equal((agents.match(/ data-agent /g)||[]).length,161);assert.equal((tools.match(/ data-agent /g)||[]).length,47);
  assert.ok(agents.includes('class="agent-section-links"'));assert.ok(agents.includes('aria-label="Search AI assistants"'));assert.ok(tools.includes('aria-label="Search online tools"'));
  assert.ok(agents.includes('Ready for your AI chat'));assert.ok(tools.includes('Result in your browser'));
