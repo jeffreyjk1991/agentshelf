@@ -7,6 +7,7 @@ test('validate events',()=>{assert.deepEqual(eventFields({slug:'seo-auditor',eve
 test('cross-origin and method checks',()=>{const req={method:'POST',headers:{origin:'https://example.test',host:'example.test','content-type':'application/json'},body:valid};assert.equal(validateRequest(req),null);assert.equal(validateRequest({...req,method:'GET'})[0],405);assert.equal(validateRequest({...req,headers:{...req.headers,origin:'https://bad.test'}})[0],403);});
 
 import {normalizeTraffic,createTrafficHandler} from '../api/traffic.js';
+import {shouldTrack,analyticsReceipt} from '../lib/analytics.mjs';
 test('traffic normalization keeps only coarse dimensions and never client-provided geolocation',()=>{
  const v=normalizeTraffic({kind:'first_visit',path:'/agents/resume-builder',source:'google',country:'IN',ip:'discarded',query:'private'},{'x-vercel-ip-country':'US','user-agent':'iPhone Mobile'});
  assert.deepEqual(v,{path:'/agents/resume-builder',slug:'resume-builder',source:'google',kind:'first_visit',country:'US',device:'mobile'});
@@ -16,13 +17,13 @@ test('traffic normalization keeps only coarse dimensions and never client-provid
  for(const path of ['/tools?secret=1','/shared-agent#private','/../../bad','/a%20b'])assert.throws(()=>normalizeTraffic({kind:'page_view',path,source:'google'}));
 });
 test('traffic writes aggregate counts only, and skips previews, bots and privacy opt-outs',async()=>{
- const calls=[];const sql=async(parts,...args)=>{calls.push({query:parts.join('?'),args});return parts[0].includes('SELECT 1')?[{ok:1}]:[];};
+ const calls=[];const sql=async(parts,...args)=>{calls.push({query:parts.join('?'),args});return parts[0].includes('SELECT 1')?[{ok:1}]:[{recorded:true}];};
  const handler=createTrafficHandler({getDatabase:async()=>sql,limit:async()=>true,env:{VERCEL_ENV:'production'}});
- const req={method:'POST',headers:{host:'www.aibin.me',origin:'https://www.aibin.me','content-type':'application/json','user-agent':'Mozilla iPhone Mobile','x-vercel-ip-country':'CA'},body:{kind:'page_view',path:'/agents/resume-builder',source:'google'}};
+ const req={method:'POST',headers:{host:'www.aibin.me',origin:'https://www.aibin.me','content-type':'application/json','user-agent':'Mozilla iPhone Mobile','x-vercel-ip-country':'CA'},body:{kind:'page_view',path:'/agents/resume-builder',source:'google',eventId:'a3eb4aee-8f41-4b3d-80a2-14f1637f1023',at:Date.now()}};
  async function call(h,r){const res={setHeader(){},status(n){this.code=n;return this;},json(v){return v;}};await h(r,res);return res.code;}
  assert.equal(await call(handler,req),201);
- assert.equal(calls.length,2);assert.ok(calls[1].query.includes('ON CONFLICT'));assert.deepEqual(calls[1].args,['/agents/resume-builder','CA','mobile','google','page_view']);
- for(const headers of [{dnt:'1'},{'sec-gpc':'1'},{'user-agent':'Googlebot'}])assert.equal(await call(handler,{...req,headers:{...req.headers,...headers}}),200);
+ assert.equal(calls.length,2);assert.ok(calls[1].query.includes('ON CONFLICT'));assert.ok(calls[1].query.includes('WITH receipt AS'));assert.ok(calls[1].query.includes('INSERT INTO engagement_events'));assert.deepEqual(calls[1].args.slice(2,7),['/agents/resume-builder','CA','mobile','google','page_view']);assert.deepEqual(calls[1].args.slice(7),['page_view','resume-builder','google','listing','page_view']);
+ for(const headers of [{dnt:'1'},{'sec-gpc':'1'},{'user-agent':'Googlebot'},{'user-agent':''},{'user-agent':'Mozilla/5.0 HeadlessChrome'},{'sec-purpose':'prefetch'},{'sec-fetch-site':'cross-site'}])assert.equal(await call(handler,{...req,headers:{...req.headers,...headers}}),200);
  assert.equal(await call(createTrafficHandler({env:{VERCEL_ENV:'preview'},getDatabase:async()=>{throw Error('must not access DB');}}),req),200);
  assert.equal(calls.length,2);
 });
@@ -49,3 +50,5 @@ test('trending is read-only and returns measured activity only',async()=>{
  const sql=async(parts)=>{assert.ok(parts.join('').includes("HAVING count(*)>=2"));assert.ok(parts.join('').includes("interval '7 days'"));return [{slug:'job-opening-scout',actions:'3'}];};
  const h=createTrendingHandler({getDatabase:async()=>sql});const res={setHeader(){},status(n){this.code=n;return this;},json(v){this.value=v;return v;}};await h({method:'GET'},res);assert.equal(res.code,200);assert.deepEqual(res.value.items,[{slug:'job-opening-scout',actions:3}]);
 });
+
+test('page receipts are stable across retries and reject expired or malformed IDs',()=>{const now=1800000000000;const eventId='a3eb4aee-8f41-4b3d-80a2-14f1637f1023';const a=analyticsReceipt({eventId,at:now},now);assert.deepEqual(a,analyticsReceipt({eventId,at:now},now+5000));assert.throws(()=>analyticsReceipt({eventId,at:now-600001},now));assert.throws(()=>analyticsReceipt({eventId:'not-uuid',at:now},now));assert.equal(shouldTrack({headers:{host:'www.aibin.me','user-agent':'Mozilla/5.0','sec-fetch-site':'same-origin','sec-fetch-mode':'cors','sec-fetch-dest':'empty'}},{VERCEL_ENV:'production'}),true);});

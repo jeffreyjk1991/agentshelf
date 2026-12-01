@@ -1,5 +1,5 @@
 import './provider-usage.mjs';
-import {classifyReferral,landingKind} from './referral-source.mjs';
+import {classifyReferral} from './referral-source.mjs';
 import {copyAgentText} from './chat-launch.mjs';
 import {CHATS} from './chat-fit.mjs';
 const KEY='agentshelf:saved:v2';
@@ -9,7 +9,8 @@ export function removeItem(key){localStorage.setItem(KEY,JSON.stringify(readSave
 export function validItem(item){return !!(item&&typeof item.name==='string'&&item.name.length>0&&item.name.length<=100&&typeof item.prompt==='string'&&item.prompt.length>=5&&item.prompt.length<=7000&&Object.hasOwn(CHATS,item.provider));}
 export function shareUrl(item){if(!validItem(item))throw Error('Invalid or oversized assistant.');return location.origin+'/shared-agent?utm_source=agent_share#'+encodeURIComponent(JSON.stringify({name:item.name,prompt:item.prompt,provider:item.provider}));}
 export const copy=copyAgentText;
-export function event(type,slug='site',attribution){if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||localStorageSafe('agentshelf:analytics-off')==='1')return;fetch('/api/engagement',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,slug,...(attribution&&['first_visit','return_visit'].includes(type)?attribution:{})}),keepalive:true}).catch(()=>{});}
+export function event(type,slug='site'){if(!analyticsAllowed()||['first_visit','return_visit'].includes(type))return;fetch('/api/engagement',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,slug}),keepalive:true}).catch(()=>{});}
+function analyticsAllowed(){return !navigator.webdriver&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'&&localStorageSafe('agentshelf:analytics-off')!=='1';}
 function localStorageSafe(k){try{return localStorage.getItem(k);}catch{return null;}}
 function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
 function button(text,fn){const b=node('button',text,'text-button');b.type='button';b.addEventListener('click',fn);return b;}
@@ -34,12 +35,30 @@ if(shared){
  const status=document.querySelector('#shared-status');
  try{if(location.hash.length>45000)throw Error('Share link is too long.');const item=JSON.parse(decodeURIComponent(location.hash.slice(1)));if(!validItem(item))throw Error('Invalid share link.');document.querySelector('#shared-name').textContent=item.name;document.querySelector('#shared-prompt').value=item.prompt;const a=document.querySelector('#shared-open');a.href=CHATS[item.provider].url;a.textContent='Open '+CHATS[item.provider].name+' ↗';shared.hidden=false;document.querySelector('#shared-copy').onclick=async()=>{status.textContent=await copy(item.prompt)?'Copied.':'Select and copy the instructions.';};document.querySelector('#shared-save').onclick=()=>{try{saveItem({...item,key:'custom:'+crypto.randomUUID()});status.textContent='Saved on this device.';}catch{status.textContent='Device storage unavailable.';}};}catch{status.textContent='This share link is missing or invalid.';}
 }
-if(!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'&&localStorageSafe('agentshelf:analytics-off')!=='1'){
+// Count one visible page document, after a short dwell or a trusted gesture.
+// Previews, hidden prerenders and automated browser sessions are not counted.
+if(analyticsAllowed()&&['aibin.me','www.aibin.me'].includes(location.hostname)){
  const source=classifyReferral(location.search,document.referrer,location.origin);
- let kind='page_view';
- try{const now=Date.now(),last=Number(localStorage.getItem('agentshelf:last-visit')||0);if(!last||now-last>30*60*1000){kind=last?'return_visit':'first_visit';event(last?'return_visit':'first_visit',slug||'site',{source,landingKind:landingKind(path)});}localStorage.setItem('agentshelf:last-visit',String(now));}catch{}
- // Only the public canonical pathname is sent, never a query, hash, prompt or identifier.
  const publicPath=(path.replace(/\.html$/,'').replace(/^\/index$/,'/')||'/');
- fetch('/api/traffic',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,path:publicPath,source}),keepalive:true}).catch(()=>{});
+ let sent=false,timer;
+ const record=()=>{
+  if(sent||document.visibilityState!=='visible'||document.prerendering||!analyticsAllowed())return;
+  sent=true;clearTimeout(timer);
+  const at=Date.now();let kind='page_view';
+  try{
+   const last=Number(localStorage.getItem('agentshelf:last-visit')||0);
+   if(!last||at-last>30*60*1000)kind=last?'return_visit':'first_visit';
+   localStorage.setItem('agentshelf:last-visit',String(at));
+  }catch{/* Storage unavailable: count a page view, not a new visitor. */}
+  // Only public path and fixed source category, never raw URL/referrer or personal data.
+  try{fetch('/api/traffic',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,path:publicPath,source,eventId:crypto.randomUUID(),at}),keepalive:true}).catch(()=>{});}catch{}
+ };
+ const visible=()=>{clearTimeout(timer);if(!sent&&document.visibilityState==='visible'&&!document.prerendering)timer=setTimeout(record,1200);};
+ const gesture=e=>{if(e.isTrusted)record();};
+ document.addEventListener('visibilitychange',visible);
+ document.addEventListener('prerenderingchange',visible);
+ document.addEventListener('pointerdown',gesture,{passive:true});
+ document.addEventListener('keydown',gesture);
+ visible();
 }
 const optOut=document.querySelector('#analytics-opt-out');if(optOut){optOut.checked=localStorageSafe('agentshelf:analytics-off')==='1';optOut.addEventListener('change',()=>{try{localStorage.setItem('agentshelf:analytics-off',optOut.checked?'1':'0');}catch{}});}

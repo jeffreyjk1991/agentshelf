@@ -20,6 +20,15 @@ const questions=[
 ];
 export function marketplaceMetadata(url,title,description,count){
  const overrides={
+  "/make-agent":["Free AI Agent Creator — Build Your Own AI Agent Without Code | AIBin","Describe a task and create free reusable AI agent instructions for ChatGPT, Claude or Gemini. Customize, copy, save and test your own assistant without coding."],
+  "/tools/meal-planner":["Free Weekly Meal Planner & Grocery List Maker | AIBin","Plan up to seven dinners for your household. Choose vegetarian, vegan or mixed meals, get recipe links and a grocery checklist. Free browser tool; no signup."],
+  "/tools/grocery-list":["Free Grocery List Maker — Organize a Shopping List by Aisle | AIBin","Paste groceries, remove duplicate items and organize a checkable shopping list by aisle. Copy your list or use it on mobile for free, without an account."],
+  "/tools/road-trip-cost":["Road Trip Gas Cost Calculator — Estimate Fuel Cost & Split | AIBin","Enter round-trip miles, MPG, gas price and passengers. Calculate estimated fuel costs and split them per person with this free road trip calculator."],
+  "/agents/salary-negotiation-coach":["AI Salary Negotiation Coach — Practice a Counteroffer | AIBin","Practice a salary negotiation with free reusable AI coach instructions. Role-play recruiter responses, compare compensation and refine your counteroffer in your chosen chat."],
+  "/agents/seo-content-gap":["AI Competitor Content Gap Analysis Agent | AIBin","Find unanswered customer questions by comparing supplied competitor pages and search evidence. Get a prioritized content gap brief using free reusable AI instructions."],
+  "/agents/image-prompt-builder":["AI Image Prompt Builder — Free Image Generator Instructions | AIBin","Create detailed image prompts for product photos, illustrations or social posts. Copy free instructions into a compatible image-generating AI chat."],
+  "/agents/social-caption-writer":["Free AI Social Media Caption Generator — Instagram, TikTok & LinkedIn | AIBin","Draft social media captions, hooks and calls to action tailored to your platform, audience and tone. Free reusable instructions for your preferred AI chat."],
+  "/tools/flight-tracker":["Flight Tracker — Find Live Flight Status by Flight Number | AIBin","Enter an airline and flight number to open current flight status sources. Check your flight with this free browser helper; verify updates with the airline."],
   '/':['Free AI Workflows & No-Code AI Agent Builder | AIBin','Free, ready-to-use AI workflows for ChatGPT, Claude and Gemini. Describe a task, build an agent or use a browser tool. No coding required.'],
   '/ai-agent-directory':['Free AI Agent Directory — '+count+' Agents & Tools | AIBin','Browse the complete AIBin catalog by execution type: free AI chat instructions, scheduled task templates, browser tools and on-demand data workflows.'],
   '/agent-packs':['Free AI Prompt Marketplace — 24 Reusable Prompt Templates | AIBin','Explore four free prompt packs for careers, creators, planning and work. Download reusable AI instructions and customize them in ChatGPT, Claude or Gemini.'],

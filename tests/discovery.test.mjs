@@ -36,6 +36,9 @@ test('fixed AI referral categories, never arbitrary URL or personal inputs',()=>
  assert.equal(classifyReferral('','https://chatgpt.com/c/secret',origin),'chatgpt');
  assert.equal(classifyReferral('','https://gemini.google.com/app',origin),'gemini');
  assert.equal(classifyReferral('?utm_source=private-token','',origin),'direct_or_unknown');
+ assert.equal(classifyReferral('?utm_source=google','',origin),'direct_or_unknown');
+ assert.equal(classifyReferral('','https://www.google.co.uk/search?q=example',origin),'google');
+ assert.equal(classifyReferral('','https://google.evil.example/',origin),'other_referral');
  assert.equal(classifyReferral('','https://chatgpt.com.evil.example',origin),'other_referral');
  assert.equal(classifyReferral('','https://www.aibin.me/make-agent',origin),'direct_or_unknown');
  assert.equal(landingKind('/make-agent'),'builder');assert.equal(landingKind('/agents/resume-builder'),'listing');assert.equal(landingKind('/ai-agents-for-chatgpt'),'directory');

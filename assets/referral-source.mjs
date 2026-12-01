@@ -8,8 +8,9 @@ function provider(host){const key=String(host).toLowerCase().replace(/^www\./,''
 export function classifyReferral(search,referrer,origin){
  const raw=(new URLSearchParams(search).get('utm_source')||'').trim().toLowerCase();
  const utm=provider(raw)||(referralSources.includes(raw)?raw:null);
- if(utm&&utm!=='direct_or_unknown'&&utm!=='other_referral')return utm;
- try{const u=new URL(referrer);if(u.origin===origin||['www.aibin.me','aibin.me'].includes(u.hostname))return 'direct_or_unknown';const p=provider(u.hostname);if(p)return p;if(/(^|\.)google\.[a-z.]+$/.test(u.hostname))return 'google';if(u.hostname==='bing.com'||u.hostname==='www.bing.com')return 'bing';return 'other_referral';}catch{return 'direct_or_unknown';}
+ // A bare utm_source=google/bing is a campaign claim, not evidence of a search referral.
+ if(utm&& !['direct_or_unknown','other_referral','google','bing'].includes(utm))return utm;
+ try{const u=new URL(referrer);if(u.origin===origin||['www.aibin.me','aibin.me'].includes(u.hostname))return 'direct_or_unknown';const p=provider(u.hostname);if(p)return p;if(/(^|\.)google\.(?:com|[a-z]{2}|(?:co|com)\.[a-z]{2})$/.test(u.hostname))return 'google';if(u.hostname==='bing.com'||u.hostname==='www.bing.com')return 'bing';return 'other_referral';}catch{return 'direct_or_unknown';}
 }
 export function landingKind(path){
  if(path==='/')return 'home';

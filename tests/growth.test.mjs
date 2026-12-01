@@ -85,3 +85,8 @@ test('task workflows link existing public routes without changing indexing behav
 });
 
 test('crawlable gaming and disruption links exist on public directory pages',()=>{for(const route of ['index','ai-agent-directory','open-source']){const html=fs.readFileSync('dist/'+route+'.html','utf8');for(const path of ['/categories/gaming','/agents/flight-disruption-help']){assert.ok(html.includes('href="'+path+'"'),route);assert.ok(fs.existsSync('dist'+path+'.html'),path);}}});
+
+test('high-intent existing pages publish distinct, accurate search titles',()=>{
+ const titles={"/make-agent":"Free AI Agent Creator — Build Your Own AI Agent Without Code | AIBin","/tools/meal-planner":"Free Weekly Meal Planner & Grocery List Maker | AIBin","/tools/grocery-list":"Free Grocery List Maker — Organize a Shopping List by Aisle | AIBin","/tools/road-trip-cost":"Road Trip Gas Cost Calculator — Estimate Fuel Cost & Split | AIBin","/agents/salary-negotiation-coach":"AI Salary Negotiation Coach — Practice a Counteroffer | AIBin","/agents/seo-content-gap":"AI Competitor Content Gap Analysis Agent | AIBin","/agents/image-prompt-builder":"AI Image Prompt Builder — Free Image Generator Instructions | AIBin","/agents/social-caption-writer":"Free AI Social Media Caption Generator — Instagram, TikTok & LinkedIn | AIBin","/tools/flight-tracker":"Flight Tracker — Find Live Flight Status by Flight Number | AIBin"};
+ const seen=new Set();for(const [path,title] of Object.entries(titles)){const html=fs.readFileSync('dist'+path+'.html','utf8');const escaped=title.replaceAll('&','&amp;');assert.ok(html.includes('<title>'+escaped+'</title>'),path);assert.ok(!seen.has(title));seen.add(title);assert.ok(html.includes('name="description"'),path);}
+});

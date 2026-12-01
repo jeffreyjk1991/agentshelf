@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/social-caption-writer": {
+  "heading": "Write three platform-specific captions from one photo",
+  "copy": "Example: an independent café is sharing a photo of its new iced latte. Give your chat the real product name, confirmed availability, audience and platform. Request three variants: a short Instagram hook with a question, a conversational TikTok caption and a more descriptive LinkedIn caption. Use only supplied facts; check spelling, permissions, any required disclosures and link accuracy. Choose the caption that fits the audience rather than repeating identical text. AIBin provides free instructions, not account access or automatic posting.",
+  "links": [
+    [
+      "/agents/social-post-image-prompt",
+      "Prepare the matching image prompt"
+    ],
+    [
+      "/social-media-auto-posting",
+      "Explore approved social publishing workflows"
+    ],
+    [
+      "/agents/content-brief-creator",
+      "Plan content around a real audience"
+    ]
+  ]
+},
   "/agents/research-brief-builder": {
     "heading": "Turn research notes into a source-backed decision brief",
     "copy": "Example: you are comparing two fictional delivery options. Source A is a dated supplier quote for $120; Source B is a $95 quote with an unspecified delivery fee. Ask the AI to produce a short decision brief with a claim, source, date and uncertainty column. Keep the missing fee unresolved rather than declaring B cheaper. Separate your recommendation from the evidence; ask for the next question that would change the decision. Supply or authorize the sources yourself and verify citations before sharing the brief.",
@@ -115,7 +133,7 @@ export const taskWorkflows=Object.freeze({
   },
   "/tools/meal-planner": {
     "heading": "Build a weekly dinner plan and grocery list on a budget",
-    "copy": "Example: choose five days, two people and Vegetarian, then select Plan meals. Review the suggested dinners, remove ingredients already in your pantry from the copied list, and use the recipe scaler to adjust actual recipe quantities. Enter store prices and package counts in the grocery budget calculator before shopping. The browser planner suggests dinners from a curated list and combines ingredient names, not exact grocery weights or live prices. For allergies or a shared household, review ingredients and send the copied plan to others for feedback; this is not a live collaborative cart.",
+    "copy": "Example: choose five days, two people and Vegetarian, then select Plan meals. Review the suggested dinners, remove ingredients already in your pantry from the copied list, and use the recipe scaler to adjust actual recipe quantities. Enter store prices and package counts in the grocery budget calculator before shopping. The browser planner suggests dinners from a curated list and combines ingredient names, not exact grocery weights or live prices. For allergies or a shared household, review ingredients and send the copied plan to others for feedback; this is not a live collaborative cart. Choose the meal preference, review the individual dinner ideas and open a recipe for serving amounts. The ingredient checklist is editable through checkboxes; copy it before shopping. For a shared household, agree on the dinners before buying ingredients.",
     "links": [
       [
         "/tools/grocery-list",
@@ -137,7 +155,7 @@ export const taskWorkflows=Object.freeze({
   },
   "/tools/grocery-list": {
     "heading": "Turn a meal plan into an aisle-by-aisle grocery checklist",
-    "copy": "Example: enter milk, eggs, spinach, rice and bananas on separate lines, then enter rice a second time. Run the grocery list maker to group recognized items into departments and remove the exact duplicate. Check your pantry first, add package quantities where needed and review anything under Other. Copy the result to share it with a roommate or family member; live multi-user sync and retailer checkout are not part of this browser tool.",
+    "copy": "Example: enter milk, eggs, spinach, rice and bananas on separate lines, then enter rice a second time. Run the grocery list maker to group recognized items into departments and remove the exact duplicate. Check your pantry first, add package quantities where needed and review anything under Other. Copy the result to share it with a roommate or family member; live multi-user sync and retailer checkout are not part of this browser tool. For example, milk and eggs appear under Dairy & eggs, spinach and bananas under Produce, and rice under Pantry & bakery. A typed entry such as two bags of rice may be treated differently from rice; normalize names before grouping if exact deduplication matters.",
     "links": [
       [
         "/tools/meal-planner",
@@ -151,7 +169,7 @@ export const taskWorkflows=Object.freeze({
   },
   "/tools/road-trip-cost": {
     "heading": "Calculate round-trip gas cost and the share per traveler",
-    "copy": "Example: a 240-mile outbound drive and 240-mile return equal 480 miles. Enter 480 miles, 30 MPG, an illustrative $3.75 per gallon and three people. Fuel estimate = 480 divided by 30 multiplied by 3.75 = $60 total, or $20 per traveler. Enter the complete distance including detours and use your own current fuel price. This estimate excludes tolls, parking, lodging, maintenance and rental charges; calculate those separately for the full trip budget.",
+    "copy": "Example: a 240-mile outbound drive and 240-mile return equal 480 miles. Enter 480 miles, 30 MPG, an illustrative $3.75 per gallon and three people. Fuel estimate = 480 divided by 30 multiplied by 3.75 = $60 total, or $20 per traveler. Enter the complete distance including detours and use your own current fuel price. This estimate excludes tolls, parking, lodging, maintenance and rental charges; calculate those separately for the full trip budget. If your vehicle gets different highway and city mileage, enter a conservative trip average. Run the estimate again at a higher fuel price to see how sensitive your budget is.",
     "links": [
       [
         "/tools/trip-budget",
@@ -169,7 +187,7 @@ export const taskWorkflows=Object.freeze({
   },
   "/agents/image-prompt-builder": {
     "heading": "Turn a visual idea into a reusable image prompt",
-    "copy": "Example: create a 4:5 product announcement for a fictional ceramic mug: matte blue glaze on a pale oak table, soft side lighting, eye-level composition, empty space above the mug for a headline, no logos or lettering. Ask for the prompt and a second version with a plain background. In a chat with image generation, render a draft and check the mug handle, framing and consistency with your brief. Change one variable at a time to see what improves the result. If your chat only returns text, copy the prompt into a compatible image tool; AIBin does not render or host the image.",
+    "copy": "Example: create a 4:5 product announcement for a fictional ceramic mug: matte blue glaze on a pale oak table, soft side lighting, eye-level composition, empty space above the mug for a headline, no logos or lettering. Ask for the prompt and a second version with a plain background. In a chat with image generation, render a draft and check the mug handle, framing and consistency with your brief. Change one variable at a time to see what improves the result. If your chat only returns text, copy the prompt into a compatible image tool; AIBin does not render or host the image. Include the subject, medium, framing, lighting, palette and exclusions. For a printable graphic, request the dimensions and leave important text as a separate editing step if the image model cannot render lettering accurately.",
     "links": [
       [
         "/agents/social-post-image-prompt",
@@ -223,7 +241,7 @@ export const taskWorkflows=Object.freeze({
   },
   "/make-agent": {
     "heading": "Test your first AI agent with a real example",
-    "copy": "Example: create an assistant that turns your weekly grocery budget and pantry list into five dinners and a shopping list. Describe the job, expected output and constraints: two people, $60 total, no peanuts, use pantry items first, ask before substituting an allergy-sensitive ingredient. Create the instructions, copy them into your chosen chat and try a fictional pantry list. Check the budget arithmetic, quantities and allergy constraints; then test with a missing budget to see whether it asks instead of guessing. Edit the instructions if either test fails. Save the prompt for reuse; a recurring run needs scheduling support and confirmation in your chat.",
+    "copy": "Example: create an assistant that turns your weekly grocery budget and pantry list into five dinners and a shopping list. Describe the job, expected output and constraints: two people, $60 total, no peanuts, use pantry items first, ask before substituting an allergy-sensitive ingredient. Create the instructions, copy them into your chosen chat and try a fictional pantry list. Check the budget arithmetic, quantities and allergy constraints; then test with a missing budget to see whether it asks instead of guessing. Edit the instructions if either test fails. Save the prompt for reuse; a recurring run needs scheduling support and confirmation in your chat. For a repeatable workflow, define what counts as success and what the assistant must not do. After generating instructions, paste them into a fresh chat and run a realistic example plus one edge case before saving the agent.",
     "links": [
       [
         "/blog/write-ai-agent-instructions",
@@ -241,7 +259,7 @@ export const taskWorkflows=Object.freeze({
   },
   "/agents/seo-content-gap": {
     "heading": "Example: turn a competitor content gap into a useful page update",
-    "copy": "Suppose your bicycle repair page explains prices, while two fictional comparison pages cover appointment preparation but neither answers how long a basic tune-up takes. Ask the agent for a matrix of question, evidence URL or supplied excerpt, coverage, missing information and proposed improvement. Mark the turnaround question as a hypothesis until you confirm demand with actual customer questions or Search Console; publish a realistic answer only after your shop verifies its turnaround range and exceptions. Link to relevant service details instead of copying competitors. A missing topic is not proof of search volume or a ranking opportunity.",
+    "copy": "Suppose your bicycle repair page explains prices, while two fictional comparison pages cover appointment preparation but neither answers how long a basic tune-up takes. Ask the agent for a matrix of question, evidence URL or supplied excerpt, coverage, missing information and proposed improvement. Mark the turnaround question as a hypothesis until you confirm demand with actual customer questions or Search Console; publish a realistic answer only after your shop verifies its turnaround range and exceptions. Link to relevant service details instead of copying competitors. A missing topic is not proof of search volume or a ranking opportunity. Provide a small table of target query, search impressions, current page, competitor evidence and unanswered user question. Start with existing pages that already have impressions; improve one canonical page per genuine intent. Do not create near-duplicate pages or claim that suggested topics have verified search demand.",
     "links": [
       [
         "/agents/seo-auditor",
