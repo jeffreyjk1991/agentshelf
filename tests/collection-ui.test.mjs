@@ -79,3 +79,10 @@ test('daily carousel selects 20 valid agents, changes with the date and distingu
  const many=items.slice(0,30).map(a=>({slug:a.slug,actions:1,yesterdayActions:1}));assert.equal(selectDailyAgents(items,many,'2026-12-02').filter(x=>x.feature==='popular').length,12);
  const css=read('assets/daily-carousel.css'),js=read('assets/daily-carousel.mjs');assert.match(css,/prefers-reduced-motion:reduce/);assert.ok(js.includes('touchend'));assert.ok(js.includes('Pause automatic slides'));assert.ok(js.includes('setInterval(refresh,60000)'));
 });
+
+test('compact homepage has no visible daily ranking labels or redundant card actions',()=>{
+ const home=read('index.html'),css=read('assets/daily-carousel.css'),js=read('assets/daily-carousel.mjs');
+ for(const text of ['Daily 20','Popular picks + daily discoveries','New discoveries every day','AI WORKFLOWS FOR EVERYONE','class="deck-details"','class="deck-preview"','id="deck-position"','class="home-create-link"'])assert.ok(!home.includes(text),text);
+ assert.equal((home.match(/class="deck-use"/g)||[]).length,20);assert.equal((home.match(/class="deck-select"/g)||[]).length,20);assert.equal((home.match(/class="daily-card"[^>]*\bhidden\b/g)||[]).length,17);
+ assert.ok(css.includes('width:60%;height:198px'));assert.ok(css.includes('width:17.5%;height:134px'));assert.ok(js.includes('card.hidden=Math.abs(off)>1'));assert.ok(js.includes('suppressClickUntil'));assert.ok(js.includes('root.dataset.selection'));
+});
