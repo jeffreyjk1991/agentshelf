@@ -121,3 +121,11 @@ body:has(.daily-deck) .home-agent-grid .mini-description{font-size:var(--type-co
 @media(pointer:coarse){.deck-use{min-height:44px}body:has(.daily-deck) .top .site-nav>.nav-submit{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.daily-card,.deck-dots button::after,.deck-use,.deck-arrow,.deck-arrow::before{transition:none!important}.deck-stage::before,.deck-stage::after,.daily-card .deck-art,.hero:has(.daily-deck) .hero-accent::after,.hero.compact-hero.consumerhero.future-hero:has(.daily-deck)::after{animation:none!important}}
 @media print{.daily-deck,.hero.compact-hero.consumerhero.future-hero:has(.daily-deck)::before,.hero.compact-hero.consumerhero.future-hero:has(.daily-deck)::after{display:none}}
+
+/* Reuse the agent library's platform marks without introducing another text row. */
+.deck-title-row{display:flex;align-items:center;gap:7px;min-width:0;width:100%}
+.daily-card[data-deck-offset="0"] .deck-title-row h3{min-width:0;max-width:100%}
+.deck-provider-logo{display:block;flex:0 0 18px;width:18px;height:18px;object-fit:contain;margin-top:3px}
+.daily-card:not([data-deck-offset="0"]) .deck-title-row{justify-content:center}
+.daily-card:not([data-deck-offset="0"]) .deck-provider-logo{display:none}
+@media(max-width:600px){.deck-title-row{gap:5px}.deck-provider-logo{width:16px;height:16px;flex-basis:16px}}

@@ -104,3 +104,16 @@ test('compact carousel controls have no playback toggle and motion stays finite'
  const home=read('index.html'),css=read('assets/daily-carousel.css'),js=read('assets/daily-carousel.mjs');
  assert.ok(!home.includes('class="deck-play"'));assert.ok(!js.includes('setInterval(()=>'));assert.ok(js.includes('setTimeout(()=>{if(!reduce.matches&&!interacted'));assert.ok(js.includes('}},2800)'));assert.ok(css.includes('width:26px;height:26px'));assert.ok(css.includes('width:24px;height:34px;min-width:24px;min-height:34px'));assert.ok(css.includes('animation:emerald-dash-pulse 4.4s ease-in-out 1 both'));assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(js.includes('setInterval(refresh,60000)'));
 });
+
+test('carousel cards reuse the correct recommended AI logo on initial render and every refreshed selection',async()=>{
+ const {deckCard,selectDailyAgents}=await import('../assets/daily-carousel-core.mjs');const {CHATS,recommendedChat}=await import('../assets/chat-fit.mjs');
+ const {items}=JSON.parse(read('daily-agents.json'));const home=read('index.html');
+ assert.equal((home.match(/class="deck-provider-logo"/g)||[]).length,20);
+ for(const [slug,key] of [['professional-headshot-maker','chatgpt'],['resume-builder','claude'],['research-brief-builder','gemini'],['flight-price-watcher','chatgpt']]){
+  const a=items.find(item=>item.slug===slug);assert.ok(a,slug);assert.equal(a.provider,key,slug);if(a.kind==='assistant')assert.equal(a.provider,recommendedChat(slug));
+  const html=deckCard(a,0);assert.ok(html.includes('class="deck-provider-logo" src="'+CHATS[key].logo+'"'));assert.ok(html.includes('alt="Recommended AI: '+CHATS[key].name+'"'));assert.ok(fs.existsSync('dist'+CHATS[key].logo));
+  assert.ok(!deckCard({...a,provider:'unknown'},0).includes('class="deck-provider-logo"'));assert.ok(!deckCard({...a,provider:'__proto__'},0).includes('class="deck-provider-logo"'));
+ }
+ for(const day of ['2026-12-02','2026-12-03'])for(const a of selectDailyAgents(items,[],day))assert.ok(deckCard(a,0).includes(CHATS[a.provider].logo));
+ assert.ok(read('assets/daily-carousel.css').includes('.daily-card:not([data-deck-offset="0"]) .deck-provider-logo{display:none}'));
+});
