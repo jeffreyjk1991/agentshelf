@@ -48,3 +48,12 @@ test('first-entry preloader is decorative, nonblocking and motion-aware on all s
  assert.ok(js.includes("sessionStorage.getItem('aibin-entry-seen')"));assert.ok(js.includes("navigation?.type==='back_forward'"));assert.ok(js.includes('performance.now()>500'));assert.ok(js.includes('setTimeout(dismiss,800)'));
  assert.ok(!read('assets/experience.mjs').includes('motionToggle'));
 });
+
+test('editorial design tokens load last on all page families without removing free copy or navigation',()=>{
+ const css=read('assets/design-system.css');
+ for(const p of ['index.html','open-source.html','agent-teams.html','agent-packs.html','tools.html','blog.html','agents/resume-builder.html']){
+  const html=read(p);assert.ok(html.indexOf('/assets/design-system.css')>html.indexOf('/assets/weekly-growth.css'),p);assert.ok(html.includes('class="market-nav"'),p);assert.ok(html.includes('class="site-preloader"'),p);
+ }
+ assert.match(css,/--type-compact:\s*\.8125rem/);assert.match(css,/--type-text:\s*1rem/);assert.match(css,/--type-display:\s*clamp\(/);assert.match(css,/--weight-regular:\s*400/);assert.match(css,/--weight-semibold:\s*600/);
+ assert.match(css,/\.home-free,\.tag,\.meta span[^{}]+\{background:transparent;border:0/);assert.match(css,/text-wrap:balance/);assert.match(css,/@media\(pointer:coarse\)/);assert.ok(read('index.html').includes('✦ 100% FREE'));
+});
