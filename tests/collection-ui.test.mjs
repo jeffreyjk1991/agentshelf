@@ -77,14 +77,14 @@ test('daily carousel selects 20 valid agents, changes with the date and distingu
  const rows=[{slug:'flight-price-watcher',actions:7,yesterdayActions:2},{slug:'resume-builder',actions:100,yesterdayActions:0},{slug:'bad',actions:999,yesterdayActions:99}];
  const a=selectDailyAgents(items,rows,'2026-12-02'),b=selectDailyAgents(items,rows,'2026-12-03');assert.equal(a.length,20);assert.equal(new Set(a.map(x=>x.slug)).size,20);assert.equal(a[0].slug,'flight-price-watcher');assert.equal(a[1].slug,'resume-builder');assert.equal(a.filter(x=>x.feature==='popular').length,2);assert.notDeepEqual(a.map(x=>x.slug),b.map(x=>x.slug));assert.deepEqual(a,selectDailyAgents(items,rows,'2026-12-02'));assert.equal(selectDailyAgents(items,[],'2026-12-02').filter(x=>x.feature==='popular').length,0);
  const many=items.slice(0,30).map(a=>({slug:a.slug,actions:1,yesterdayActions:1}));assert.equal(selectDailyAgents(items,many,'2026-12-02').filter(x=>x.feature==='popular').length,12);
- const css=read('assets/daily-carousel.css'),js=read('assets/daily-carousel.mjs');assert.match(css,/prefers-reduced-motion:reduce/);assert.ok(js.includes('touchend'));assert.ok(js.includes('Pause automatic slides'));assert.ok(js.includes('setInterval(refresh,60000)'));
+ const css=read('assets/daily-carousel.css'),js=read('assets/daily-carousel.mjs');assert.match(css,/prefers-reduced-motion:reduce/);assert.ok(js.includes('touchend'));assert.ok(js.includes('}},2800)'));assert.ok(!js.includes('setPlaying'));assert.ok(js.includes('setInterval(refresh,60000)'));
 });
 
 test('compact homepage has no visible daily ranking labels or redundant card actions',()=>{
  const home=read('index.html'),css=read('assets/daily-carousel.css'),js=read('assets/daily-carousel.mjs');
  for(const text of ['Daily 20','Popular picks + daily discoveries','New discoveries every day','AI WORKFLOWS FOR EVERYONE','class="deck-details"','class="deck-preview"','id="deck-position"','class="home-create-link"'])assert.ok(!home.includes(text),text);
  assert.equal((home.match(/class="deck-use"/g)||[]).length,20);assert.equal((home.match(/class="deck-select"/g)||[]).length,20);assert.equal((home.match(/class="daily-card"[^>]*\bhidden\b/g)||[]).length,17);
- assert.ok(css.includes('width:60%;height:206px'));assert.ok(css.includes('width:17.5%;height:142px'));assert.ok(js.includes('card.hidden=Math.abs(off)>1'));assert.ok(js.includes('suppressClickUntil'));assert.ok(js.includes('root.dataset.selection'));
+ assert.ok(css.includes('width:64%;height:218px'));assert.ok(css.includes('width:16%;height:146px'));assert.ok(js.includes('card.hidden=Math.abs(off)>1'));assert.ok(js.includes('suppressClickUntil'));assert.ok(js.includes('root.dataset.selection'));
 });
 
 test('Modern Emerald primary foreground and action colors meet WCAG AA text contrast',()=>{
@@ -95,7 +95,12 @@ test('Modern Emerald primary foreground and action colors meet WCAG AA text cont
 });
 
 test('emerald homepage adds lightweight decorative motion and floating card hierarchy without changing the daily carousel',()=>{
- const css=read('assets/daily-carousel.css');for(const name of ['emerald-orbit','emerald-ambient','emerald-art-drift','emerald-accent-reveal'])assert.ok(css.includes('@keyframes '+name),name);
+ const css=read('assets/daily-carousel.css');for(const name of ['emerald-orbit','emerald-ambient','emerald-art-drift','emerald-accent-reveal','emerald-dash-pulse'])assert.ok(css.includes('@keyframes '+name),name);
  assert.ok(css.includes('border-radius:28px'));assert.ok(css.includes('border-radius:24px'));assert.match(css,/\.daily-card\[hidden\],\.daily-card \[hidden\][^{}]+\{display:none!important\}/);
  assert.match(css,/prefers-reduced-motion:reduce[\s\S]*?animation:none!important/);assert.ok(!css.includes('infinite'));assert.ok(css.includes('font-size:.86rem!important'));assert.ok(css.includes('.home-agent-grid .agent-title'));assert.ok(css.includes('min-height:44px'));
+});
+
+test('compact carousel controls have no playback toggle and motion stays finite',()=>{
+ const home=read('index.html'),css=read('assets/daily-carousel.css'),js=read('assets/daily-carousel.mjs');
+ assert.ok(!home.includes('class="deck-play"'));assert.ok(!js.includes('setInterval(()=>'));assert.ok(js.includes('setTimeout(()=>{if(!reduce.matches&&!interacted'));assert.ok(js.includes('}},2800)'));assert.ok(css.includes('width:26px;height:26px'));assert.ok(css.includes('width:24px;height:34px;min-width:24px;min-height:34px'));assert.ok(css.includes('animation:emerald-dash-pulse 4.4s ease-in-out 1 both'));assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('prefers-reduced-motion:reduce'));assert.ok(js.includes('setInterval(refresh,60000)'));
 });
