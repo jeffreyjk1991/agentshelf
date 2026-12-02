@@ -30,3 +30,17 @@ test('tools landing page covers every existing browser tool and live workflow wi
  assert.equal(landingKind('/tools'),'directory');assert.equal(landingKind('/agent-packs'),'directory');
  if(home.includes('content="index,follow"')){assert.ok(read('sitemap.xml').includes('/tools</loc>'));assert.ok(html.includes('content="index,follow"'));assert.ok(html.includes('"@type":"ItemList"'));}
 });
+
+test('morphing navigation has one decorative marker, real links and a reduced-motion fallback',()=>{
+ const css=fs.readFileSync('assets/experience.css','utf8');
+ for(const path of ['/','/open-source','/agent-teams','/agent-packs','/tools','/agents/resume-builder']){
+  const nav=primaryNavigation(path,s=>s);
+  assert.equal((nav.match(/class="nav-morph-marker"/g)||[]).length,1,path);
+  assert.match(nav,/<a href="[^"]+" aria-current="[^"]+">[^<]+<span class="nav-morph-marker" aria-hidden="true"><\/span><\/a>/);
+  assert.equal((nav.match(/<a href=/g)||[]).length,5);
+ }
+ assert.ok(!primaryNavigation('/privacy',s=>s).includes('nav-morph-marker'));
+ assert.match(css,/@view-transition\{navigation:auto\}/);
+ assert.match(css,/view-transition-name:aibin-nav-marker/);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+});
