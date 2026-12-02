@@ -57,3 +57,10 @@ test('editorial design tokens load last on all page families without removing fr
  assert.match(css,/--type-compact:\s*\.8125rem/);assert.match(css,/--type-text:\s*1rem/);assert.match(css,/--type-display:\s*clamp\(/);assert.match(css,/--weight-regular:\s*400/);assert.match(css,/--weight-semibold:\s*600/);
  assert.match(css,/\.home-free,\.tag,\.meta span[^{}]+\{background:transparent;border:0/);assert.match(css,/text-wrap:balance/);assert.match(css,/@media\(pointer:coarse\)/);assert.ok(read('index.html').includes('✦ 100% FREE'));
 });
+
+test('navy cream coral theme is shared and keeps the accessible workspace and entry animation',()=>{
+ const css=read('assets/navy-theme.css');for(const [k,v] of [['navy','#14213d'],['cream','#f4ede0'],['coral','#ff6b5b']])assert.ok(css.includes('--'+k+':'+v));
+ for(const p of ['index.html','open-source.html','agent-teams.html','agent-packs.html','tools.html','agents/resume-builder.html','blog.html']){const html=read(p);assert.ok(html.includes('name="theme-color" content="#14213d"'),p);assert.ok(html.indexOf('/assets/navy-theme.css')>html.indexOf('/assets/design-system.css'),p);assert.ok(html.includes('class="site-preloader"'),p);}
+ const manifest=JSON.parse(read('manifest.webmanifest'));assert.equal(manifest.theme_color,'#14213d');assert.equal(manifest.background_color,'#14213d');
+ assert.ok(css.includes('body .btn.primary{color:var(--navy)!important;background:var(--coral)'));assert.ok(css.includes('.top .market-nav>a[aria-current] .nav-morph-marker{background:var(--coral)}'));assert.ok(read('index.html').includes('✦ 100% FREE'));
+});
