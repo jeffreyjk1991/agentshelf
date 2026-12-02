@@ -112,6 +112,3 @@ for(const flow of document.querySelectorAll('.collection-flow')){
  });
 }
 
-// The home illustration and the ambient dashes share one accessible motion control.
-const motionToggle=document.querySelector('.motion-toggle');
-if(motionToggle){motionToggle.hidden=false;motionToggle.addEventListener('click',()=>{const paused=document.body.classList.toggle('motion-paused');motionToggle.setAttribute('aria-pressed',String(paused));motionToggle.textContent=paused?'Play animation':'Pause animation';});}

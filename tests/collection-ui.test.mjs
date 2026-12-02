@@ -21,7 +21,7 @@ test('home robot is decorative and stays within the original hero; library actio
  assert.equal((home.match(/100% FREE/g)||[]).length,1);assert.ok(!home.includes('<p>Free, ready-to-use AI workflows. No coding required.</p>'));
  for(const id of ['chatgpt','claude','gemini'])assert.ok(home.includes('<image href="/assets/provider-'+id+'.svg"'));
  assert.equal((home.match(/class="spatial-tile"/g)||[]).length,3);
- assert.ok(home.includes('class="motion-toggle"'));assert.ok(css.includes('body.motion-paused'));assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('animation:spatial-float 6s ease-in-out infinite'));assert.ok(css.includes('color:#000;font-size:clamp(30px,5.2vw,56px)'));assert.ok(css.includes('animation:spatial-dashes'));
+ assert.ok(!home.includes('class="motion-toggle"'));assert.ok(!css.includes('body.motion-paused'));assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('animation:spatial-float 4.6s ease-in-out 1 both'));assert.ok(!css.match(/animation:spatial-[^;{}]*infinite/));assert.ok(css.includes('color:#000;font-size:clamp(30px,5.2vw,56px)'));assert.ok(css.includes('animation:spatial-dashes'));
  for(const page of ['open-source.html','agent-teams.html','agent-packs.html','tools.html','developers.html','blog.html','make-agent.html'])assert.ok(read(page).includes('/assets/experience.css'),page);
  assert.equal((agents.match(/ data-agent /g)||[]).length,161);assert.equal((tools.match(/ data-agent /g)||[]).length,47);
  assert.ok(agents.includes('class="agent-section-links"'));assert.ok(agents.includes('aria-label="Search AI assistants"'));assert.ok(tools.includes('aria-label="Search online tools"'));
@@ -36,4 +36,15 @@ test('each collection illustrates a different relevant task and preserves the re
  const values={subtotal:80,tax:5,tip:20,people:4};assert.equal(workflowExamples.tool.result,'$'+((values.subtotal+values.tax+values.subtotal*values.tip/100)/values.people).toFixed(2)+' per person');
  assert.ok(read('agent-teams/software-team.html').includes('Example only'));
  assert.ok(read('assets/experience.mjs').includes("flow.classList.remove('is-playing')"));
+});
+
+test('first-entry preloader is decorative, nonblocking and motion-aware on all shared pages',()=>{
+ const css=read('assets/experience.css'),js=read('assets/entry-motion.js');
+ for(const p of ['index.html','open-source.html','agent-teams.html','tools.html','agents/resume-builder.html']){
+  const html=read(p);assert.equal((html.match(/class="site-preloader"/g)||[]).length,1,p);assert.ok(html.includes('class="site-preloader" aria-hidden="true" hidden'));assert.ok(html.includes('src="/assets/entry-motion.js" defer'));assert.ok(html.includes('<main class="wrap">'));
+ }
+ assert.match(css,/\.site-preloader\{[^}]*pointer-events:none[^}]*720ms/);
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.site-preloader\{display:none!important/);
+ assert.ok(js.includes("sessionStorage.getItem('aibin-entry-seen')"));assert.ok(js.includes("navigation?.type==='back_forward'"));assert.ok(js.includes('performance.now()>500'));assert.ok(js.includes('setTimeout(dismiss,800)'));
+ assert.ok(!read('assets/experience.mjs').includes('motionToggle'));
 });
