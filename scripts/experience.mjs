@@ -51,7 +51,7 @@ function png(w,h,paint){
  const raw=Buffer.alloc((w*3+1)*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const color=paint(x,y);const n=y*(w*3+1)+1+x*3;raw[n]=color[0];raw[n+1]=color[1];raw[n+2]=color[2];}
  const header=Buffer.alloc(13);header.writeUInt32BE(w,0);header.writeUInt32BE(h,4);header[8]=8;header[9]=2;return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',header),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]);
 }
-function robotPixel(x,y){const g=[20,33,61],l=[244,237,224],p=[255,107,91];const inBox=(a,b,c,d)=>x>=a&&x<c&&y>=b&&y<d;const circ=(a,b,r)=>(x-a)**2+(y-b)**2<=r*r;
+function robotPixel(x,y){const g=[11,11,12],l=[255,255,255],p=[198,244,50];const inBox=(a,b,c,d)=>x>=a&&x<c&&y>=b&&y<d;const circ=(a,b,r)=>(x-a)**2+(y-b)**2<=r*r;
  if(circ(32,9,3)||inBox(30,10,34,19)||inBox(10,29,15,41)||inBox(49,29,54,41))return p;
  if(!inBox(15,19,49,49))return g;
  if(inBox(21,25,43,40)){if(circ(27,32,2.6)||circ(37,32,2.6))return p;return g;}
@@ -64,9 +64,9 @@ export function addExperiencePages({page,esc,base,out,assistants,automations}){
  fs.writeFileSync(out+'/agent-experience.json',JSON.stringify({name:'AIBin personalized agent templates',count:templates.length,execution:'Local instruction builder. External chat execution only.',templates},null,2));
 }
 export function writeExperienceAssets(out){
- fs.writeFileSync(out+'/manifest.webmanifest',JSON.stringify({id:'/',name:'AIBin — Everyday AI agents',short_name:'AIBin',description:'Describe a task and create reusable AI instructions without coding.',start_url:'/',scope:'/',display:'standalone',background_color:'#14213d',theme_color:'#14213d',icons:[{src:'/assets/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/assets/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'}]},null,2));
+ fs.writeFileSync(out+'/manifest.webmanifest',JSON.stringify({id:'/',name:'AIBin — Everyday AI agents',short_name:'AIBin',description:'Describe a task and create reusable AI instructions without coding.',start_url:'/',scope:'/',display:'standalone',background_color:'#0b0b0c',theme_color:'#0b0b0c',icons:[{src:'/assets/icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/assets/icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'}]},null,2));
  for(const size of [192,512])fs.writeFileSync(out+'/assets/icon-'+size+'.png',png(size,size,(x,y)=>robotPixel(x*64/size,y*64/size)));
- fs.writeFileSync(out+'/assets/social-card.png',png(1200,630,(x,y)=>x>=395&&x<805&&y>=110&&y<520?robotPixel((x-395)*64/410,(y-110)*64/410):[244,237,224]));
+ fs.writeFileSync(out+'/assets/social-card.png',png(1200,630,(x,y)=>x>=395&&x<805&&y>=110&&y<520?robotPixel((x-395)*64/410,(y-110)*64/410):[11,11,12]));
  fs.writeFileSync(out+'/offline.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Offline — AIBin</title><link rel="stylesheet" href="/assets/experience.css"><link rel="stylesheet" href="/assets/style.css"></head><body><main class="wrap simple-page"><h1>You’re offline</h1><p>Open your saved agents or create instructions on your device. Live data and external AI chats require a connection.</p><a href="/my-agents">My Agents</a> · <a href="/make-agent">Create an agent</a></main></body></html>');
  const hash=createHash('sha256');for(const dir of ['assets','scripts'])for(const name of fs.readdirSync(dir).sort()){const f=dir+'/'+name;if(fs.statSync(f).isFile())hash.update(fs.readFileSync(f));}for(const file of ['index.html','make-agent.html','my-agents.html','agent-experience.json'])hash.update(fs.readFileSync(out+'/'+file));
  fs.writeFileSync(out+'/sw.js',fs.readFileSync('assets/offline.mjs','utf8').replace('aibin-public-v1','aibin-public-'+hash.digest('hex').slice(0,12)));

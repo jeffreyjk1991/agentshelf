@@ -370,7 +370,7 @@ main .mini-grid,.blog-grid{gap:var(--space-sm)}
 .related-section{margin-block:32px 20px}
 /* Replace marketing pills with meaningful, quiet text; interactive filters stay interactive. */
 .home-free,.tag,.meta span,.ready-tag,.collection-card-count,.creator-featured,.categorylinks span,.team-mini-roles>span{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
-.home-free{color:#14213d;font-weight:var(--weight-semibold)!important;letter-spacing:0;text-decoration:underline;text-decoration-color:var(--electric);text-decoration-thickness:3px;text-underline-offset:4px}
+.home-free{color:#ffffff;font-weight:var(--weight-semibold)!important;letter-spacing:0;text-decoration:underline;text-decoration-color:var(--electric);text-decoration-thickness:3px;text-underline-offset:4px}
 .home-benefits{gap:10px 16px;line-height:1.4}
 .home-benefits>span{white-space:normal}
 .collection-card-count,.tag,.ready-tag,.creator-featured,.categorylinks span{color:var(--muted);font-weight:var(--weight-regular)!important}
@@ -382,7 +382,7 @@ main .mini-grid,.blog-grid{gap:var(--space-sm)}
 .home-robot{width:100%;max-width:520px}
 .future-hero .home-copy h1{margin-bottom:20px}
 .future-hero .vibe-builder{margin-top:14px}
-.future-hero .vibe-input{box-shadow:0 4px 16px #14213d09}
+.future-hero .vibe-input{box-shadow:0 4px 16px #00000009}
 .collection-hero{gap:24px;margin-bottom:24px}
 @media(max-width:700px){
  .hero.compact-hero.consumerhero.future-hero{padding:26px 0 18px}
