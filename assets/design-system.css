@@ -399,3 +399,10 @@ main .mini-grid,.blog-grid{gap:var(--space-sm)}
 @media(pointer:coarse){
  .btn:not(.flow-replay),.filter,.top .site-nav>.nav-submit,.chat-steps .btn,.ready-actions .btn,.pack-collection-card .pack-download{min-height:44px}
 }
+
+/* Keep narrow workflow diagrams compact without reducing editorial type or clipping content. */
+@media(max-width:360px){
+ .collection-flow{padding-block:7px}
+ .flow-track{margin-block:5px 6px}
+ .flow-output{margin-top:6px}
+}
