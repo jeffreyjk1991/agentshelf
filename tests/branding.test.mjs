@@ -43,7 +43,7 @@ test('Google Search Console verification file is published unmodified at the sit
 });
 
 test('robot brand and search-demand collection are crawlable and consistent',()=>{
- const icon=read('assets/icon.svg');assert.ok(icon.includes('<circle'));assert.ok(icon.includes('#0b0b0c'));assert.ok(icon.includes('#ffffff'));assert.ok(icon.includes('#c6f432'));
+ const icon=read('assets/icon.svg');assert.ok(icon.includes('<circle'));assert.ok(icon.includes('#202220'));assert.ok(icon.includes('#f0f1ef'));assert.ok(icon.includes('#08795a'));
  assert.equal((home.match(/class="brandmark" src="\/assets\/icon.svg"/g)||[]).length,2);
  const data=JSON.parse(read('top-ai-agents.json')),hub=read('top-ai-agents.html');
  assert.equal(data.count,25);assert.equal(data.agents.length,25);assert.equal(new Set(data.agents.map(a=>a.slug)).size,25);

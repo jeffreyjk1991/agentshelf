@@ -21,7 +21,7 @@ test('homepage is discovery-only and the decorative robot and working builder mo
  assert.equal((home.match(/100% FREE/g)||[]).length,1);assert.ok(!home.includes('<p>Free, ready-to-use AI workflows. No coding required.</p>'));
  for(const id of ['chatgpt','claude','gemini'])assert.ok(agents.includes('<image href="/assets/provider-'+id+'.svg"'));
  assert.equal((agents.match(/class="spatial-tile"/g)||[]).length,3);
- assert.ok(!home.includes('class="motion-toggle"'));assert.ok(!css.includes('body.motion-paused'));assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('animation:spatial-float 4.6s ease-in-out 1 both'));assert.ok(!css.match(/animation:spatial-[^;{}]*infinite/));assert.ok(read('assets/midnight-theme.css').includes('font-family:Georgia'));assert.ok(css.includes('animation:spatial-dashes'));
+ assert.ok(!home.includes('class="motion-toggle"'));assert.ok(!css.includes('body.motion-paused'));assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('animation:spatial-float 4.6s ease-in-out 1 both'));assert.ok(!css.match(/animation:spatial-[^;{}]*infinite/));assert.ok(read('assets/emerald-theme.css').includes('font-family:Georgia'));assert.ok(css.includes('animation:spatial-dashes'));
  for(const page of ['open-source.html','agent-teams.html','agent-packs.html','tools.html','developers.html','blog.html','make-agent.html'])assert.ok(read(page).includes('/assets/experience.css'),page);
  assert.equal((agents.match(/ data-agent /g)||[]).length,161);assert.equal((tools.match(/ data-agent /g)||[]).length,47);
  assert.ok(agents.includes('class="agent-section-links"'));assert.ok(agents.includes('aria-label="Search AI assistants"'));assert.ok(tools.includes('aria-label="Search online tools"'));
@@ -58,12 +58,12 @@ test('editorial design tokens load last on all page families without removing fr
  assert.match(css,/\.home-free,\.tag,\.meta span[^{}]+\{background:transparent;border:0/);assert.match(css,/text-wrap:balance/);assert.match(css,/@media\(pointer:coarse\)/);assert.ok(read('index.html').includes('✦ 100% FREE'));
 });
 
-test('midnight white lime theme is shared and homepage showcases real workflows',()=>{
- const css=read('assets/midnight-theme.css');for(const [k,v] of [['midnight','#0b0b0c'],['white','#ffffff'],['lime','#c6f432']])assert.ok(css.includes('--'+k+':'+v));
- for(const p of ['index.html','open-source.html','agent-teams.html','agent-packs.html','tools.html','agents/resume-builder.html','blog.html']){const html=read(p);assert.ok(html.includes('name="theme-color" content="#0b0b0c"'),p);assert.ok(html.indexOf('/assets/midnight-theme.css')>html.indexOf('/assets/design-system.css'),p);assert.ok(html.includes('class="site-preloader"'),p);}
- const manifest=JSON.parse(read('manifest.webmanifest'));assert.equal(manifest.theme_color,'#0b0b0c');assert.equal(manifest.background_color,'#0b0b0c');
- assert.ok(css.includes('body .btn.primary{color:var(--midnight)!important;background:var(--lime)'));
- assert.ok(css.includes('.top .market-nav>a[aria-current] .nav-morph-marker{background:var(--lime)}'));
+test('Modern Emerald theme is shared and homepage showcases real workflows',()=>{
+ const css=read('assets/emerald-theme.css');for(const [k,v] of [['canvas','#f0f1ef'],['charcoal','#202220'],['emerald','#08795a']])assert.ok(css.includes('--'+k+':'+v));
+ for(const p of ['index.html','open-source.html','agent-teams.html','agent-packs.html','tools.html','agents/resume-builder.html','blog.html']){const html=read(p);assert.ok(html.includes('name="theme-color" content="#f0f1ef"'),p);assert.ok(html.indexOf('/assets/emerald-theme.css')>html.indexOf('/assets/design-system.css'),p);assert.ok(html.includes('class="site-preloader"'),p);}
+ const manifest=JSON.parse(read('manifest.webmanifest'));assert.equal(manifest.theme_color,'#f0f1ef');assert.equal(manifest.background_color,'#f0f1ef');
+ assert.ok(css.includes('body .btn.primary{color:var(--on-accent)!important;background:var(--emerald)'));
+ assert.ok(css.includes('.top .market-nav>a[aria-current] .nav-morph-marker{background:var(--emerald)}'));
  const home=read('index.html');assert.ok(home.includes('✦ 100% FREE'));assert.equal((home.match(/class="daily-card"/g)||[]).length,20);assert.ok(!home.includes('class="home-showcase"'));
  assert.ok(home.includes('id="deck-stage"'));assert.ok(home.includes('/assets/daily-carousel.mjs'));
  assert.equal((home.match(/class="vibe-form"/g)||[]).length,0);const agentTab=read("open-source.html");assert.equal((agentTab.match(/class="vibe-form"/g)||[]).length,1);assert.ok(agentTab.includes('id="create-agent"'));assert.ok(home.includes('href="/open-source#create-agent"'));assert.ok(agentTab.includes('href="#create-agent">Create an agent'));
@@ -85,4 +85,11 @@ test('compact homepage has no visible daily ranking labels or redundant card act
  for(const text of ['Daily 20','Popular picks + daily discoveries','New discoveries every day','AI WORKFLOWS FOR EVERYONE','class="deck-details"','class="deck-preview"','id="deck-position"','class="home-create-link"'])assert.ok(!home.includes(text),text);
  assert.equal((home.match(/class="deck-use"/g)||[]).length,20);assert.equal((home.match(/class="deck-select"/g)||[]).length,20);assert.equal((home.match(/class="daily-card"[^>]*\bhidden\b/g)||[]).length,17);
  assert.ok(css.includes('width:60%;height:198px'));assert.ok(css.includes('width:17.5%;height:134px'));assert.ok(js.includes('card.hidden=Math.abs(off)>1'));assert.ok(js.includes('suppressClickUntil'));assert.ok(js.includes('root.dataset.selection'));
+});
+
+test('Modern Emerald primary foreground and action colors meet WCAG AA text contrast',()=>{
+ const lum=hex=>{const [r,g,b]=hex.match(/../g).map(x=>{const v=parseInt(x,16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});return .2126*r+.7152*g+.0722*b;};
+ const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+ for(const [a,b] of [['202220','f0f1ef'],['08795a','f0f1ef'],['ffffff','08795a'],['606560','f0f1ef']])assert.ok(ratio(a,b)>=4.5,a+' '+b);
+ assert.ok(read('assets/emerald-theme.css').includes('color-scheme:light'));assert.ok(read('assets/daily-carousel.css').includes('color:var(--on-accent)!important'));assert.ok(!read('assets/daily-carousel.css').includes('#c6f432'));
 });

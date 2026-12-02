@@ -22,7 +22,7 @@ const artPaths={
  video:'<rect x="13" y="30" width="74" height="53" rx="7" fill="currentColor" fill-opacity=".1"/><path d="m13 30 70-17 4 16-70 17zM29 26l11 14m8-19 11 14m8-19 11 14M43 48l20 11-20 12z"/>',
  shopping:'<path d="M18 35h64l-5 46H23z" fill="currentColor" fill-opacity=".13"/><path d="M34 40V28a16 16 0 0 1 32 0v12M30 70h40"/>',
  career:'<rect x="12" y="31" width="76" height="49" rx="7" fill="currentColor" fill-opacity=".1"/><path d="M36 31V21h28v10M12 50h76M43 48h14v10H43z"/>',
- research:'<rect x="13" y="11" width="57" height="73" rx="6" fill="currentColor" fill-opacity=".08"/><path d="M25 27h33M25 38h23M25 49h14M25 60h11"/><circle cx="66" cy="60" r="18" fill="#0b0b0c"/><path d="m79 73 14 14"/>',
+ research:'<rect x="13" y="11" width="57" height="73" rx="6" fill="currentColor" fill-opacity=".08"/><path d="M25 27h33M25 38h23M25 49h14M25 60h11"/><circle cx="66" cy="60" r="18" fill="#f0f1ef"/><path d="m79 73 14 14"/>',
  money:'<path d="M15 82V18M15 82h73M27 71V52h14v19M48 71V36h14v35M69 71V19h14v52"/><path d="m25 37 22-16 14 4 22-12"/>',
  gaming:'<path d="M28 31h44c8 0 13 8 17 20l5 17c3 11-7 16-14 10L65 65H35L20 78C13 84 3 79 6 68l5-17c4-12 9-20 17-20z" fill="currentColor" fill-opacity=".1"/><path d="M27 40v20M17 50h20"/><circle cx="73" cy="46" r="3"/><circle cx="80" cy="55" r="3"/>',
  work:'<rect x="20" y="18" width="61" height="67" rx="6" fill="currentColor" fill-opacity=".1"/><path d="M35 18v-5h30v5M31 36l5 5 8-9m5 6h19M31 53l5 5 8-9m5 6h19M31 70l5 5 8-9m5 6h19"/>',
