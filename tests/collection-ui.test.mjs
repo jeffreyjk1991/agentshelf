@@ -64,9 +64,18 @@ test('midnight white lime theme is shared and homepage showcases real workflows'
  const manifest=JSON.parse(read('manifest.webmanifest'));assert.equal(manifest.theme_color,'#0b0b0c');assert.equal(manifest.background_color,'#0b0b0c');
  assert.ok(css.includes('body .btn.primary{color:var(--midnight)!important;background:var(--lime)'));
  assert.ok(css.includes('.top .market-nav>a[aria-current] .nav-morph-marker{background:var(--lime)}'));
- const home=read('index.html');assert.ok(home.includes('✦ 100% FREE'));assert.equal((home.match(/class="showcase-panel /g)||[]).length,2);
- assert.equal((home.match(/class="showcase-row" href=/g)||[]).length,6);
+ const home=read('index.html');assert.ok(home.includes('✦ 100% FREE'));assert.equal((home.match(/class="daily-card"/g)||[]).length,20);assert.ok(!home.includes('class="home-showcase"'));
+ assert.ok(home.includes('id="deck-stage"'));assert.ok(home.includes('/assets/daily-carousel.mjs'));
  assert.equal((home.match(/class="vibe-form"/g)||[]).length,0);const agentTab=read("open-source.html");assert.equal((agentTab.match(/class="vibe-form"/g)||[]).length,1);assert.ok(agentTab.includes('id="create-agent"'));assert.ok(home.includes('href="/open-source#create-agent"'));assert.ok(agentTab.includes('href="#create-agent">Create an agent'));
- for(const slug of ['resume-builder','meeting-agenda-builder','email-organization','content-calendar','customer-faq-builder','seo-content-gap']){assert.ok(home.includes('class="showcase-row" href="/agents/'+slug+'"'));assert.ok(fs.existsSync('dist/agents/'+slug+'.html'));}
+ const paths=[...home.matchAll(/class="deck-use" href="(\/(?:agents|automations)\/[a-z0-9-]+)#assistant"/g)].map(m=>m[1]);assert.equal(new Set(paths).size,20);for(const path of paths)assert.ok(fs.existsSync('dist'+path+'.html'),path);
  assert.ok(!home.includes('1,284'));assert.ok(!home.includes('Tasks run'));assert.ok(!home.includes('Log in'));
+});
+
+test('daily carousel selects 20 valid agents, changes with the date and distinguishes measured popularity from discovery',async()=>{
+ const {dailyDateKey,selectDailyAgents}=await import('../assets/daily-carousel-core.mjs');const {items}=JSON.parse(read('daily-agents.json'));
+ assert.equal(dailyDateKey(new Date('2026-12-03T04:59:00Z')),'2026-12-02');assert.equal(dailyDateKey(new Date('2026-12-03T05:00:00Z')),'2026-12-03');
+ const rows=[{slug:'flight-price-watcher',actions:7,yesterdayActions:2},{slug:'resume-builder',actions:100,yesterdayActions:0},{slug:'bad',actions:999,yesterdayActions:99}];
+ const a=selectDailyAgents(items,rows,'2026-12-02'),b=selectDailyAgents(items,rows,'2026-12-03');assert.equal(a.length,20);assert.equal(new Set(a.map(x=>x.slug)).size,20);assert.equal(a[0].slug,'flight-price-watcher');assert.equal(a[1].slug,'resume-builder');assert.equal(a.filter(x=>x.feature==='popular').length,2);assert.notDeepEqual(a.map(x=>x.slug),b.map(x=>x.slug));assert.deepEqual(a,selectDailyAgents(items,rows,'2026-12-02'));assert.equal(selectDailyAgents(items,[],'2026-12-02').filter(x=>x.feature==='popular').length,0);
+ const many=items.slice(0,30).map(a=>({slug:a.slug,actions:1,yesterdayActions:1}));assert.equal(selectDailyAgents(items,many,'2026-12-02').filter(x=>x.feature==='popular').length,12);
+ const css=read('assets/daily-carousel.css'),js=read('assets/daily-carousel.mjs');assert.match(css,/prefers-reduced-motion:reduce/);assert.ok(js.includes('touchend'));assert.ok(js.includes('Pause automatic slides'));assert.ok(js.includes('setInterval(refresh,60000)'));
 });

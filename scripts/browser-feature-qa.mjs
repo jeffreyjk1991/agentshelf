@@ -181,8 +181,8 @@ try{
  await run('Agents and Tools share the collection design; spatial hero remains readable and compact',async()=>{
   for(const w of [320,360,390,430,540,700,701,768,1024,1280]){const {c,p,errors}=await ctx(w);try{
    await go(p,'/');await p.waitForSelector('#search-grid.library-ready');await p.emulateMedia({reducedMotion:'reduce'});
-   assert.equal(await p.locator('.vibe-form,.home-robot').count(),0);assert.equal(await p.locator('.showcase-panel').count(),2);assert.equal(await p.locator('.showcase-row').count(),6);
-   assert.ok(await p.locator('.home-headline,.showcase-panel').evaluateAll(nodes=>nodes.every(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;})));
+   assert.equal(await p.locator('.vibe-form,.home-robot').count(),0);assert.equal(await p.locator('.daily-card').count(),20);assert.equal(await p.locator('.daily-card[data-deck-offset="0"]').count(),1);await visible(p,'.deck-next');const first=await p.locator('.daily-card[data-deck-offset="0"]').getAttribute('data-deck-slug');await p.locator('.deck-next').click();assert.notEqual(await p.locator('.daily-card[data-deck-offset="0"]').getAttribute('data-deck-slug'),first);await p.locator('.deck-prev').click();assert.equal(await p.locator('.daily-card[data-deck-offset="0"]').getAttribute('data-deck-slug'),first);
+   assert.ok(await p.locator('.home-headline,.deck-stage,.daily-card[data-deck-offset="0"]').evaluateAll(nodes=>nodes.every(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;})));
    assert.equal(await p.locator('.home-free').count(),1);assert.ok(await p.locator('.home-free').isVisible());
    await p.locator('.home-create-link').click();await p.waitForURL('**/open-source#create-agent');await visible(p,'#create-agent .vibe-form');
    assert.equal(await p.locator('#create-agent .home-robot').count(),1);assert.equal(await p.locator('.motion-toggle').count(),0);
