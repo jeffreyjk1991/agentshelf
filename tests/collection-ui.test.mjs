@@ -84,7 +84,7 @@ test('compact homepage has no visible daily ranking labels or redundant card act
  const home=read('index.html'),css=read('assets/daily-carousel.css'),js=read('assets/daily-carousel.mjs');
  for(const text of ['Daily 20','Popular picks + daily discoveries','New discoveries every day','AI WORKFLOWS FOR EVERYONE','class="deck-details"','class="deck-preview"','id="deck-position"','class="home-create-link"'])assert.ok(!home.includes(text),text);
  assert.equal((home.match(/class="deck-use"/g)||[]).length,20);assert.equal((home.match(/class="deck-select"/g)||[]).length,20);assert.equal((home.match(/class="daily-card"[^>]*\bhidden\b/g)||[]).length,17);
- assert.ok(css.includes('width:60%;height:198px'));assert.ok(css.includes('width:17.5%;height:134px'));assert.ok(js.includes('card.hidden=Math.abs(off)>1'));assert.ok(js.includes('suppressClickUntil'));assert.ok(js.includes('root.dataset.selection'));
+ assert.ok(css.includes('width:60%;height:206px'));assert.ok(css.includes('width:17.5%;height:142px'));assert.ok(js.includes('card.hidden=Math.abs(off)>1'));assert.ok(js.includes('suppressClickUntil'));assert.ok(js.includes('root.dataset.selection'));
 });
 
 test('Modern Emerald primary foreground and action colors meet WCAG AA text contrast',()=>{
@@ -92,4 +92,10 @@ test('Modern Emerald primary foreground and action colors meet WCAG AA text cont
  const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
  for(const [a,b] of [['202220','f0f1ef'],['08795a','f0f1ef'],['ffffff','08795a'],['606560','f0f1ef']])assert.ok(ratio(a,b)>=4.5,a+' '+b);
  assert.ok(read('assets/emerald-theme.css').includes('color-scheme:light'));assert.ok(read('assets/daily-carousel.css').includes('color:var(--on-accent)!important'));assert.ok(!read('assets/daily-carousel.css').includes('#c6f432'));
+});
+
+test('emerald homepage adds lightweight decorative motion and floating card hierarchy without changing the daily carousel',()=>{
+ const css=read('assets/daily-carousel.css');for(const name of ['emerald-orbit','emerald-ambient','emerald-art-drift','emerald-accent-reveal'])assert.ok(css.includes('@keyframes '+name),name);
+ assert.ok(css.includes('border-radius:28px'));assert.ok(css.includes('border-radius:24px'));assert.match(css,/\.daily-card\[hidden\],\.daily-card \[hidden\][^{}]+\{display:none!important\}/);
+ assert.match(css,/prefers-reduced-motion:reduce[\s\S]*?animation:none!important/);assert.ok(!css.includes('infinite'));assert.ok(css.includes('font-size:.86rem!important'));assert.ok(css.includes('.home-agent-grid .agent-title'));assert.ok(css.includes('min-height:44px'));
 });
