@@ -17,7 +17,8 @@ test('five primary sections use real static links, with a single current section
   const n=primaryNavigation(path,s=>s);assert.ok(n.includes('href="'+href+'" aria-current='));
  }
  const links=read('open-source.html').match(/<div class="agent-section-links"[^>]*>[\s\S]*?<\/div>/)[0];
- for(const href of ['/make-agent','/automations','/my-agents']){assert.ok(links.includes('href="'+href+'"'));assert.ok(home.includes('href="'+href+'"'));assert.ok(fs.existsSync('dist'+href+'.html'));assert.ok(!nav.includes('href="'+href+'"'));}
+ assert.ok(links.includes('href="#create-agent"'));assert.ok(read('open-source.html').includes('id="create-agent"'));assert.ok(home.includes('href="/open-source#create-agent"'));assert.ok(read('open-source.html').includes('href="/make-agent"'));
+ for(const href of ['/automations','/my-agents']){assert.ok(links.includes('href="'+href+'"'));assert.ok(home.includes('href="'+href+'"'));assert.ok(fs.existsSync('dist'+href+'.html'));assert.ok(!nav.includes('href="'+href+'"'));}
  assert.ok(home.includes('href="/community">+ Submit agent'));
  assert.equal((home.match(/ data-agent /g)||[]).length,232);
 });

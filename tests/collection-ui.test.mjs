@@ -12,15 +12,15 @@ test('team and prompt pages share one accessible local workflow illustration and
  const css=read('assets/experience.css');assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'));assert.ok(css.includes('animation:collection-stage .85s ease-in-out 1 both'));assert.ok(css.includes('animation:collection-result .55s ease-out 3.65s 1 both'));assert.ok(css.includes('animation:collection-sweep 4.15s linear 1 both'));assert.ok(!css.match(/animation:collection-[^;]*infinite/));
 });
 
-test('home robot is decorative and stays within the original hero; library actions and search stay intact',()=>{
+test('homepage is discovery-only and the decorative robot and working builder move to Agents',()=>{
  const home=read('index.html'),agents=read('open-source.html'),tools=read('tools.html'),css=read('assets/experience.css');
  assert.ok(home.includes('<h1>Don’t just chat with AI.<br><span>Make it <span class="hero-accent">work</span> for you.</span></h1>'));
- assert.equal((home.match(/class="home-robot"/g)||[]).length,1);
- assert.match(home,/<div class="home-headline"><div class="home-copy">[\s\S]*?<\/h1>[\s\S]*?class="home-benefits"/);assert.match(home,/<section class="showcase-panel showcase-builder">[\s\S]*?<span class="home-robot" aria-hidden="true">[\s\S]*?<\/svg><\/span>/);
+ assert.equal((home.match(/class="home-robot"/g)||[]).length,0);assert.equal((agents.match(/class="home-robot"/g)||[]).length,1);
+ assert.match(home,/<div class="home-headline"><div class="home-copy">[\s\S]*?<\/h1>[\s\S]*?class="home-benefits"/);assert.match(agents,/<section id="create-agent" class="agent-builder-panel"[\s\S]*?<span class="home-robot" aria-hidden="true">[\s\S]*?<\/svg><\/span>/);
  assert.ok(home.includes('✦ 100% FREE'));assert.ok(home.includes('No AIBin signup'));assert.ok(home.includes('✓ No coding'));
  assert.equal((home.match(/100% FREE/g)||[]).length,1);assert.ok(!home.includes('<p>Free, ready-to-use AI workflows. No coding required.</p>'));
- for(const id of ['chatgpt','claude','gemini'])assert.ok(home.includes('<image href="/assets/provider-'+id+'.svg"'));
- assert.equal((home.match(/class="spatial-tile"/g)||[]).length,3);
+ for(const id of ['chatgpt','claude','gemini'])assert.ok(agents.includes('<image href="/assets/provider-'+id+'.svg"'));
+ assert.equal((agents.match(/class="spatial-tile"/g)||[]).length,3);
  assert.ok(!home.includes('class="motion-toggle"'));assert.ok(!css.includes('body.motion-paused'));assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('animation:spatial-float 4.6s ease-in-out 1 both'));assert.ok(!css.match(/animation:spatial-[^;{}]*infinite/));assert.ok(read('assets/midnight-theme.css').includes('font-family:Georgia'));assert.ok(css.includes('animation:spatial-dashes'));
  for(const page of ['open-source.html','agent-teams.html','agent-packs.html','tools.html','developers.html','blog.html','make-agent.html'])assert.ok(read(page).includes('/assets/experience.css'),page);
  assert.equal((agents.match(/ data-agent /g)||[]).length,161);assert.equal((tools.match(/ data-agent /g)||[]).length,47);
@@ -64,9 +64,9 @@ test('midnight white lime theme is shared and homepage showcases real workflows'
  const manifest=JSON.parse(read('manifest.webmanifest'));assert.equal(manifest.theme_color,'#0b0b0c');assert.equal(manifest.background_color,'#0b0b0c');
  assert.ok(css.includes('body .btn.primary{color:var(--midnight)!important;background:var(--lime)'));
  assert.ok(css.includes('.top .market-nav>a[aria-current] .nav-morph-marker{background:var(--lime)}'));
- const home=read('index.html');assert.ok(home.includes('✦ 100% FREE'));assert.equal((home.match(/class="showcase-panel /g)||[]).length,3);
+ const home=read('index.html');assert.ok(home.includes('✦ 100% FREE'));assert.equal((home.match(/class="showcase-panel /g)||[]).length,2);
  assert.equal((home.match(/class="showcase-row" href=/g)||[]).length,6);
- assert.equal((home.match(/class="vibe-form"/g)||[]).length,1);
+ assert.equal((home.match(/class="vibe-form"/g)||[]).length,0);const agentTab=read("open-source.html");assert.equal((agentTab.match(/class="vibe-form"/g)||[]).length,1);assert.ok(agentTab.includes('id="create-agent"'));assert.ok(home.includes('href="/open-source#create-agent"'));assert.ok(agentTab.includes('href="#create-agent">Create an agent'));
  for(const slug of ['resume-builder','meeting-agenda-builder','email-organization','content-calendar','customer-faq-builder','seo-content-gap']){assert.ok(home.includes('class="showcase-row" href="/agents/'+slug+'"'));assert.ok(fs.existsSync('dist/agents/'+slug+'.html'));}
  assert.ok(!home.includes('1,284'));assert.ok(!home.includes('Tasks run'));assert.ok(!home.includes('Log in'));
 });

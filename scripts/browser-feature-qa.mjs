@@ -126,7 +126,7 @@ try{
  });
  await run('Homepage responsive, compact and fully navigable',async()=>{
   for(const w of [360,390,768,1280]){const {c,p,errors}=await ctx(w);try{
-   await go(p,'/');await p.waitForSelector('#search-grid.library-ready');assert.equal(await p.locator('.vibe-form').count(),1);assert.equal(await p.locator('#search-grid > [data-agent]:visible').count(),6);
+   await go(p,'/');await p.waitForSelector('#search-grid.library-ready');assert.equal(await p.locator('.vibe-form').count(),0);assert.equal(await p.locator('#search-grid > [data-agent]:visible').count(),6);
    assert.equal(await p.locator('#search-grid > [data-agent]').count(),homepageCardCount);assert.equal(await p.locator('.recurring-strip,.intent-shortcuts,.home-actions').count(),0);
    assert.equal(await p.locator('.home-category-filters [data-filter="All"]').getAttribute('aria-pressed'),'true');
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow at '+w);
@@ -147,13 +147,13 @@ try{
    assert.ok(await nav.locator('a').evaluateAll(links=>links.every(a=>{const r=a.getBoundingClientRect();return r.width>0&&r.height>=32&&r.left>=-1&&r.right<=innerWidth+1;})),'Navigation clipped at '+w);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Header overflow at '+w);
    if(w===390||w===1280){for(const [name,path] of paths){await nav.getByRole('link',{name,exact:true}).click();await p.waitForLoadState('domcontentloaded');assert.equal(new URL(p.url()).pathname,path);assert.equal(await p.locator('.market-nav [aria-current]').count(),1);assert.ok(await p.locator('.market-nav [aria-current]').textContent()===name);}}
-   if(w===390||w===1280){for(const [name,path] of [['Create an agent','/make-agent'],['Automations','/automations'],['My Agents','/my-agents']]){await nav.getByRole('link',{name:'Agents',exact:true}).click();await p.locator('.agent-section-links').getByRole('link',{name,exact:true}).click();await p.waitForLoadState('domcontentloaded');assert.equal(new URL(p.url()).pathname,path);assert.equal(await p.locator('.market-nav [aria-current]').textContent(),'Agents');}}
+   if(w===390||w===1280){for(const [name,path] of [['Create an agent','/open-source'],['Automations','/automations'],['My Agents','/my-agents']]){await nav.getByRole('link',{name:'Agents',exact:true}).click();await p.locator('.agent-section-links').getByRole('link',{name,exact:true}).click();await p.waitForLoadState('domcontentloaded');assert.equal(new URL(p.url()).pathname,path);assert.equal(await p.locator('.market-nav [aria-current]').textContent(),'Agents');}}
    await nav.getByRole('link',{name:'Tools',exact:true}).click();await p.waitForSelector('#search-grid.library-ready');assert.equal(await p.locator('#search-grid > [data-agent]').count(),toolsCardCount);assert.equal(await p.locator('#search-grid > [data-agent]:visible').count(),12);await p.locator('#search').fill('unit price');assert.match(await p.locator('#search-grid > [data-agent]:visible').first().textContent(),/Unit Price/i);await p.locator('#search').fill('');await p.locator('#show-more').click();assert.equal(await p.locator('#search-grid > [data-agent]:visible').count(),toolsCardCount);assert.deepEqual(errors,[]);
   }finally{await c.close();}}
  });
  await run('Personalized builder, retry, invalidation, clipboard, download and save',async()=>{
   const {c,p,errors}=await ctx();try{
-   catalogFailures=1;await go(p,'/');await create(p,'Find job openings for a data analyst every morning');assert.ok((await p.locator('.vibe-prompt').inputValue()).includes('Find job openings for a data analyst'));
+   catalogFailures=1;await go(p,'/open-source#create-agent');await create(p,'Find job openings for a data analyst every morning');assert.ok((await p.locator('.vibe-prompt').inputValue()).includes('Find job openings for a data analyst'));
    await p.locator('#vibe-goal').fill('Find job openings for a business analyst every morning');assert.equal(await p.locator('.vibe-result').isVisible(),false);await p.locator('.vibe-form button[type=submit]').click();await visible(p,'.vibe-result');assert.equal(await p.locator('.vibe-match').getAttribute('href'),'/automations/job-opening-scout');
    await p.locator('.vibe-copy').click();await p.waitForFunction(()=>document.querySelector('.vibe-result-status').textContent.includes('copied'));const copied=await p.evaluate(()=>navigator.clipboard.readText());assert.ok(copied.includes('business analyst'));
    const download=p.waitForEvent('download');await p.locator('.vibe-download').click();assert.equal((await download).suggestedFilename(),'aibin-custom-agent.txt');
@@ -181,29 +181,14 @@ try{
  await run('Agents and Tools share the collection design; spatial hero remains readable and compact',async()=>{
   for(const w of [320,360,390,430,540,700,701,768,1024,1280]){const {c,p,errors}=await ctx(w);try{
    await go(p,'/');await p.waitForSelector('#search-grid.library-ready');await p.emulateMedia({reducedMotion:'reduce'});
-   const bounds=await p.evaluate(()=>{
-    const robot=document.querySelector('.home-robot'),hero=document.querySelector('.future-hero'),heading=hero.querySelector('h1'),kicker=hero.querySelector('.hero-kicker'),builder=hero.querySelector('.vibe-form'),library=document.querySelector('#agents');
-    const r=robot.getBoundingClientRect(),h=hero.getBoundingClientRect();
-    const range=document.createRange(),texts=[];
-    for(const el of [heading,kicker]){const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let n=walker.nextNode();n;n=walker.nextNode())if(n.textContent.trim()){range.selectNodeContents(n);texts.push(...range.getClientRects());}}
-    const collision=texts.some(t=>r.left<t.right-1&&r.right>t.left+1&&r.top<t.bottom-1&&r.bottom>t.top+1);
-    const textClipped=texts.some(t=>t.left<h.left-1||t.right>h.right+1);
-    const geometry={robot:[r.left,r.top,r.right,r.bottom],text:texts.map(t=>[t.left,t.top,t.right,t.bottom])};
-    const contained=r.left>=h.left-1&&r.right<=h.right+1&&r.top>=h.top-1&&r.bottom<=h.bottom+1;
-    const copy=hero.querySelector('.home-copy').getBoundingClientRect(),form=builder.getBoundingClientRect(),lib=library.getBoundingClientRect();
-    const layout=r.top>=copy.bottom-1;
-    const usable=form.top>=Math.max(copy.bottom,r.bottom)-1&&lib.top>=h.bottom-1;
-    const motion=[...robot.querySelectorAll('.spatial-float,.spatial-tile,.spatial-glow,.spatial-orbit,.spatial-eyes')].every(n=>getComputedStyle(n).animationName==='none');
-    const tiles=[...robot.querySelectorAll('.spatial-tile')].map(n=>n.getBoundingClientRect());
-    const parallel=tiles.length===3&&tiles.every(t=>Math.abs(t.top-tiles[0].top)<=1)&&tiles.every((t,i)=>i===0||t.left>=tiles[i-1].right-1);
-    return {collision,textClipped,contained,layout,usable,motion,parallel,size:r.width,height:r.height,geometry,black:getComputedStyle(heading).color};
-   });
-   assert.equal(bounds.collision,false,'Robot overlaps text at '+w+': '+JSON.stringify(bounds.geometry));assert.equal(bounds.textClipped,false,'Headline clipped at '+w+': '+JSON.stringify(bounds.geometry));assert.equal(bounds.contained,true,'Robot clipped at '+w);assert.ok(bounds.layout&&bounds.usable,'Spatial hero obstructs builder or library at '+w+': '+JSON.stringify(bounds));assert.ok(bounds.motion,'Reduced motion must stop all mascot animations');assert.ok(bounds.parallel,'Provider tiles must remain parallel and separated');assert.equal(bounds.black,'rgb(255, 255, 255)');assert.ok(bounds.size>=100&&bounds.size<=461&&bounds.height<=296,'Robot sizing out of bounds at '+w);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   assert.equal(await p.locator('.vibe-form,.home-robot').count(),0);assert.equal(await p.locator('.showcase-panel').count(),2);assert.equal(await p.locator('.showcase-row').count(),6);
+   assert.ok(await p.locator('.home-headline,.showcase-panel').evaluateAll(nodes=>nodes.every(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;})));
    assert.equal(await p.locator('.home-free').count(),1);assert.ok(await p.locator('.home-free').isVisible());
-   assert.equal(await p.locator('.motion-toggle').isVisible(),false);
+   await p.locator('.home-create-link').click();await p.waitForURL('**/open-source#create-agent');await visible(p,'#create-agent .vibe-form');
+   assert.equal(await p.locator('#create-agent .home-robot').count(),1);assert.equal(await p.locator('.motion-toggle').count(),0);
+   assert.ok(await p.locator('#create-agent').evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}));
+   if(w>600){assert.ok(await p.locator('#create-agent .spatial-float').evaluate(n=>getComputedStyle(n).animationName==='none'));await p.emulateMedia({reducedMotion:'no-preference'});assert.ok(await p.locator('#create-agent .spatial-float').evaluate(n=>{const a=n.getAnimations()[0];if(!a)return false;a.pause();a.currentTime=0;const x=getComputedStyle(n).transform;a.currentTime=3000;const y=getComputedStyle(n).transform;a.play();return x!==y;}));}
    await p.emulateMedia({reducedMotion:'no-preference'});
-   assert.ok(await p.locator('.spatial-float').evaluate(node=>{const a=node.getAnimations()[0];if(!a)return false;a.pause();a.currentTime=0;const x=getComputedStyle(node).transform;a.currentTime=3000;const y=getComputedStyle(node).transform;a.play();return x!==y;}),'Spatial robot is not visibly moving');
-   assert.equal(await p.locator('.motion-toggle').count(),0);assert.equal(await p.locator('.showcase-panel').count(),3);assert.equal(await p.locator('.showcase-row').count(),6);assert.ok(await p.locator('.showcase-panel').evaluateAll(nodes=>nodes.every(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;})));
    for(const [url,total,query,match] of [['/open-source',agentCardCount,'passport photo',/Passport Photo/i],['/tools',toolsCardCount,'unit price',/Unit Price/i]]){
     await go(p,url);await p.waitForSelector('#search-grid.library-ready');await visible(p,'.collection-flow');assert.equal(await p.locator('.flow-node').count(),3);await visible(p,'.flow-example');await visible(p,'.flow-output strong');await visible(p,'.flow-replay');assert.equal(await p.locator('#search-grid > [data-agent]').count(),total);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Library overflow '+url+' at '+w);
     assert.ok(await p.locator('.collection-flow,.mini-card:visible').evaluateAll(nodes=>nodes.every(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;})));
@@ -260,7 +245,7 @@ try{
  });
  await run('Recurring request and explicit one-time override',async()=>{
   const {c,p,errors}=await ctx();try{
-   await go(p,'/');await create(p,'Check my flight prices every Tuesday');assert.ok((await p.locator('.vibe-mode').textContent()).includes('Weekly'));assert.match(await p.locator('.vibe-prompt').inputValue(),/only if this chat supports scheduling/);assert.match(await p.locator('.vibe-limits').textContent(),/Not active/);
+   await go(p,'/open-source#create-agent');await create(p,'Check my flight prices every Tuesday');assert.ok((await p.locator('.vibe-mode').textContent()).includes('Weekly'));assert.match(await p.locator('.vibe-prompt').inputValue(),/only if this chat supports scheduling/);assert.match(await p.locator('.vibe-limits').textContent(),/Not active/);
    await p.locator('.vibe-options summary').click();await p.locator('.vibe-form select[name=frequency]').selectOption('once');await p.locator('.vibe-form select[name=provider]').selectOption('claude');await p.locator('.vibe-form button[type=submit]').click();await visible(p,'.vibe-result');assert.match(await p.locator('.vibe-mode').textContent(),/One-time assistant.*Claude/);assert.match(await p.locator('.vibe-prompt').inputValue(),/Do not schedule it/);
    await go(p,'/automations/flight-price-watcher');await visible(p,'.ready-use');assert.match(await p.locator('.ready-hint').textContent(),/Confirm the scheduled task/);assert.deepEqual(errors,[]);
   }finally{await c.close();}
