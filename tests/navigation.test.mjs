@@ -41,7 +41,14 @@ test('morphing navigation has one decorative marker, real links and a reduced-mo
   assert.equal((nav.match(/<a href=/g)||[]).length,5);
  }
  assert.ok(!primaryNavigation('/privacy',s=>s).includes('nav-morph-marker'));
- assert.match(css,/@view-transition\{navigation:auto\}/);
- assert.match(css,/view-transition-name:aibin-nav-marker/);
+ assert.doesNotMatch(css,/@view-transition\s*\{\s*navigation:\s*auto/);
+ assert.match(css,/nav-morph-marker\{transform-origin:left center\}/);
+ const motion=fs.readFileSync('assets/entry-motion.js','utf8');
+ assert.match(motion,/marker\.animate\(/);
+ assert.match(motion,/prefers-reduced-motion: no-preference/);
+ assert.match(motion,/from\.origin===location\.origin/);
+ assert.match(motion,/sessionStorage\.removeItem\(key\)/);
+ assert.doesNotMatch(home,/<link rel="expect"[^>]*blocking="render"/);
+ assert.doesNotMatch(motion,/event\.preventDefault\(/);
  assert.match(css,/prefers-reduced-motion:reduce/);
 });

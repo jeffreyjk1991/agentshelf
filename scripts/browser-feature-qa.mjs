@@ -150,6 +150,26 @@ try{
    await nav.getByRole('link',{name:'Tools',exact:true}).click();await p.waitForSelector('#search-grid.library-ready');assert.equal(await p.locator('#search-grid > [data-agent]').count(),toolsCardCount);assert.equal(await p.locator('#search-grid > [data-agent]:visible').count(),12);await p.locator('#search').fill('unit price');assert.match(await p.locator('#search-grid > [data-agent]:visible').first().textContent(),/Unit Price/i);await p.locator('#search').fill('');await p.locator('#show-more').click();assert.equal(await p.locator('#search-grid > [data-agent]:visible').count(),toolsCardCount);assert.deepEqual(errors,[]);
   }finally{await c.close();}}
  });
+ await run('Navigation marker moves without a document transition and respects reduced motion',async()=>{
+  for(const reducedMotion of ['no-preference','reduce']){
+   const {c,p,errors}=await ctx(390);try{
+    await p.emulateMedia({reducedMotion});
+    await p.addInitScript(()=>{
+     const original=Element.prototype.animate;
+     window.__markerAnimations=0;
+     Element.prototype.animate=function(...args){
+      if(this.classList.contains('nav-morph-marker'))window.__markerAnimations++;
+      return original.apply(this,args);
+     };
+    });
+    await go(p,'/');await p.locator('.market-nav').getByRole('link',{name:'Agents',exact:true}).click();
+    await p.waitForURL('**/open-source');await p.waitForLoadState('domcontentloaded');
+    assert.equal(await p.locator('.market-nav [aria-current]').textContent(),'Agents');
+    assert.equal(await p.evaluate(()=>window.__markerAnimations),reducedMotion==='reduce'?0:1);
+    assert.deepEqual(errors,[]);
+   }finally{await c.close();}
+  }
+ });
  await run('Personalized builder, retry, invalidation, clipboard, download and save',async()=>{
   const {c,p,errors}=await ctx();try{
    catalogFailures=1;await go(p,'/open-source#create-agent');await create(p,'Find job openings for a data analyst every morning');assert.ok((await p.locator('.vibe-prompt').inputValue()).includes('Find job openings for a data analyst'));
