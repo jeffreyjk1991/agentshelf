@@ -157,3 +157,12 @@ body .reel-layout progress,body .reel-voice input{accent-color:var(--emerald)}
  .collection-hero .flow-node-top{gap:2px}
  .collection-hero .flow-output{margin-top:4px;padding:4px 6px}
 }
+
+/* At the narrowest phone widths, reclaim layout space rather than shrink
+   text or conceal walkthrough content. Keep the same four-step row. */
+@media(max-width:430px){
+ .collection-page .collection-hero,.team-detail .collection-hero{padding-inline:10px}
+ .collection-hero .collection-flow{padding:5px 5px}
+ .collection-hero .flow-track{margin:2px 0 3px}
+ .collection-hero .flow-output{margin-top:2px}
+}
