@@ -27,6 +27,42 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/interview-practice": {
+    "heading": "Practice a behavioral interview using your real experience",
+    "copy": "Example: a business analyst job asks for stakeholder communication. Supply an anonymized job description and a real project you worked on. Ask your chat to play an interviewer and pose one question about a disagreement. Answer in your own words using Situation, Task, Action and Result. Request feedback on whether you answered the question, what you personally did and what evidence supports the outcome. If you do not know a numerical result, describe a truthful observable outcome instead of inventing a metric. Ask for one follow-up about your weakest detail and try the answer again. Use text or voice if your chosen provider supports it; simulated feedback is not an employer assessment.",
+    "links": [
+      [
+        "/agents/job-application-tailor",
+        "Match real experience to the role"
+      ],
+      [
+        "/agents/salary-negotiation-coach",
+        "Rehearse a compensation conversation"
+      ],
+      [
+        "/blog/ai-agent-for-job-search",
+        "Build a verified job-search shortlist"
+      ]
+    ]
+  },
+  "/agents/sql-query-assistant": {
+    "heading": "Check an AI-generated SQL query against a tiny test dataset",
+    "copy": "Example: use fictional orders with customer_id and amount: (1, 20), (1, 30), (2, 10). The customers table has id and region: (1, East), (2, West). Specify PostgreSQL and ask for a read-only SELECT joining customer_id to id, grouping by region and summing amount. The expected totals are East 50 and West 10. Ask what happens if a customer is missing or the join key is not unique; duplicate matches can inflate revenue. Request explicit columns, bounded date filters when the schema supports them and a plain-language explanation. Verify against synthetic data or an authorized read-only environment before using results. AIBin prepares instructions, not a database connection or SQL execution.",
+    "links": [
+      [
+        "/agents/spreadsheet-insight-analyst",
+        "Check a small exported result"
+      ],
+      [
+        "/agents/bug-explainer",
+        "Investigate a query error"
+      ],
+      [
+        "/categories/coding",
+        "Explore related coding assistants"
+      ]
+    ]
+  },
   "/agents/laptop-buying-advisor": {
     "heading": "Compare laptops by workload and total cost",
     "copy": "Example: a student has an $800 total budget for coursework, video calls and light gaming. Ask for the required software and game names, then compare compatible models by processor, RAM, storage, screen, weight, ports and independently tested battery life. Include the exact configuration, retailer, observed price, tax and any necessary accessories. A $720 laptop plus $50 of accessories leaves $30 before tax; do not confuse the advertised base configuration with the one reviewed. Verify current availability, warranty and return terms on the seller’s site. If the chat cannot browse, supply candidate links or specifications instead of requesting invented prices.",

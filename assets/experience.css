@@ -248,17 +248,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .top .market-nav>a:hover{background-color:rgba(8,121,90,.055);color:#08795a;border-bottom-color:transparent}
 .top .market-nav>a[aria-current]{font-weight:600;color:#08795a;border-bottom-color:transparent}
 .top .market-nav>a[aria-current] .nav-morph-marker{position:absolute;inset-inline:clamp(4px,.7vw,9px);bottom:0;height:3px;border-radius:999px;background:#08795a;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
- .nav-morph-marker{view-transition-name:aibin-nav-marker}
- /* Keep the page itself still; the small indicator alone moves and resizes. */
- ::view-transition-group(root){animation-duration:1ms}
- ::view-transition-old(root){animation:none;opacity:0}
- ::view-transition-new(root){animation:none;mix-blend-mode:normal}
- ::view-transition-group(aibin-nav-marker){animation-duration:280ms;animation-timing-function:cubic-bezier(.2,.8,.2,1);z-index:2}
- ::view-transition-old(aibin-nav-marker){animation:none;opacity:0}
- ::view-transition-new(aibin-nav-marker){animation:none;mix-blend-mode:normal;width:100%;height:100%;object-fit:fill}
-}
+/* Navigation stays native; entry-motion.js animates only the decorative marker. */
+.top .market-nav>a[aria-current] .nav-morph-marker{transform-origin:left center}
 @media (prefers-reduced-motion:reduce){.top .market-nav>a{transition:none}}
 
 /* Decorative, non-blocking first-entry reveal; never hides the actual document. */

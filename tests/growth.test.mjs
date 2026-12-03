@@ -107,3 +107,15 @@ test('laptop comparison and privacy-conscious inbox examples remain crawlable',(
  assert.match(taskWorkflows['/agents/laptop-buying-advisor'].copy,/independently tested battery life/);
  assert.match(taskWorkflows['/agents/email-organization'].copy,/does not access, label, delete or send email/);
 });
+
+test('interview and SQL examples remain crawlable and evidence based',()=>{
+ for(const [route,marker] of [["/agents/interview-practice","Practice a behavioral interview using your real experience"],["/agents/sql-query-assistant","Check an AI-generated SQL query against a tiny test dataset"]]){
+  const html=fs.readFileSync('dist'+route+'.html','utf8');
+  assert.ok(html.includes(marker),route);
+  assert.ok(html.includes('data-task-workflow'),route);
+ }
+ assert.match(taskWorkflows['/agents/interview-practice'].copy,/instead of inventing a metric/);
+ assert.match(taskWorkflows['/agents/sql-query-assistant'].copy,/East 50 and West 10/);
+ assert.match(taskWorkflows['/agents/sql-query-assistant'].copy,/duplicate matches can inflate revenue/);
+ assert.match(taskWorkflows['/agents/sql-query-assistant'].copy,/not a database connection or SQL execution/);
+});

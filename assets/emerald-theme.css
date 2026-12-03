@@ -147,3 +147,22 @@ body .preloader-emblem img{box-shadow:0 8px 24px #20222012}
 body .collection-hero .flow-output{background:#e8ebe8;color:var(--charcoal)}
 body .brand span:not(.brandmark){color:var(--emerald)}
 body .reel-layout progress,body .reel-voice input{accent-color:var(--emerald)}
+
+/* Keep collection walkthroughs compact at narrow widths. Preserve the
+   Emerald colors, editorial type sizes, full text and native controls. */
+@media(max-width:900px){
+ .collection-hero .collection-flow{padding:7px 8px}
+ .collection-hero .flow-track{margin:4px 0 5px}
+ .collection-hero .flow-node{gap:2px;padding:4px 2px}
+ .collection-hero .flow-node-top{gap:2px}
+ .collection-hero .flow-output{margin-top:4px;padding:4px 6px}
+}
+
+/* At the narrowest phone widths, reclaim layout space rather than shrink
+   text or conceal walkthrough content. Keep the same four-step row. */
+@media(max-width:430px){
+ .collection-page .collection-hero,.team-detail .collection-hero{padding-inline:10px}
+ .collection-hero .collection-flow{padding:5px 5px}
+ .collection-hero .flow-track{margin:2px 0 3px}
+ .collection-hero .flow-output{margin-top:2px}
+}
