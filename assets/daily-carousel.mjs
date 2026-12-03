@@ -1,0 +1,49 @@
+import {dailyDateKey,selectDailyAgents,deckCard,validDeckItem} from './daily-carousel-core.mjs';
+const root=document.querySelector('#daily-deck');
+if(root){
+ const stage=root.querySelector('#deck-stage'),controls=root.querySelector('.deck-controls'),prev=root.querySelector('.deck-prev'),next=root.querySelector('.deck-next'),status=root.querySelector('#deck-status'),dots=[...root.querySelectorAll('[data-deck-jump]')];
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let cards=[...stage.querySelectorAll('.daily-card')],active=0,day=root.dataset.day,hovered=false,interacted=false,introduced=false,busy=false,loadedDay='',lastRefresh=0,touch=null,visible=true,suppressClickUntil=0;
+ const offset=(i,n)=>{const d=(i-active+n)%n;return d>Math.floor(n/2)?d-n:d;};
+ function show(i,announce=false){
+  if(!cards.length)return;active=(i%cards.length+cards.length)%cards.length;
+  cards.forEach((card,index)=>{const off=offset(index,cards.length);card.dataset.deckOffset=String(off);card.hidden=Math.abs(off)>1;card.querySelector('.deck-actions').hidden=off!==0;card.querySelector('.deck-summary').hidden=off!==0;card.querySelector('.deck-select').hidden=off===0;});
+  dots.forEach((d,i)=>{if(Math.floor(active/4)===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
+  if(announce)status.textContent='Agent '+(active+1)+' of '+cards.length+': '+cards[active].querySelector('h3').textContent;
+ }
+ function manual(i){interacted=true;show(i,true);}
+ root.dataset.enhanced='true';controls.hidden=false;show(0);
+ prev.addEventListener('click',()=>manual(active-1));next.addEventListener('click',()=>manual(active+1));
+ dots.forEach(b=>b.addEventListener('click',()=>manual(Number(b.dataset.deckJump))));
+ root.addEventListener('pointerdown',()=>{interacted=true;},{passive:true});
+ root.addEventListener('focusin',()=>{interacted=true;});
+ stage.addEventListener('click',e=>{if(Date.now()<suppressClickUntil&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();return;}const b=e.target.closest('.deck-select');if(!b)return;const i=cards.indexOf(b.closest('.daily-card'));if(i<0)return;manual(i);if(e.detail===0)prev.focus({preventScroll:true});},true);
+ root.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();manual(active+(e.key==='ArrowLeft'?-1:1));});
+ root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hovered=true;});root.addEventListener('pointerleave',()=>{hovered=false;});
+ stage.addEventListener('touchstart',e=>{const p=e.changedTouches[0];touch={x:p.clientX,y:p.clientY};},{passive:true});
+ stage.addEventListener('touchend',e=>{if(!touch)return;const p=e.changedTouches[0],dx=p.clientX-touch.x,dy=p.clientY-touch.y;touch=null;if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.3){suppressClickUntil=Date.now()+350;manual(active+(dx<0?1:-1));}},{passive:true});
+ stage.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;},{threshold:.2}).observe(root);
+ // One brief discovery nudge, not a continuously moving carousel without a pause control.
+ setTimeout(()=>{if(!reduce.matches&&!interacted&&visible&&!hovered&&!document.hidden&&!root.contains(document.activeElement)){introduced=true;show(active+1);}},2800);
+ async function json(url){const r=await fetch(url,{signal:AbortSignal.timeout(6000)});if(!r.ok)throw Error('Unavailable');return r.json();}
+ async function refresh(){
+  const today=dailyDateKey();if(busy||loadedDay===today||Date.now()-lastRefresh<30000)return;busy=true;lastRefresh=Date.now();
+  try{
+   const [catalog,ranked]=await Promise.allSettled([json('/daily-agents.json'),json('/api/trending?window=daily&day='+encodeURIComponent(today))]);
+   if(catalog.status!=='fulfilled'||!Array.isArray(catalog.value.items))return;
+   const measured=ranked.status==='fulfilled'&&ranked.value.day===today&&Array.isArray(ranked.value.items);
+   const items=selectDailyAgents(catalog.value.items.filter(validDeckItem),measured?ranked.value.items:[],today);
+   if(items.length!==20)return;
+   // Don't replace an active link while someone is using it.
+   if(root.contains(document.activeElement))return;
+   const old=cards[active]?.dataset.deckSlug,keep=(interacted||introduced)?items.findIndex(a=>a.slug===old):-1;
+   stage.innerHTML=items.map((a,i)=>deckCard(a,i,keep>=0?keep:0)).join('');
+   cards=[...stage.querySelectorAll('.daily-card')];day=today;root.dataset.day=day;
+   root.dataset.selection=measured?'ranked-and-rotating':'rotating';
+   if(measured)loadedDay=today;
+   show(keep>=0?keep:0);
+  }catch{}finally{busy=false;}
+ }
+ refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+}

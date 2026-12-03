@@ -5,7 +5,7 @@ import path from 'node:path';
 const read=p=>fs.readFileSync(path.join('dist',p),'utf8');
 const home=read('index.html');
 test('AIBin branding uses the approved workflow-first tagline',()=>{
-  assert.ok(home.includes('<h1>Don’t just chat with AI.<br><span>Make it work for you.</span></h1>'));
+  assert.ok(home.includes('<h1>Don’t just chat with AI.<br><span>Make it <span class="hero-accent">work</span> for you.</span></h1>'));
   assert.ok(home.includes('✦ 100% FREE'));assert.ok(home.includes('No AIBin signup'));assert.ok(home.includes('✓ No coding'));
   assert.ok(home.includes('<title>Free AI Workflows &amp; No-Code AI Agent Builder | AIBin</title>'));
   assert.ok(home.includes('ai<span>bin.me</span>'));
@@ -43,7 +43,7 @@ test('Google Search Console verification file is published unmodified at the sit
 });
 
 test('robot brand and search-demand collection are crawlable and consistent',()=>{
- const icon=read('assets/icon.svg');assert.ok(icon.includes('<circle'));assert.ok(icon.includes('#146a48'));
+ const icon=read('assets/icon.svg');assert.ok(icon.includes('<circle'));assert.ok(icon.includes('#202220'));assert.ok(icon.includes('#f0f1ef'));assert.ok(icon.includes('#08795a'));
  assert.equal((home.match(/class="brandmark" src="\/assets\/icon.svg"/g)||[]).length,2);
  const data=JSON.parse(read('top-ai-agents.json')),hub=read('top-ai-agents.html');
  assert.equal(data.count,25);assert.equal(data.agents.length,25);assert.equal(new Set(data.agents.map(a=>a.slug)).size,25);

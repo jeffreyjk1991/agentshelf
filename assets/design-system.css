@@ -370,7 +370,7 @@ main .mini-grid,.blog-grid{gap:var(--space-sm)}
 .related-section{margin-block:32px 20px}
 /* Replace marketing pills with meaningful, quiet text; interactive filters stay interactive. */
 .home-free,.tag,.meta span,.ready-tag,.collection-card-count,.creator-featured,.categorylinks span,.team-mini-roles>span{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
-.home-free{color:#146a48;font-weight:var(--weight-semibold)!important;letter-spacing:0;text-decoration:underline;text-decoration-color:var(--electric);text-decoration-thickness:3px;text-underline-offset:4px}
+.home-free{color:#08795a;font-weight:var(--weight-semibold)!important;letter-spacing:0;text-decoration:underline;text-decoration-color:var(--electric);text-decoration-thickness:3px;text-underline-offset:4px}
 .home-benefits{gap:10px 16px;line-height:1.4}
 .home-benefits>span{white-space:normal}
 .collection-card-count,.tag,.ready-tag,.creator-featured,.categorylinks span{color:var(--muted);font-weight:var(--weight-regular)!important}
@@ -379,10 +379,10 @@ main .mini-grid,.blog-grid{gap:var(--space-sm)}
 .hero-kicker,.collection-kicker,.weekly-kicker,.eyebrow{letter-spacing:.035em;font-weight:var(--weight-semibold)!important}
 .hero.compact-hero.consumerhero.future-hero{max-width:1000px;padding:42px 0 26px}
 .home-headline{max-width:1000px;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:24px}
-.home-robot{width:100%;max-width:460px}
+.home-robot{width:100%;max-width:520px}
 .future-hero .home-copy h1{margin-bottom:20px}
 .future-hero .vibe-builder{margin-top:14px}
-.future-hero .vibe-input{box-shadow:0 4px 16px #193a2209}
+.future-hero .vibe-input{box-shadow:0 4px 16px #20222009}
 .collection-hero{gap:24px;margin-bottom:24px}
 @media(max-width:700px){
  .hero.compact-hero.consumerhero.future-hero{padding:26px 0 18px}
@@ -398,11 +398,4 @@ main .mini-grid,.blog-grid{gap:var(--space-sm)}
 }
 @media(pointer:coarse){
  .btn:not(.flow-replay),.filter,.top .site-nav>.nav-submit,.chat-steps .btn,.ready-actions .btn,.pack-collection-card .pack-download{min-height:44px}
-}
-
-/* Keep workflow diagrams compact at narrow two-column widths as well as on phones, without reducing editorial type or clipping content. */
-@media(max-width:900px){
- .collection-flow{padding-block:7px}
- .flow-track{margin-block:5px 6px}
- .flow-output{margin-top:6px}
 }

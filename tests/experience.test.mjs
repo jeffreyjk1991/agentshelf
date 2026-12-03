@@ -20,11 +20,12 @@ test('task-first builder creates tailored instructions locally with a supported 
  assert.equal(chooseTemplate('every morning',templates,'daily'),null);
  assert.equal(buildVibeAgent({goal:'Find jobs',frequency:'daily',provider:'claude',templates}).provider,'chatgpt');
 });
-test('homepage and builder expose the personalized flow without removing any catalog cards',()=>{
- for(const h of [home,builder])for(const marker of ['class="vibe-form" method="post"','name="goal"','name="frequency"','name="provider"','class="vibe-result" hidden','class="vibe-prompt assistant-prompt"','vibe-copy','vibe-save','vibe-download','/assets/experience.mjs'])assert.ok(h.includes(marker),marker);
+test('Agents tab and dedicated builder expose the personalized flow while the homepage stays discovery-only',()=>{
+ const agentTab=read('open-source.html');assert.ok(!home.includes('class="vibe-form"'));assert.ok(home.includes('href="/open-source#create-agent"'));
+ for(const h of [agentTab,builder])for(const marker of ['class="vibe-form" method="post"','name="goal"','name="frequency"','name="provider"','class="vibe-result" hidden','class="vibe-prompt assistant-prompt"','vibe-copy','vibe-save','vibe-download','/assets/experience.mjs'])assert.ok(h.includes(marker),marker);
  assert.equal((home.match(/ data-agent /g)||[]).length,232);
  for(const slug of ['flight-price-watcher','job-opening-scout','grocery-deal-scout','daily-news-brief','product-deal-watcher','bill-reminder'])assert.ok(home.includes('href="/automations/'+slug+'"'));
- assert.ok(home.includes('href="/automations"'));assert.ok(!home.includes('class="recurring-strip"'));assert.ok(!home.includes('class="intent-shortcuts"'));assert.ok(!home.includes('class="home-actions"'));assert.ok(home.includes('class="filters compact-filters home-category-filters"'));assert.ok(home.includes('class="hero compact-hero consumerhero future-hero"'));assert.ok(!home.includes('minimal-home-hero'));assert.ok(home.includes('Your chosen AI chat runs the task.'));
+ assert.ok(home.includes('href="/automations"'));assert.ok(!home.includes('class="recurring-strip"'));assert.ok(!home.includes('class="intent-shortcuts"'));assert.ok(!home.includes('class="home-actions"'));assert.ok(home.includes('class="filters compact-filters home-category-filters"'));assert.ok(home.includes('class="hero compact-hero consumerhero future-hero"'));assert.ok(!home.includes('minimal-home-hero'));assert.ok(agentTab.includes('Your chosen AI chat runs the task.'));
 });
 test('build checks and original worked examples are visible with honest scope',()=>{
  const routes=['agents/professional-headshot-maker','agents/passport-photo-maker','agents/social-caption-writer','agents/video-editing-assistant','automations/flight-price-watcher','automations/job-opening-scout','agents/family-vacation-planner'];

@@ -49,3 +49,9 @@ test('trending is read-only and returns measured activity only',async()=>{
  const sql=async(parts)=>{assert.ok(parts.join('').includes("HAVING count(*)>=2"));assert.ok(parts.join('').includes("interval '7 days'"));return [{slug:'job-opening-scout',actions:'3'}];};
  const h=createTrendingHandler({getDatabase:async()=>sql});const res={setHeader(){},status(n){this.code=n;return this;},json(v){this.value=v;return v;}};await h({method:'GET'},res);assert.equal(res.code,200);assert.deepEqual(res.value.items,[{slug:'job-opening-scout',actions:3}]);
 });
+
+test('daily trending uses completed Eastern days and measured engagement, without changing the weekly API',async()=>{
+ const sql=async(parts,...args)=>{const q=parts.join('');assert.ok(q.includes("America/Detroit"));assert.ok(q.includes("yesterday_actions DESC"));assert.ok(q.includes("'open_chat','copy','save'"));assert.deepEqual(args,['2026-12-02','2026-12-02','2026-12-02']);return [{slug:'flight-price-watcher',actions:'3',yesterday_actions:'2'}];};
+ const handler=createTrendingHandler({getDatabase:async()=>sql,getNow:()=>new Date('2026-12-02T20:00:00Z')});const res={setHeader(){},status(n){this.code=n;return this;},json(v){this.value=v;return v;}};
+ await handler({method:'GET',query:{window:'daily'}},res);assert.equal(res.code,200);assert.equal(res.value.day,'2026-12-02');assert.deepEqual(res.value.items,[{slug:'flight-price-watcher',actions:3,yesterdayActions:2}]);
+});
