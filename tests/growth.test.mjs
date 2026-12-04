@@ -130,3 +130,14 @@ test('ChatGPT template directory includes a concrete reusable task and truthful 
  assert.match(taskWorkflows[route].copy,/does not install a custom GPT, publish posts or create a scheduled task by itself/);
  assert.match(taskWorkflows[route].copy,/Project settings/);
 });
+
+
+test('AI search gap examples distinguish observed citations from measured visits',()=>{
+ const route='/agents/seo-content-gap';
+ const html=fs.readFileSync('dist'+route+'.html','utf8');
+ assert.ok(html.includes('a mention without a link is not a citation'));
+ assert.match(taskWorkflows[route].copy,/date, engine, exact question, mentioned brands and cited page URLs separately/);
+ assert.match(taskWorkflows[route].copy,/fictional answer/);
+ assert.match(taskWorkflows[route].copy,/mark it unverified/);
+ assert.match(taskWorkflows[route].copy,/Search Console clicks and AI referral visits/);
+});
