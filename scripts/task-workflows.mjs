@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/ai-agents-for-chatgpt": {
+    "heading": "Try a reusable ChatGPT agent template with a real task",
+    "copy": "Example: open the Social Content Calendar template and copy its instructions into ChatGPT. Add a fictional brief: a neighborhood bakery, three posts per week, one seasonal product and no discounts. Ask for a table with day, topic, draft caption and asset idea. Check that every post uses the supplied facts and revise any invented offer. Next week, keep the same instructions and change the product and dates. To reuse the workflow, save the instructions in Project settings in a supported ChatGPT account; a normal chat is enough for a one-time run. A template does not install a custom GPT, publish posts or create a scheduled task by itself. Keep private customer information out of public templates and only connect accounts when you intend to authorize access.",
+    "links": [
+      [
+        "/agents/content-calendar",
+        "Try the content calendar template"
+      ],
+      [
+        "/make-agent",
+        "Create instructions for your own task"
+      ],
+      [
+        "/automations",
+        "Explore recurring task templates"
+      ]
+    ]
+  },
   "/agents/interview-practice": {
     "heading": "Practice a behavioral interview using your real experience",
     "copy": "Example: a business analyst job asks for stakeholder communication. Supply an anonymized job description and a real project you worked on. Ask your chat to play an interviewer and pose one question about a disagreement. Answer in your own words using Situation, Task, Action and Result. Request feedback on whether you answered the question, what you personally did and what evidence supports the outcome. If you do not know a numerical result, describe a truthful observable outcome instead of inventing a metric. Ask for one follow-up about your weakest detail and try the answer again. Use text or voice if your chosen provider supports it; simulated feedback is not an employer assessment.",

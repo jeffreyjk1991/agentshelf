@@ -119,3 +119,14 @@ test('interview and SQL examples remain crawlable and evidence based',()=>{
  assert.match(taskWorkflows['/agents/sql-query-assistant'].copy,/duplicate matches can inflate revenue/);
  assert.match(taskWorkflows['/agents/sql-query-assistant'].copy,/not a database connection or SQL execution/);
 });
+
+
+test('ChatGPT template directory includes a concrete reusable task and truthful limits',()=>{
+ const route='/ai-agents-for-chatgpt';
+ const html=fs.readFileSync('dist'+route+'.html','utf8');
+ assert.ok(html.includes("Try a reusable ChatGPT agent template with a real task"));
+ assert.match(taskWorkflows[route].copy,/three posts per week/);
+ assert.match(taskWorkflows[route].copy,/change the product and dates/);
+ assert.match(taskWorkflows[route].copy,/does not install a custom GPT, publish posts or create a scheduled task by itself/);
+ assert.match(taskWorkflows[route].copy,/Project settings/);
+});
