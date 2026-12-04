@@ -775,7 +775,7 @@ export const taskWorkflows=Object.freeze({
   },
   "/automations/flight-price-watcher": {
     "heading": "Before and after booking",
-    "copy": "Use the one-time flight finder to establish a comparable baseline. After you book, use official flight status sources and the disruption assistant instead of a fare alert.",
+    "copy": "Use the one-time flight finder to establish a comparable baseline. Example: two round-trip tickets at $180 each plus $40 per person for a checked bag total $440; two tickets at $205 each with bags included total $410. Compare the same dates, cabin, passenger count and baggage allowance, and ask for the total price, source link and observation time. Set a target for the entire party, not a per-person headline fare. These are illustrative prices, not live quotes. AIBin provides the alert instructions; your AI chat must support and confirm scheduling, otherwise check manually. After you book, use official flight status sources and the disruption assistant instead of a fare alert.",
     "links": [
       [
         "/tools/cheap-flight-finder",
