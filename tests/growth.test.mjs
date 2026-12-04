@@ -141,3 +141,14 @@ test('AI search gap examples distinguish observed citations from measured visits
  assert.match(taskWorkflows[route].copy,/mark it unverified/);
  assert.match(taskWorkflows[route].copy,/Search Console clicks and AI referral visits/);
 });
+
+
+test('fare alert and grocery search snippets accurately describe the working features',()=>{
+ const fare=fs.readFileSync('dist/automations/flight-price-watcher.html','utf8');
+ const grocery=fs.readFileSync('dist/tools/grocery-list.html','utf8');
+ assert.ok(fare.includes('<title>AI Flight Price Tracker — Free Fare Alert Template | AIBin</title>'));
+ assert.ok(grocery.includes('<title>Grocery List Maker — Free Shopping Checklist | AIBin</title>'));
+ assert.ok(fare.includes('confirm scheduling, otherwise check manually'));
+ assert.match(taskWorkflows['/automations/flight-price-watcher'].copy,/total \$440; two tickets at \$205 each with bags included total \$410/);
+ assert.ok(grocery.includes('remove exact duplicates'));
+});
