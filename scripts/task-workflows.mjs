@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/illustration-prompt": {
+    "heading": "Create a consistent illustrated character across three scenes",
+    "copy": "Example: design an original pocket-sized robot mascot with a square amber face, two round blue eyes, a cream body and a single green antenna. Ask for three square illustrations: watering a plant, reading a map and carrying a parcel. Keep the character description, flat geometric style, palette and proportions fixed; change only the action and setting. Generate one reference illustration first in an image-capable tool, then reuse it for later scenes if the tool supports reference images. Compare the face, antenna, colors and silhouette side by side; request a focused correction when a detail drifts. AIBin prepares reusable text prompts, not the rendered images. Consistency is not guaranteed, and image generation and editing depend on the chosen provider.",
+    "links": [
+      [
+        "/agents/fictional-character-builder",
+        "Define the original character and its personality"
+      ],
+      [
+        "/agents/image-prompt-builder",
+        "Prepare a more general image prompt"
+      ],
+      [
+        "/agents/photo-edit-brief",
+        "Describe a targeted image correction"
+      ]
+    ]
+  },
   "/ai-agents-for-chatgpt": {
     "heading": "Try a reusable ChatGPT agent template with a real task",
     "copy": "Example: open the Social Content Calendar template and copy its instructions into ChatGPT. Add a fictional brief: a neighborhood bakery, three posts per week, one seasonal product and no discounts. Ask for a table with day, topic, draft caption and asset idea. Check that every post uses the supplied facts and revise any invented offer. Next week, keep the same instructions and change the product and dates. To reuse the workflow, save the instructions in Project settings in a supported ChatGPT account; a normal chat is enough for a one-time run. A template does not install a custom GPT, publish posts or create a scheduled task by itself. Keep private customer information out of public templates and only connect accounts when you intend to authorize access.",
