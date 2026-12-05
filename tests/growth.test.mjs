@@ -152,3 +152,17 @@ test('fare alert and grocery search snippets accurately describe the working fea
  assert.match(taskWorkflows['/automations/flight-price-watcher'].copy,/total \$440; two tickets at \$205 each with bags included total \$410/);
  assert.ok(grocery.includes('remove exact duplicates'));
 });
+
+test('illustration workflow explains reusable visual constraints and provider limits',()=>{
+ const route='/agents/illustration-prompt';
+ const html=fs.readFileSync('dist'+route+'.html','utf8');
+ assert.ok(html.includes('Create a consistent illustrated character across three scenes'));
+ assert.ok(html.includes('data-task-workflow'));
+ assert.match(taskWorkflows[route].copy,/change only the action and setting/);
+ assert.match(taskWorkflows[route].copy,/Consistency is not guaranteed/);
+ assert.match(taskWorkflows[route].copy,/not the rendered images/);
+ for(const [path,label] of taskWorkflows[route].links){
+  assert.ok(fs.existsSync('dist'+path+'.html'),path);
+  assert.ok(html.includes('href="'+path+'"'),label);
+ }
+});
