@@ -181,3 +181,20 @@ test('spreadsheet analysis workflow distinguishes duplicate records from missing
   assert.ok(html.includes('href="'+path+'"'),path);
  }
 });
+
+test('coupon workflow compares checkout totals and distinguishes unverified codes',()=>{
+ const route='/agents/coupon-deal-research';
+ const html=fs.readFileSync('dist'+route+'.html','utf8');
+ assert.ok(html.includes('Compare a coupon against the actual checkout total'));
+ assert.ok(html.includes('data-task-workflow'));
+ assert.equal(80*(1-0.2)+12+5,75+6);
+ assert.equal(80+12+5,97);
+ assert.ok(taskWorkflows[route].copy.includes('the total is $81'));
+ assert.ok(taskWorkflows[route].copy.includes('its total is $97'));
+ assert.match(taskWorkflows[route].copy,/advertised, accepted at checkout, or unverified/);
+ assert.match(taskWorkflows[route].copy,/not automatic coupon testing or purchasing/);
+ for(const [path] of taskWorkflows[route].links){
+  assert.ok(fs.existsSync('dist'+path+'.html'),path);
+  assert.ok(html.includes('href="'+path+'"'),path);
+ }
+});

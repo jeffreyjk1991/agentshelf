@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/coupon-deal-research": {
+    "heading": "Compare a coupon against the actual checkout total",
+    "copy": "Use a fictional example for the same new item: Shop A lists $80 with a 20% coupon, $12 shipping and $5 tax. If the coupon is accepted, the total is $81. Shop B lists $75 with free shipping and $6 tax, also totaling $81 without a coupon. If Shop A rejects the code, its total is $97 using the same illustrative fees. Ask your AI chat to record the exact retailer terms, expiry, minimum spend, exclusions, whether the coupon stacks, and observation time. Mark each code advertised, accepted at checkout, or unverified; only you can confirm your own cart. Recheck delivery and return terms, and do not share login or payment details. AIBin supplies research instructions and separate browser calculators, not automatic coupon testing or purchasing. Enter the actual checkout tax and shipping rather than assuming these fictional fees apply.",
+    "links": [
+      [
+        "/tools/price-compare",
+        "Compare actual checkout totals"
+      ],
+      [
+        "/tools/discount-calculator",
+        "Calculate sequential discounts"
+      ],
+      [
+        "/tools/price-watchlist",
+        "Save a verified price locally"
+      ]
+    ]
+  },
   "/agents/spreadsheet-insight-analyst": {
     "heading": "Check a spreadsheet total before trusting an AI summary",
     "copy": "Try a fictional CSV with columns order_id, region and amount: A101, East, 120; A102, West, 80; A102, West, 80; A103, East, blank; A104, West, 50. Ask the assistant to list missing values and duplicate order IDs, then show a calculation with its assumptions. The raw sum of known amounts is 330; if the two A102 rows are confirmed to be the same order, the deduplicated known total is 250 (East 120, West 130). A103 is unknown, not zero. Ask for a separate exception list and verify the duplicate against the source before removing it. If your chat supports file analysis, use an authorized copy of your CSV; otherwise paste a small anonymized sample. AIBin provides instructions and optional source code, not a connection to your spreadsheet or an automatic edit. Reconcile the final numbers with your original file before using them.",
