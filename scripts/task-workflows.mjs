@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/meeting-action-extractor": {
+    "heading": "Turn meeting notes into a verified action register",
+    "copy": "Try these fictional notes from a Monday project meeting: 09:04 Jo: I will send the revised estimate by Wednesday. 09:07 Lee: Could we launch Friday? 09:11 Jo: Wednesday is too early; I will send it Thursday instead. 09:13 Team: We approved the revised scope. 09:16 Team: Someone needs to check accessibility. Ask your AI chat for a table with task, owner, due date, status and evidence timestamp. The confirmed estimate task belongs to Jo, due Thursday (09:11 supersedes 09:04); the Friday launch is a proposal, not a decision. Accessibility review is an open action with owner and due date not specified. The revised scope is an approved decision, not a new task. Ask for a separate list of uncertainties and confirm those with participants. Preserve relative dates until the meeting date and timezone are known. Use only notes you are authorized to share, remove unnecessary sensitive details, and check each row against the source before sending it. This AIBin template extracts supplied text; it does not record meetings, access your calendar or assign tasks automatically.",
+    "links": [
+      [
+        "/blog/ai-agents-for-meetings",
+        "Read the meeting assistant guide"
+      ],
+      [
+        "/agents/meeting-agenda-builder",
+        "Prepare the next meeting agenda"
+      ],
+      [
+        "/agents/process-documenter",
+        "Document the confirmed process"
+      ]
+    ]
+  },
   "/agents/coupon-deal-research": {
     "heading": "Compare a coupon against the actual checkout total",
     "copy": "Use a fictional example for the same new item: Shop A lists $80 with a 20% coupon, $12 shipping and $5 tax. If the coupon is accepted, the total is $81. Shop B lists $75 with free shipping and $6 tax, also totaling $81 without a coupon. If Shop A rejects the code, its total is $97 using the same illustrative fees. Ask your AI chat to record the exact retailer terms, expiry, minimum spend, exclusions, whether the coupon stacks, and observation time. Mark each code advertised, accepted at checkout, or unverified; only you can confirm your own cart. Recheck delivery and return terms, and do not share login or payment details. AIBin supplies research instructions and separate browser calculators, not automatic coupon testing or purchasing. Enter the actual checkout tax and shipping rather than assuming these fictional fees apply.",
