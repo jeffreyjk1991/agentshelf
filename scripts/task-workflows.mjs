@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/spreadsheet-insight-analyst": {
+    "heading": "Check a spreadsheet total before trusting an AI summary",
+    "copy": "Try a fictional CSV with columns order_id, region and amount: A101, East, 120; A102, West, 80; A102, West, 80; A103, East, blank; A104, West, 50. Ask the assistant to list missing values and duplicate order IDs, then show a calculation with its assumptions. The raw sum of known amounts is 330; if the two A102 rows are confirmed to be the same order, the deduplicated known total is 250 (East 120, West 130). A103 is unknown, not zero. Ask for a separate exception list and verify the duplicate against the source before removing it. If your chat supports file analysis, use an authorized copy of your CSV; otherwise paste a small anonymized sample. AIBin provides instructions and optional source code, not a connection to your spreadsheet or an automatic edit. Reconcile the final numbers with your original file before using them.",
+    "links": [
+      [
+        "/agents/excel-formula-coach",
+        "Check the spreadsheet formulas"
+      ],
+      [
+        "/agents/sql-query-assistant",
+        "Check an equivalent read-only SQL query"
+      ],
+      [
+        "/blog/ai-agent-for-spreadsheet-analysis",
+        "Learn how to audit AI spreadsheet analysis"
+      ]
+    ]
+  },
   "/agents/illustration-prompt": {
     "heading": "Create a consistent illustrated character across three scenes",
     "copy": "Example: design an original pocket-sized robot mascot with a square amber face, two round blue eyes, a cream body and a single green antenna. Ask for three square illustrations: watering a plant, reading a map and carrying a parcel. Keep the character description, flat geometric style, palette and proportions fixed; change only the action and setting. Generate one reference illustration first in an image-capable tool, then reuse it for later scenes if the tool supports reference images. Compare the face, antenna, colors and silhouette side by side; request a focused correction when a detail drifts. AIBin prepares reusable text prompts, not the rendered images. Consistency is not guaranteed, and image generation and editing depend on the chosen provider.",

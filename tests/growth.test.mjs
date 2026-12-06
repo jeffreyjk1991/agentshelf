@@ -166,3 +166,18 @@ test('illustration workflow explains reusable visual constraints and provider li
   assert.ok(html.includes('href="'+path+'"'),label);
  }
 });
+
+test('spreadsheet analysis workflow distinguishes duplicate records from missing amounts',()=>{
+ const route='/agents/spreadsheet-insight-analyst';
+ const html=fs.readFileSync('dist'+route+'.html','utf8');
+ assert.ok(html.includes('Check a spreadsheet total before trusting an AI summary'));
+ assert.match(taskWorkflows[route].copy,/raw sum of known amounts is 330/);
+ assert.match(taskWorkflows[route].copy,/deduplicated known total is 250 \(East 120, West 130\)/);
+ assert.match(taskWorkflows[route].copy,/A103 is unknown, not zero/);
+ assert.match(taskWorkflows[route].copy,/verify the duplicate against the source before removing it/);
+ assert.match(taskWorkflows[route].copy,/not a connection to your spreadsheet or an automatic edit/);
+ for(const [path] of taskWorkflows[route].links){
+  assert.ok(fs.existsSync('dist'+path+'.html'),path);
+  assert.ok(html.includes('href="'+path+'"'),path);
+ }
+});
