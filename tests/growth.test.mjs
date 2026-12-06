@@ -198,3 +198,19 @@ test('coupon workflow compares checkout totals and distinguishes unverified code
   assert.ok(html.includes('href="'+path+'"'),path);
  }
 });
+
+test('meeting action workflow preserves evidence, corrections and unresolved ownership',()=>{
+ const route='/agents/meeting-action-extractor';
+ const html=fs.readFileSync('dist'+route+'.html','utf8');
+ assert.ok(html.includes('Turn meeting notes into a verified action register'));
+ assert.ok(html.includes('data-task-workflow'));
+ const copy=taskWorkflows[route].copy;
+ assert.match(copy,/Thursday \(09:11 supersedes 09:04\)/);
+ assert.match(copy,/Friday launch is a proposal, not a decision/);
+ assert.match(copy,/owner and due date not specified/);
+ assert.match(copy,/does not record meetings, access your calendar or assign tasks automatically/);
+ for(const [path] of taskWorkflows[route].links){
+  assert.ok(fs.existsSync('dist'+path+'.html'),path);
+  assert.ok(html.includes('href="'+path+'"'),path);
+ }
+});
