@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/grocery-deal-advisor": {
+    "heading": "Compare grocery deals by unit price and what you will actually use",
+    "copy": "Try a fictional weekly flyer: Store A sells 18 oz of oats for $3.60; Store B sells 32 oz for $5.76 with an optional $1 coupon. Before the coupon, the prices are 20 cents and 18 cents per ounce. If the coupon applies, Store B costs $4.76, about 14.9 cents per ounce. If you need 24 oz, two small bags cost $7.20, while one large bag costs $5.76 without the coupon or $4.76 with it. If you only need 18 oz and cannot use the extra oats later, the smaller bag costs less overall. Ask your AI chat to compare identical products in the same units, show package counts and total basket cost, and record the store location, offer dates, loyalty requirements and coupon limits. Mark missing or unconfirmed offers instead of assuming a discount applies. Verify actual store prices and availability before shopping; enter the confirmed amounts in the calculators below. AIBin provides reusable instructions, not a live grocery price feed or checkout service.",
+    "links": [
+      [
+        "/tools/unit-price",
+        "Compare the price per ounce"
+      ],
+      [
+        "/tools/grocery-budget",
+        "Calculate the total grocery basket"
+      ],
+      [
+        "/automations/grocery-deal-scout",
+        "Set up an optional weekly deal check"
+      ]
+    ]
+  },
   "/agents/meeting-action-extractor": {
     "heading": "Turn meeting notes into a verified action register",
     "copy": "Try these fictional notes from a Monday project meeting: 09:04 Jo: I will send the revised estimate by Wednesday. 09:07 Lee: Could we launch Friday? 09:11 Jo: Wednesday is too early; I will send it Thursday instead. 09:13 Team: We approved the revised scope. 09:16 Team: Someone needs to check accessibility. Ask your AI chat for a table with task, owner, due date, status and evidence timestamp. The confirmed estimate task belongs to Jo, due Thursday (09:11 supersedes 09:04); the Friday launch is a proposal, not a decision. Accessibility review is an open action with owner and due date not specified. The revised scope is an approved decision, not a new task. Ask for a separate list of uncertainties and confirm those with participants. Preserve relative dates until the meeting date and timezone are known. Use only notes you are authorized to share, remove unnecessary sensitive details, and check each row against the source before sending it. This AIBin template extracts supplied text; it does not record meetings, access your calendar or assign tasks automatically.",
