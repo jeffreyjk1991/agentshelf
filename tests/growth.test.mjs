@@ -250,3 +250,21 @@ test('privacy guide demonstrates data minimization and distinguishes local copy 
   assert.ok(html.includes('href="'+path+'"'),path);
  }
 });
+
+test('single versus team guide includes a checkable benchmark and distinguishes actual calls',()=>{
+ const route='/blog/single-agent-vs-multi-agent';
+ const html=fs.readFileSync('dist'+route+'.html','utf8');
+ const workflow=taskWorkflows[route];
+ assert.ok(html.includes(workflow.heading));
+ assert.ok(html.includes('data-task-workflow'));
+ assert.equal(120-95,25);
+ assert.ok(workflow.copy.includes('below $25 (equal at $25)'));
+ assert.match(workflow.copy,/missing fee as an unresolved question/);
+ assert.match(workflow.copy,/not a measured performance comparison/);
+ assert.match(workflow.copy,/roles within one conversation/);
+ assert.match(workflow.copy,/four separate sequential model calls/);
+ for(const [path] of workflow.links){
+  assert.ok(fs.existsSync('dist'+path+'.html'),path);
+  assert.ok(html.includes('href="'+path+'"'),path);
+ }
+});
