@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/blog/single-agent-vs-multi-agent": {
+    "heading": "Try a single agent against a four-stage team",
+    "copy": "Use the same fictional research inputs for both runs: Quote A costs $120 delivered; Quote B costs $95 before an unspecified delivery fee. Your decision is which option costs less overall. First ask one chat to compare the quotes, show its arithmetic and state what is missing. Then use the research team template: the planner defines delivered cost, the analyst records the two quotes, the checker calculates that B is cheaper only when its delivery fee is below $25 (equal at $25), and the report lead retains the missing fee as an unresolved question. The expected result is conditional, not a claim that B wins. Score each output for correct arithmetic, evidence labels, explicit uncertainty and a useful next step; record time and model calls on the same inputs. This is an illustrative test, not a measured performance comparison. In a normal AI chat the four stages are roles within one conversation. AIBin's optional Python team runner uses four separate sequential model calls on a successful run, requires your own compatible endpoint and credentials, and does not retrieve sources or run in the background. Use one agent if it already meets your accuracy and review needs.",
+    "links": [
+      [
+        "/agent-teams/research-team",
+        "Try the four-stage research team"
+      ],
+      [
+        "/agents/research-brief-builder",
+        "Try a single research assistant"
+      ],
+      [
+        "/agent-teams",
+        "Compare all three team templates"
+      ]
+    ]
+  },
   "/blog/ai-agent-privacy-checklist": {
     "heading": "Before sending a prompt: replace identifying details with fictional inputs",
     "copy": "For a fictional customer-support task, replace a customer name, email, order number and exact address with Customer A, a generic order reference and a broad delivery region. Keep only the approved shipping-policy excerpt and the question that needs answering. Ask your AI chat to draft a response without looking up the customer or sending a message. Review the result against the policy and fill any necessary real details only in your authorized support system. Removing names alone does not guarantee anonymity: rare combinations of dates, locations or identifiers may still identify someone. Check the provider's training, retention and connected-app permissions separately; turning off model training is not the same as deleting a chat or preventing third-party transfers. On AIBin, edited instructions are copied locally for you to paste, but a shared draft link can contain the full instructions. Never put credentials, private links or confidential records into a shared draft. If real data is essential, use an organization-approved workspace and follow its policy.",
