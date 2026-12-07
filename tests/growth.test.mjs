@@ -214,3 +214,23 @@ test('meeting action workflow preserves evidence, corrections and unresolved own
   assert.ok(html.includes('href="'+path+'"'),path);
  }
 });
+
+test('grocery deal workflow distinguishes unit price, basket cost and unverified offers',()=>{
+ const route='/agents/grocery-deal-advisor';
+ const html=fs.readFileSync('dist'+route+'.html','utf8');
+ assert.ok(html.includes('Compare grocery deals by unit price and what you will actually use'));
+ assert.ok(html.includes('data-task-workflow'));
+ const copy=taskWorkflows[route].copy;
+ assert.equal(Math.round(3.60/18*100),20);
+ assert.equal(Math.round(5.76/32*100),18);
+ assert.equal(Math.round((5.76-1)/32*1000)/10,14.9);
+ assert.equal(Math.round(2*3.60*100),720);
+ assert.ok(copy.includes('two small bags cost $7.20'));
+ assert.ok(copy.includes('about 14.9 cents per ounce'));
+ assert.match(copy,/Mark missing or unconfirmed offers/);
+ assert.match(copy,/not a live grocery price feed or checkout service/);
+ for(const [path] of taskWorkflows[route].links){
+  assert.ok(fs.existsSync('dist'+path+'.html'),path);
+  assert.ok(html.includes('href="'+path+'"'),path);
+ }
+});
