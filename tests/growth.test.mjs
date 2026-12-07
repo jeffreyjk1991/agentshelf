@@ -234,3 +234,19 @@ test('grocery deal workflow distinguishes unit price, basket cost and unverified
   assert.ok(html.includes('href="'+path+'"'),path);
  }
 });
+
+test('privacy guide demonstrates data minimization and distinguishes local copy from shared links',()=>{
+ const route='/blog/ai-agent-privacy-checklist';
+ const html=fs.readFileSync('dist'+route+'.html','utf8');
+ assert.ok(html.includes('Before sending a prompt: replace identifying details with fictional inputs'));
+ assert.ok(html.includes('data-task-workflow'));
+ const copy=taskWorkflows[route].copy;
+ assert.match(copy,/Removing names alone does not guarantee anonymity/);
+ assert.match(copy,/turning off model training is not the same as deleting a chat/);
+ assert.match(copy,/shared draft link can contain the full instructions/);
+ assert.match(copy,/organization-approved workspace/);
+ for(const [path] of taskWorkflows[route].links){
+  assert.ok(fs.existsSync('dist'+path+'.html'),path);
+  assert.ok(html.includes('href="'+path+'"'),path);
+ }
+});
