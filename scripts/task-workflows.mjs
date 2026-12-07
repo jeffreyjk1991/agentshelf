@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/blog/ai-agent-privacy-checklist": {
+    "heading": "Before sending a prompt: replace identifying details with fictional inputs",
+    "copy": "For a fictional customer-support task, replace a customer name, email, order number and exact address with Customer A, a generic order reference and a broad delivery region. Keep only the approved shipping-policy excerpt and the question that needs answering. Ask your AI chat to draft a response without looking up the customer or sending a message. Review the result against the policy and fill any necessary real details only in your authorized support system. Removing names alone does not guarantee anonymity: rare combinations of dates, locations or identifiers may still identify someone. Check the provider's training, retention and connected-app permissions separately; turning off model training is not the same as deleting a chat or preventing third-party transfers. On AIBin, edited instructions are copied locally for you to paste, but a shared draft link can contain the full instructions. Never put credentials, private links or confidential records into a shared draft. If real data is essential, use an organization-approved workspace and follow its policy.",
+    "links": [
+      [
+        "/privacy",
+        "Read AIBin's actual data handling and sharing policy"
+      ],
+      [
+        "/blog/ai-agent-security-prompt-injection",
+        "Check connected-tool permissions and untrusted content"
+      ],
+      [
+        "/blog/ai-agent-human-in-the-loop",
+        "Keep external actions subject to human review"
+      ]
+    ]
+  },
   "/agents/grocery-deal-advisor": {
     "heading": "Compare grocery deals by unit price and what you will actually use",
     "copy": "Try a fictional weekly flyer: Store A sells 18 oz of oats for $3.60; Store B sells 32 oz for $5.76 with an optional $1 coupon. Before the coupon, the prices are 20 cents and 18 cents per ounce. If the coupon applies, Store B costs $4.76, about 14.9 cents per ounce. If you need 24 oz, two small bags cost $7.20, while one large bag costs $5.76 without the coupon or $4.76 with it. If you only need 18 oz and cannot use the extra oats later, the smaller bag costs less overall. Ask your AI chat to compare identical products in the same units, show package counts and total basket cost, and record the store location, offer dates, loyalty requirements and coupon limits. Mark missing or unconfirmed offers instead of assuming a discount applies. Verify actual store prices and availability before shopping; enter the confirmed amounts in the calculators below. AIBin provides reusable instructions, not a live grocery price feed or checkout service.",
