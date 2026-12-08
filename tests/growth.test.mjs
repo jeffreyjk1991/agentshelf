@@ -286,3 +286,19 @@ test('beginner guide connects a checkable first task to browser tools and chat h
   assert.ok(html.includes('href="'+path+'"'),path);
  }
 });
+
+test('scam message workflow requires independent verification and redaction',()=>{
+ const route='/agents/scam-message-check';
+ const html=fs.readFileSync('dist'+route+'.html','utf8');
+ const workflow=taskWorkflows[route];
+ assert.ok(html.includes(workflow.heading));
+ assert.ok(html.includes('data-task-workflow'));
+ assert.match(workflow.copy,/do not open its link, reply or pay/);
+ assert.match(workflow.copy,/not a definitive safe-or-unsafe verdict/);
+ assert.match(workflow.copy,/tracking number from your original order, never the suspicious text/);
+ assert.match(workflow.copy,/does not scan links, authenticate senders or certify a message as safe/);
+ for(const [path] of workflow.links){
+  assert.ok(fs.existsSync('dist'+path+'.html'),path);
+  assert.ok(html.includes('href="'+path+'"'),path);
+ }
+});
