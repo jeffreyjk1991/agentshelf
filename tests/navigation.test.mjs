@@ -52,3 +52,16 @@ test('morphing navigation has one decorative marker, real links and a reduced-mo
  assert.doesNotMatch(motion,/event\.preventDefault\(/);
  assert.match(css,/prefers-reduced-motion:reduce/);
 });
+
+test('beginner start actions lead directly to the tool catalog and searchable assistant library',()=>{
+ const html=read('start.html');
+ const rows=[...html.matchAll(/<a class="starter-row" href="([^"]+)">/g)].map(m=>m[1]);
+ assert.deepEqual(rows,['/tools','/open-source#agents','/make-agent']);
+ assert.ok(html.includes('Use an online tool'));
+ assert.ok(html.includes('Browse ready-made AI assistants'));
+ assert.ok(read('tools.html').includes('aria-label="Search online tools"'));
+ const library=read('open-source.html');
+ assert.ok(library.includes('id="agents"'));
+ assert.ok(library.includes('aria-label="Search AI assistants"'));
+ assert.ok(read('make-agent.html').includes('vibe-goal'));
+});
