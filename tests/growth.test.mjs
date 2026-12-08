@@ -268,3 +268,21 @@ test('single versus team guide includes a checkable benchmark and distinguishes 
   assert.ok(html.includes('href="'+path+'"'),path);
  }
 });
+
+
+test('beginner guide connects a checkable first task to browser tools and chat handoffs',()=>{
+ const route='/start';
+ const html=fs.readFileSync('dist'+route+'.html','utf8');
+ const workflow=taskWorkflows[route];
+ assert.ok(html.includes(workflow.heading));
+ assert.ok(html.includes('data-task-workflow'));
+ assert.equal(80*(1-25/100),60);
+ assert.match(workflow.copy,/expected result is \$60 before tax/);
+ assert.match(workflow.copy,/copy its instructions if the AI chat opens empty/);
+ assert.match(workflow.copy,/rather than promising it/);
+ assert.match(workflow.copy,/does not itself schedule background runs or send email/);
+ for(const [path] of workflow.links){
+  assert.ok(fs.existsSync('dist'+path+'.html'),path);
+  assert.ok(html.includes('href="'+path+'"'),path);
+ }
+});
