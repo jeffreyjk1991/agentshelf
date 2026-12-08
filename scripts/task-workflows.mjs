@@ -27,6 +27,20 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/scam-message-check": {
+    "heading": "Check a suspicious delivery text without opening its link",
+    "copy": "If a message claims you owe a small delivery fee or must update your address urgently, do not open its link, reply or pay. Try this fictional scenario: a text claims a parcel is on hold, demands a fee and includes an unfamiliar link (omitted here). A useful AI response should separate the warning signs (unexpected fee, pressure and unfamiliar destination) from what remains unknown (whether a real shipment exists). Remove your name, phone number, address, tracking number, payment details and any codes before sharing a message with an AI chat. Ask for a short list of warning signs and independent verification steps, not a definitive safe-or-unsafe verdict. Open your retailer order history or the carrier's official site yourself, using a tracking number from your original order, never the suspicious text. If you already entered payment details, contact your financial institution using a known official number. For US reporting guidance, consult the FTC or US Postal Inspection Service. AIBin provides reusable instructions; it does not scan links, authenticate senders or certify a message as safe.",
+    "links": [
+      [
+        "/tools/package-tracker",
+        "Find official carrier tracking with a trusted tracking number"
+      ],
+      [
+        "/blog/ai-agent-privacy-checklist",
+        "Check what to redact before using an AI chat"
+      ]
+    ]
+  },
   "/start": {
     "heading": "Choose your first no-code AI task in three steps",
     "copy": "For a fixed calculation, use a browser helper: enter $80, a 25% sale discount, no extra coupon and 0% tax in the discount calculator. The expected result is $60 before tax; no model call is needed. For a writing task, open the email draft assistant, copy its instructions if the AI chat opens empty, and paste a fictional request such as: Please draft a polite reply asking whether a delivery can arrive Friday. Check that the draft asks about Friday rather than promising it, and review it before sending. For a task you repeat with different inputs, use the agent builder to describe the goal, output format and limits; keep the instructions and test them with a second example. If you need the task to run later without you, confirm scheduling and tool access in your chosen chat separately. AIBin does not itself schedule background runs or send email. Start with a result you can check, then reuse the workflow only when it works for you.",
