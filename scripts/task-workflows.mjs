@@ -27,6 +27,28 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/start": {
+    "heading": "Choose your first no-code AI task in three steps",
+    "copy": "For a fixed calculation, use a browser helper: enter $80, a 25% sale discount, no extra coupon and 0% tax in the discount calculator. The expected result is $60 before tax; no model call is needed. For a writing task, open the email draft assistant, copy its instructions if the AI chat opens empty, and paste a fictional request such as: Please draft a polite reply asking whether a delivery can arrive Friday. Check that the draft asks about Friday rather than promising it, and review it before sending. For a task you repeat with different inputs, use the agent builder to describe the goal, output format and limits; keep the instructions and test them with a second example. If you need the task to run later without you, confirm scheduling and tool access in your chosen chat separately. AIBin does not itself schedule background runs or send email. Start with a result you can check, then reuse the workflow only when it works for you.",
+    "links": [
+      [
+        "/tools/discount-calculator",
+        "Try a browser calculation"
+      ],
+      [
+        "/agents/email-draft-assistant",
+        "Try a ready-made AI email draft"
+      ],
+      [
+        "/make-agent",
+        "Create reusable instructions for your task"
+      ],
+      [
+        "/automations",
+        "Explore recurring task templates"
+      ]
+    ]
+  },
   "/blog/single-agent-vs-multi-agent": {
     "heading": "Try a single agent against a four-stage team",
     "copy": "Use the same fictional research inputs for both runs: Quote A costs $120 delivered; Quote B costs $95 before an unspecified delivery fee. Your decision is which option costs less overall. First ask one chat to compare the quotes, show its arithmetic and state what is missing. Then use the research team template: the planner defines delivered cost, the analyst records the two quotes, the checker calculates that B is cheaper only when its delivery fee is below $25 (equal at $25), and the report lead retains the missing fee as an unresolved question. The expected result is conditional, not a claim that B wins. Score each output for correct arithmetic, evidence labels, explicit uncertainty and a useful next step; record time and model calls on the same inputs. This is an illustrative test, not a measured performance comparison. In a normal AI chat the four stages are roles within one conversation. AIBin's optional Python team runner uses four separate sequential model calls on a successful run, requires your own compatible endpoint and credentials, and does not retrieve sources or run in the background. Use one agent if it already meets your accuracy and review needs.",
