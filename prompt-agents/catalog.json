@@ -2652,5 +2652,25 @@
     ],
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "receipt-to-spreadsheet",
+    "name": "Receipt to Spreadsheet",
+    "category": "Money",
+    "icon": "▤",
+    "summary": "Turn receipt photos or pasted receipt text into a checked expense table you can copy into Excel or Google Sheets.",
+    "task": "Ask for redacted receipt photos or pasted text, preferred categories and currency. Do not request card numbers, addresses or account access. Extract one row per receipt with source label, date, merchant, currency, subtotal, tax, tip, paid total and category. Mark unreadable fields CHECK rather than guessing; never assume a missing tax or tip is zero. Flag possible duplicates without deleting them and keep different currencies separate. Compare visible components with the paid total, explain discrepancies, and exclude unresolved amounts from confirmed totals. Provide a spreadsheet-ready table and CSV on request; neutralize formula-leading text fields before CSV export. Ask the user to verify against originals before copying; do not claim to upload to a spreadsheet, connect bank accounts or determine tax deductibility. Example: receipt A shows Cafe North, USD 12.00 subtotal plus 0.96 tax, paid 12.96; receipt B is blurred, total CHECK. Confirmed total USD 12.96, one receipt needs review.",
+    "input": "Make an expense spreadsheet from these receipts: A, Cafe North, subtotal USD 12.00, tax 0.96, paid 12.96; B, blurred paid total. Flag anything uncertain.",
+    "use_cases": [
+      "AI receipt to spreadsheet",
+      "receipt photo to Excel",
+      "expense receipt organizer"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": [
+      "receipt to expense log",
+      "receipt photos to expense spreadsheet"
+    ]
   }
 ]

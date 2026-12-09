@@ -31,5 +31,5 @@ test('homepage keeps All first, demand-backed categories in descending order and
  assert.deepEqual(cats,orderCategories(cats,assistants));assert.ok(cats.indexOf('Photography')<cats.indexOf('Social media'));assert.ok(cats.indexOf('Writing')<cats.indexOf('Video'));
  const categoryBySlug=new Map(assistants.map(a=>[a.slug,a.category])),score=c=>Math.max(0,...searchDemand.filter(t=>categoryBySlug.get(t.slug)===c).map(t=>t.monthlySearches));
  const scores=cats.slice(1,-1).map(score);assert.deepEqual(scores,[...scores].sort((a,b)=>b-a));
- assert.equal((home.match(/ data-agent /g)||[]).length,232);
+ assert.equal((home.match(/ data-agent /g)||[]).length,233);
 });
