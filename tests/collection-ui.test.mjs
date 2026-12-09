@@ -23,10 +23,10 @@ test('homepage is discovery-only and the decorative robot and working builder mo
  assert.equal((agents.match(/class="spatial-tile"/g)||[]).length,3);
  assert.ok(!home.includes('class="motion-toggle"'));assert.ok(!css.includes('body.motion-paused'));assert.ok(css.includes('pointer-events:none'));assert.ok(css.includes('animation:spatial-float 4.6s ease-in-out 1 both'));assert.ok(!css.match(/animation:spatial-[^;{}]*infinite/));assert.ok(read('assets/emerald-theme.css').includes('font-family:Georgia'));assert.ok(css.includes('animation:spatial-dashes'));
  for(const page of ['open-source.html','agent-teams.html','agent-packs.html','tools.html','developers.html','blog.html','make-agent.html'])assert.ok(read(page).includes('/assets/experience.css'),page);
- assert.equal((agents.match(/ data-agent /g)||[]).length,161);assert.equal((tools.match(/ data-agent /g)||[]).length,47);
+ assert.equal((agents.match(/ data-agent /g)||[]).length,162);assert.equal((tools.match(/ data-agent /g)||[]).length,47);
  assert.ok(agents.includes('class="agent-section-links"'));assert.ok(agents.includes('aria-label="Search AI assistants"'));assert.ok(tools.includes('aria-label="Search online tools"'));
  assert.ok(agents.includes('Ready for your AI chat'));assert.ok(tools.includes('Result in your browser'));
- assert.equal((home.match(/ data-agent /g)||[]).length,232);
+ assert.equal((home.match(/ data-agent /g)||[]).length,233);
 });
 
 test('each collection illustrates a different relevant task and preserves the real execution boundary',()=>{
