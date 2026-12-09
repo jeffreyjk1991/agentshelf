@@ -6,9 +6,9 @@ import {searchDemand} from '../scripts/competitor-demand.mjs';
 import {launchPlan} from '../assets/chat-launch.mjs';
 const read=p=>fs.readFileSync('dist/'+p,'utf8'),cat=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const groups=[['agents',[...cat('catalog.json'),...cat('prompt-agents/catalog.json')]],['automations',cat('automations/catalog.json')],['tools',cat('everyday/catalog.json')]];
-test('all 227 chat-compatible agents have optional guided customization in the original closed details',()=>{
+test('all 228 chat-compatible agents have optional guided customization in the original closed details',()=>{
  let total=0;for(const [prefix,items] of groups)for(const a of items){total++;const html=read(prefix+'/'+a.slug+'.html'),fields=customizationFields(a.slug);assert.ok(fields.length>=1,a.slug);assert.ok(html.includes('<details class="quiet-details ready-edit"><summary>✎ Customize (optional)</summary><div class="ready-variables">'),a.slug);assert.equal((html.match(/data-custom-field data-label=/g)||[]).length,fields.length,a.slug);assert.ok(html.includes('class="ready-references"'));assert.ok(html.includes('class="assistant-prompt ready-prompt"'));assert.ok(html.includes('value="">Keep default</option>')||fields.every(f=>!f.options));}
- assert.equal(total,227);
+ assert.equal(total,228);
  assert.equal(customizationFields('flight-price-watcher')[0].label,'From and to (airports or cities)');
  assert.ok(customizationFields('social-caption-writer').some(f=>f.label==='Platform'));
  assert.ok(customizationFields('professional-headshot-maker').some(f=>f.label==='Background'));
