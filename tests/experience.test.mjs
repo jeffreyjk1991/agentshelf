@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync('dist/'+p,'utf8');
 const templates=JSON.parse(read('agent-experience.json')).templates;
 const home=read('index.html'),builder=read('make-agent.html');
 test('task-first builder creates tailored instructions locally with a supported provider',()=>{
- assert.equal(templates.length,188);
+ assert.equal(templates.length,189);
  const request='Find job openings for a data analyst every morning';
  const x=buildVibeAgent({goal:request,templates});
  assert.equal(x.frequency,'daily');assert.equal(x.template.path,'/automations/job-opening-scout');
@@ -23,7 +23,7 @@ test('task-first builder creates tailored instructions locally with a supported 
 test('Agents tab and dedicated builder expose the personalized flow while the homepage stays discovery-only',()=>{
  const agentTab=read('open-source.html');assert.ok(!home.includes('class="vibe-form"'));assert.ok(home.includes('href="/open-source#create-agent"'));
  for(const h of [agentTab,builder])for(const marker of ['class="vibe-form" method="post"','name="goal"','name="frequency"','name="provider"','class="vibe-result" hidden','class="vibe-prompt assistant-prompt"','vibe-copy','vibe-save','vibe-download','/assets/experience.mjs'])assert.ok(h.includes(marker),marker);
- assert.equal((home.match(/ data-agent /g)||[]).length,234);
+ assert.equal((home.match(/ data-agent /g)||[]).length,235);
  for(const slug of ['flight-price-watcher','job-opening-scout','grocery-deal-scout','daily-news-brief','product-deal-watcher','bill-reminder'])assert.ok(home.includes('href="/automations/'+slug+'"'));
  assert.ok(home.includes('href="/automations"'));assert.ok(!home.includes('class="recurring-strip"'));assert.ok(!home.includes('class="intent-shortcuts"'));assert.ok(!home.includes('class="home-actions"'));assert.ok(home.includes('class="filters compact-filters home-category-filters"'));assert.ok(home.includes('class="hero compact-hero consumerhero future-hero"'));assert.ok(!home.includes('minimal-home-hero'));assert.ok(agentTab.includes('Your chosen AI chat runs the task.'));
 });
