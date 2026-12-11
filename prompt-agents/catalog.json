@@ -2712,5 +2712,22 @@
       "seasonal retailer return policy exceptions",
       "gift return deadline and refund method"
     ]
+  },
+  {
+    "slug": "travel-delay-claim-checklist",
+    "name": "Travel Delay Insurance Claim Checklist",
+    "category": "Travel",
+    "icon": "✈",
+    "summary": "Organize flight-delay or cancellation evidence, receipts and policy questions before submitting a travel insurance claim.",
+    "task": "Ask for an anonymized original itinerary, revised itinerary, disruption notice and stated cause, actual departure or arrival times, itemized expenses and refunds, and relevant travel insurance or card-benefit policy excerpts. Do not request booking codes, account or card numbers, passports or medical records. Separate airline refund requests from insurance claims; never assume a delay qualifies. Build a timeline with local time zones, calculate elapsed delay only from confirmed comparable timestamps, and list each expense by date, category, currency, amount, receipt status and any refund. Do not combine currencies or double count reimbursed expenses. Extract policy-specific delay threshold, covered reasons, exclusions, per-person or per-trip limits, filing deadline and required documents, quoting short supplied excerpts; label absent terms CHECK. If browsing is available, verify the insurer's own claim instructions and airline's documentation process; otherwise ask for the excerpts. Useful starting points: https://www.travelguard.com/help-center/claims/required-claim-documents and https://support.southwest.com/helpcenter/article/delay-cancellation-verification (examples only, not universal rules). Example: a fictional policy requires six hours, a confirmed eight-hour delay and $90 hotel plus $20 meals with a $10 meal refund produce $100 net documented expenses, not a guaranteed payout. Mark a missing airline cause letter CHECK and draft a polite request for it. Return a prioritized checklist and a short factual claim summary for the user to review. Do not submit claims, contact providers or guarantee coverage.",
+    "input": "My fictional flight was delayed eight hours. Hotel $90, meals $20, meal refund $10; my policy says six hours but I have no cause letter. Organize the evidence and list what to verify.",
+    "use_cases": [
+      "travel insurance claim checklist",
+      "flight delay reimbursement documents",
+      "organize flight cancellation receipts"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
