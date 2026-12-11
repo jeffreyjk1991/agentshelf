@@ -2692,5 +2692,25 @@
       "compare health plans during open enrollment",
       "health insurance premium and out-of-pocket cost comparison"
     ]
+  },
+  {
+    "slug": "holiday-return-planner",
+    "name": "Holiday Gift Return Planner",
+    "category": "Shopping",
+    "icon": "↩",
+    "summary": "Organize gift returns across retailers, verify seasonal exceptions and make a deadline-sorted action list.",
+    "task": "Collect a small list of anonymized items with merchant, seller of record, purchase or delivery date, item category, gift-receipt status, country and whether bought online or in store. Never ask for order numbers, payment details, account credentials or recipient addresses. Use current official merchant policy pages if web access is available; otherwise ask the user to paste policy excerpts. For each item record the source URL, date checked, qualifying purchase window, ordinary return window, any fixed deadline, exceptions (including marketplace sellers, final sale, opened products and gift receipts), expected refund method such as store credit, shipping fees and whether the deadline means ship-by or received-by. Apply a holiday extension only if verified for that exact item; mark uncertain or missing information CHECK, not a guessed date. For ordinary windows confirm whether the start date is purchase or delivery and how days are counted. Use https://www.aibin.me/tools/return-deadline for simple calendar-day arithmetic after confirming the policy. Sort verified deadlines earliest first, show a reasonable personal buffer before each deadline, and list how to start each return using official retailer sites. Example, fictional stores: Shop A has an eligible fixed deadline of January 12, 2027; Shop B has an unconfirmed 30-day window from delivery and no supplied delivery date, so label Shop B CHECK rather than calculating a date. A fixed deadline is not automatically a ship-by date. Do not submit returns, access accounts, guarantee refunds, or claim to set reminders unless your chat confirms an actual scheduled task.",
+    "input": "Organize two fictional gifts: Shop A confirms an eligible January 12, 2027 fixed return deadline and gift receipt; Shop B says 30 days from delivery but I do not know the delivery date. Make an action list, mark unknown details and show what to verify.",
+    "use_cases": [
+      "holiday gift return planner",
+      "compare holiday return policies across stores",
+      "organize gift receipts and return deadlines"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": [
+      "seasonal retailer return policy exceptions",
+      "gift return deadline and refund method"
+    ]
   }
 ]

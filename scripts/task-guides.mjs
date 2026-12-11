@@ -159,12 +159,14 @@ const taskData=[
     "slug": "find-gifts",
     "title": "How to find gift ideas with AI",
     "category": "Shopping",
-    "description": "Describe the recipient's interests, your relationship, budget, delivery deadline and what they already own. Request a varied shortlist and avoid guesses about current stock.",
+    "description": "Describe the recipient's interests, your relationship, budget, delivery deadline and what they already own. Request a varied shortlist and avoid guesses about current stock. For gifts already purchased, check the exact seller, purchase or delivery date, seasonal return window, exclusions and gift-receipt refund method before organizing returns.",
     "example": "Find five thoughtful gifts under $40 for a friend who enjoys coffee and hiking, arriving before next Friday.",
     "links": [
       "/tools/gift-finder",
       "/tools/product-finder",
-      "/agents/coupon-deal-research"
+      "/agents/coupon-deal-research",
+      "/agents/holiday-return-planner",
+      "/tools/return-deadline"
     ],
     "limit": "Gift suggestions are not verified stock or shipping commitments. Check the retailer before buying."
   },
