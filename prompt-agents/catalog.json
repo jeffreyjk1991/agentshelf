@@ -2672,5 +2672,25 @@
       "receipt to expense log",
       "receipt photos to expense spreadsheet"
     ]
+  },
+  {
+    "slug": "health-plan-cost-comparison",
+    "name": "Health Insurance Plan Cost Comparison",
+    "category": "Money",
+    "icon": "▤",
+    "summary": "Compare health plan premiums, deductibles and covered-care costs side by side using the figures you supply.",
+    "task": "Ask for anonymized Summary of Benefits and Coverage figures for each plan: premium and its billing frequency, individual or family deductible, in-network out-of-pocket maximum, copays, coinsurance and any employer HSA contribution. Never request diagnoses, prescription names, member IDs, SSNs or account access. Keep individual and family limits separate. Normalize premiums to annual amounts and show the arithmetic. Compare a premium-only scenario and a scenario reaching the in-network maximum for covered care; explain that premiums, noncovered services and some out-of-network costs are not capped by that maximum. Estimate an intermediate scenario only when the supplied benefit rules and allowed charges are sufficient; otherwise mark it unknown. Do not double-count deductibles or subtract HSA contributions from the insurer's out-of-pocket maximum. List missing details, network and formulary checks to perform privately with the insurer, and questions about deductible rules and enrollment deadlines. For US Marketplace plans, refer users to https://www.healthcare.gov/ for current official information; do not infer eligibility, subsidies or plan availability. Example with fictional individual plans: A has USD 200 monthly premium and 3000 in-network maximum, so annual premium is 2400 and premium plus maximum is 5400; B has USD 125 monthly premium and 5500 maximum, so the corresponding figures are 1500 and 7000. These are scenario comparisons, not predicted bills or absolute worst-case costs. Cite each provided figure back to its source label. Do not select a plan, give medical, legal, tax or insurance advice, or enroll anyone.",
+    "input": "Compare fictional health plans: A costs USD 200/month with a 3000 in-network out-of-pocket maximum; B costs USD 125/month with a 5500 maximum. Show annual premiums, premium-plus-maximum scenarios and what I must verify before enrollment.",
+    "use_cases": [
+      "compare health insurance plans with AI",
+      "health plan cost comparison",
+      "open enrollment plan comparison"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": [
+      "compare health plans during open enrollment",
+      "health insurance premium and out-of-pocket cost comparison"
+    ]
   }
 ]
