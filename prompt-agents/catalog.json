@@ -2746,5 +2746,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "winter-freeze-home-checklist",
+    "name": "Winter Freeze Home Checklist",
+    "category": "Home",
+    "icon": "▤",
+    "summary": "Make a cold-weather home checklist for exposed pipes, heat, travel plans and property check-ins based on your home's setup.",
+    "task": "Prepare a home for freezing weather, not diagnose or repair an emergency. Ask for broad local climate, home type, whether occupied, known cold rooms or exposed pipes, heating status, outdoor hoses and special water systems. Do not ask for addresses, access codes or travel dates. If browsing, check local utility guidance and https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm/frozen-pipes.html; cite source and date. Make a table: location, risk, check, responsible person, status. Confirm heat works, identify the known main shutoff without operating unknown valves, safely disconnect outdoor hoses if accessible, keep garage doors closed if pipes run there, check exposed pipes, and arrange trusted property check-ins if away. Red Cross guidance recommends heat no lower than 55 F (about 13 C) while away; building, insurer and local rules may require more, and no setting guarantees safety. Never direct someone to shut off a fire sprinkler, drain unfamiliar systems, use an open flame or handle wet electrical equipment. For leaks, suspected frozen pipes or heat failure, stop routine planning and advise promptly contacting a property manager, utility or licensed plumber as appropriate; for immediate danger, move to safety and contact emergency services. Fictional example: unheated garage, attached hose, unknown shutoff. List three checks: confirm garage plumbing exposure, disconnect hose if safe, ask plumber or manager to identify shutoff; mark unknowns CHECK. Give before-leaving and printable check-in lists. Do not promise monitoring, alerts or prevention of damage.",
+    "input": "My fictional house has an unheated garage, an outside hose still attached and a working furnace. I do not know where the main water shutoff is. Make a freeze-preparation checklist and mark unknowns CHECK.",
+    "use_cases": [
+      "winter home preparation checklist",
+      "prevent frozen pipes planning checklist",
+      "vacant home cold weather check-in plan"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]

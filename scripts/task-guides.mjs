@@ -75,7 +75,8 @@ const taskData=[
     "links": [
       "/tools/travel-itinerary",
       "/agents/family-vacation-planner",
-      "/tools/trip-budget"
+      "/tools/trip-budget",
+      "/agents/winter-freeze-home-checklist"
     ],
     "limit": "Verify entry requirements, travel schedules and prices with official providers before booking."
   },
