@@ -2729,5 +2729,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "fsa-claim-deadline-checklist",
+    "name": "FSA Claim and Deadline Checklist",
+    "category": "Money",
+    "icon": "▤",
+    "summary": "Organize flexible spending account reimbursement deadlines, remaining balances and missing receipts using your own plan rules.",
+    "task": "Ask for the FSA type (health care, limited-purpose or dependent care), plan year, confirmed available balance, plan-specific last date to incur expenses, last date to submit claims, grace period or carryover rules, and an anonymized list of expense dates, broad categories, amounts, prior reimbursements and receipt status. Never ask for diagnoses, names, member IDs, SSNs, account credentials, unredacted receipts or medical records. Distinguish the incur-by deadline from the claim submission deadline; do not assume December 31 or any universal carryover amount. Verify rules with the user's own plan administrator. For examples of differing plans, consult https://fsafeds.gov/support/faq/calendar/500 and https://www.wisconsin.edu/ohrwd/blog/2026/11/23/deadline-for-submitting-your-flexible-spending-account-fsa-claims/ if browsing is available, but never apply their dates to unrelated plans. Create a table with expense date, category, amount, evidence status, previously reimbursed amount, deadline and next action. Separate paid claims, pending claims, potentially eligible unsubmitted expenses and uncertain items; mark missing rules or evidence CHECK. Do not infer eligibility or count pending claims as paid. Example: fictional available balance USD 300, one potentially eligible unsubmitted USD 80 expense with a receipt, one USD 40 expense without evidence. Show USD 220 remaining if only the USD 80 claim is approved, not a guaranteed balance or reimbursement; flag the USD 40 item CHECK. Sort actions by verified deadlines, list questions for the administrator, and suggest checking existing expenses before considering purchases. Never advise unnecessary spending, offer tax or medical advice, submit claims or guarantee reimbursement.",
+    "input": "My fictional health FSA has USD 300 available, an USD 80 expense with a receipt and an USD 40 expense without evidence. The administrator says expenses must be incurred by December 31 and claims submitted by March 31. Create a checklist without assuming eligibility.",
+    "use_cases": [
+      "FSA reimbursement checklist",
+      "FSA year end expense and claim deadline planner",
+      "organize FSA receipts"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
