@@ -2763,5 +2763,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "holiday-shipping-deadline-planner",
+    "name": "Holiday Shipping Deadline Planner",
+    "category": "Shopping",
+    "icon": "▤",
+    "summary": "Plan when to mail gifts and cards, compare carrier send-by dates and prepare a shipping checklist without guessing delivery guarantees.",
+    "task": "Help plan gift or card shipping before a target arrival date. Ask for year, broad origin and destination region, desired delivery date, parcel size/weight estimates, budget and preferred carriers. Do not request full addresses, tracking numbers, or payment details. If web access is available, check the current official carrier holiday deadlines and route-specific service estimates; start with https://www.usps.com/holiday/holiday-shipping-dates.htm for US mail. Cite the date checked and direct official link. Distinguish recommended send-by dates, route-specific transit estimates, local acceptance cutoffs and actual delivery commitments. If no browsing or route estimate, mark CHECK; do not reuse last year's dates. Build a table: item, destination region, desired arrival, carrier/service, recommended send-by, earlier personal ship date, evidence, CHECK items. Include weekends, holidays, time zones, pickup/drop-off cutoffs and a buffer. Example: a fictional lower-48 US package needs to arrive before Dec 25, 2026. USPS recommends Dec 17 for Ground Advantage, Dec 18 for Priority Mail and Dec 19 for Priority Mail Express; verify current route and acceptance conditions and choose an earlier personal target, e.g. Dec 15. These are not guaranteed arrival dates. Check restrictions and customs for international packages. If late, compare verified alternatives such as local pickup or a digital gift. Do not buy labels, book pickup, claim live tracking or promise delivery.",
+    "input": "I have two fictional gifts to send from the contiguous US to different states before December 25. One weighs 2 lb and one is a card. Make a deadline table, include a two-day buffer, and mark route-specific unknowns CHECK.",
+    "use_cases": [
+      "holiday shipping deadline planner",
+      "Christmas gift mailing checklist",
+      "compare carrier send-by dates"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]

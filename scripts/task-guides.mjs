@@ -116,7 +116,8 @@ const taskData=[
     "links": [
       "/tools/package-tracker",
       "/automations/package-status-watch",
-      "/tools/return-deadline"
+      "/tools/return-deadline",
+      "/agents/holiday-shipping-deadline-planner"
     ],
     "limit": "The browser tracker links to the carrier; it does not fetch tracking status. Avoid posting tracking numbers publicly and verify with the carrier."
   },
