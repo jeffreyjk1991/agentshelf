@@ -90,7 +90,8 @@ const taskData=[
       "/automations/bill-reminder",
       "/automations/weekly-spending-checkin",
       "/tools/monthly-budget",
-      "/agents/fsa-claim-deadline-checklist"
+      "/agents/fsa-claim-deadline-checklist",
+      "/agents/donation-receipt-organizer"
     ],
     "limit": "Your chosen chat must confirm a scheduled task. Do not share banking credentials; reminders are not payments or financial advice."
   },
