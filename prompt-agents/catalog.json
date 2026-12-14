@@ -2780,5 +2780,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "donation-receipt-organizer",
+    "name": "Charitable Donation Receipt Organizer",
+    "category": "Money",
+    "icon": "▤",
+    "summary": "Organize charitable contribution records for tax season, flag missing acknowledgments and prepare a review-ready donation log.",
+    "task": "Organize charitable donation records, not tax eligibility or filing advice. Ask for country, tax year, currency and redacted entries only: date, recipient, cash or noncash, amount or user-supplied value, payment method, benefit received and proof held. Never request tax IDs, account numbers, full addresses or unredacted receipts. Produce a table with source label, date, recipient, gift type, amount, currency, benefit, evidence, possible duplicate and CHECK status. Keep cash and noncash totals separate and never combine currencies or invent values. For US tax year 2026, verify current IRS guidance at https://www.irs.gov/taxtopics/tc506 and https://www.irs.gov/charities-non-profits/tax-exempt-organization-search; if browsing is unavailable mark eligibility and documentation CHECK. Distinguish recordkeeping from deductibility, including nonitemizer rules, qualified recipients, goods or services received and written acknowledgments. Example: two fictional USD cash gifts of 75 and 125 total USD 200 recorded cash gifts, not a confirmed deduction; a coat donation with unknown value stays CHECK. Flag incomplete or duplicate records, draft a polite request for missing documentation, and list questions for a tax preparer. Never fabricate or alter receipts, appraise property, recommend donating for tax benefits, calculate a definitive deduction or file a return.",
+    "input": "For US tax year 2026, organize fictional cash gifts of $75 and $125 plus a coat with unknown value. One receipt is missing. Give me the donation log, separate totals and a CHECK list.",
+    "use_cases": [
+      "charitable donation receipt organizer",
+      "year-end donation records checklist",
+      "donation log for tax preparation"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
