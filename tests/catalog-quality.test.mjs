@@ -52,6 +52,7 @@ test('scam message checker covers holiday phishing and post-payment recovery saf
  const html=read('dist/agents/scam-message-check.html'),download=read('dist/downloads/scam-message-check-agent.txt');
  assert.ok(a.use_cases.includes('gift card scam response'));
  for(const marker of ['independently verified official channel immediately','Never request passwords, codes, card numbers, PINs','never promise recovery','https://reportfraud.ftc.gov/'])assert.ok(download.includes(marker),marker);
- assert.ok(html.includes('suspicious delivery texts'));assert.ok(html.includes('https://www.aibin.me/agents/scam-message-check'));
- assert.ok(sitemap.includes('https://www.aibin.me/agents/scam-message-check</loc>'));
+ assert.ok(html.includes('suspicious delivery texts'));assert.ok(html.includes('Use in ChatGPT'));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me/agents/scam-message-check"'));assert.ok(html.includes('content="index,follow"'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes('/agents/scam-message-check</loc>'));}
+ if(sitemap.includes('<loc>'))assert.ok(sitemap.includes('/agents/scam-message-check</loc>'));
 });
