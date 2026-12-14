@@ -46,3 +46,12 @@ for(const {route,kind,a} of all)test(kind+': '+a.slug,()=>{
 });
 
 test('dedicated media category landing pages and passport photo limitations',()=>{for(const [category,slug] of [['Social media','social-media'],['Photography','photography'],['Video','video']]){assert.ok(home.includes('data-filter="'+category+'"'));assert.ok(read('dist/categories/'+slug+'.html').includes(category==='Video'?'Free AI video tools &amp; prompts':category+' AI agents'));}const p=read('dist/agents/passport-photo-maker.html');assert.ok(p.includes('digitally altered photos'));});
+
+test('scam message checker covers holiday phishing and post-payment recovery safely',()=>{
+ const a=json('prompt-agents/catalog.json').find(x=>x.slug==='scam-message-check');
+ const html=read('dist/agents/scam-message-check.html'),download=read('dist/downloads/scam-message-check-agent.txt');
+ assert.ok(a.use_cases.includes('gift card scam response'));
+ for(const marker of ['independently verified official channel immediately','Never request passwords, codes, card numbers, PINs','never promise recovery','https://reportfraud.ftc.gov/'])assert.ok(download.includes(marker),marker);
+ assert.ok(html.includes('suspicious delivery texts'));assert.ok(html.includes('https://www.aibin.me/agents/scam-message-check'));
+ assert.ok(sitemap.includes('https://www.aibin.me/agents/scam-message-check</loc>'));
+});
