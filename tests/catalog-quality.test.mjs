@@ -14,7 +14,7 @@ const groups=[['agents',json('catalog.json'),'Python starter'],['agents',json('p
 const home=read('dist/index.html'),sitemap=read('dist/sitemap.xml'),examples=json('everyday/examples.json');
 const all=groups.flatMap(([route,items,kind])=>items.map(a=>({route,kind,a})));
 test('complete catalog: each listing and each browser example occurs exactly once',()=>{
- assert.equal(all.length,241);assert.equal(new Set(all.map(x=>x.a.slug)).size,241);
+ assert.equal(all.length,242);assert.equal(new Set(all.map(x=>x.a.slug)).size,242);
  assert.equal(new Set(all.map(x=>editorialHandle(x.a.category))).size,22);assert.equal(examples.length,41);assert.equal(new Set(examples.map(x=>x.slug)).size,41);
 });
 for(const {route,kind,a} of all)test(kind+': '+a.slug,()=>{
@@ -65,4 +65,16 @@ test('holiday tipping planner respects budget and recipient gift policies',()=>{
  assert.ok(html.includes('Holiday Tipping Budget Planner'));assert.ok(html.includes('Use in ChatGPT'));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me/agents/holiday-tipping-budget-planner"'));assert.ok(html.includes('content="index,follow"'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes('/agents/holiday-tipping-budget-planner</loc>'));}
  if(sitemap.includes('<loc>'))assert.ok(sitemap.includes('/agents/holiday-tipping-budget-planner</loc>'));
+});
+
+
+test('year-end bookkeeping assistant organizes records without changing books or claiming tax treatment',()=>{
+ const a=json('prompt-agents/catalog.json').find(x=>x.slug==='year-end-bookkeeping-checklist');
+ const html=read('dist/agents/year-end-bookkeeping-checklist.html'),download=read('dist/downloads/year-end-bookkeeping-checklist-agent.txt');
+ assert.ok(a.use_cases.includes('small business year-end close checklist'));
+ for(const marker of ['USD 25 difference','Do not force a balance','Do not request tax IDs','https://www.irs.gov/publications/p583','CHECK','never post journal entries'])assert.ok(download.includes(marker),marker);
+ assert.ok(html.includes('Year-End Bookkeeping Checklist'));assert.ok(html.includes('Use in ChatGPT'));
+ assert.ok(read('dist/categories/business.html').includes('/agents/year-end-bookkeeping-checklist'));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me/agents/year-end-bookkeeping-checklist"'));assert.ok(html.includes('content="index,follow"'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes('/agents/year-end-bookkeeping-checklist</loc>'));}
+ if(sitemap.includes('<loc>'))assert.ok(sitemap.includes('/agents/year-end-bookkeeping-checklist</loc>'));
 });
