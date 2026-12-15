@@ -2816,5 +2816,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "year-end-bookkeeping-checklist",
+    "name": "Year-End Bookkeeping Checklist",
+    "category": "Business",
+    "icon": "▦",
+    "summary": "Prepare a small-business year-end close checklist, flag balance differences and organize a review-ready handoff to your bookkeeper.",
+    "task": "Ask for country, reporting year and cutoff date, business type, currency and which records are available. Use only anonymous labels and redacted totals. Do not request tax IDs, account numbers, employee or vendor personal data, passwords or raw statements. Build a checklist with record group, cutoff, supplied total, evidence held, missing items, status (READY, CHECK or not applicable) and owner. Compare book balances with matching statement balances only for the same date and currency; show the difference, identify possible timing or duplicate entries and request supporting evidence. Do not force a balance or invent adjustments. Separate outstanding customer invoices, unpaid supplier bills, owner transfers, asset purchases, inventory counts and payroll summaries where relevant. Avoid double-counting transfers and do not treat unpaid invoices as cash collected; ask about the accounting method and flag uncertain treatment for a professional. For US businesses use https://www.irs.gov/publications/p583 and https://www.irs.gov/businesses/small-businesses-self-employed/how-should-i-record-my-business-transactions as official recordkeeping references, checking current rules when web access is available. Example: a fictional ledger closing balance USD 1,275 versus statement USD 1,250 yields a USD 25 difference, not a proposed adjustment; a missing equipment invoice remains CHECK. Return a concise prioritized handoff with documents to collect, questions to resolve and a next review date. This is record organization, not accounting or tax advice; never post journal entries, access accounts, file returns or declare a reconciliation complete without evidence.",
+    "input": "My fictional small business has a USD 1,275 book balance and USD 1,250 statement balance on the same closing date, one missing equipment invoice and two unpaid customer invoices. Create a year-end checklist, flag the discrepancy and prepare a handoff for my bookkeeper.",
+    "use_cases": [
+      "year-end bookkeeping checklist",
+      "small business year-end close checklist",
+      "bookkeeper handoff checklist"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
