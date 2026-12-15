@@ -14,7 +14,7 @@ const groups=[['agents',json('catalog.json'),'Python starter'],['agents',json('p
 const home=read('dist/index.html'),sitemap=read('dist/sitemap.xml'),examples=json('everyday/examples.json');
 const all=groups.flatMap(([route,items,kind])=>items.map(a=>({route,kind,a})));
 test('complete catalog: each listing and each browser example occurs exactly once',()=>{
- assert.equal(all.length,240);assert.equal(new Set(all.map(x=>x.a.slug)).size,240);
+ assert.equal(all.length,241);assert.equal(new Set(all.map(x=>x.a.slug)).size,241);
  assert.equal(new Set(all.map(x=>editorialHandle(x.a.category))).size,22);assert.equal(examples.length,41);assert.equal(new Set(examples.map(x=>x.slug)).size,41);
 });
 for(const {route,kind,a} of all)test(kind+': '+a.slug,()=>{
@@ -55,4 +55,14 @@ test('scam message checker covers holiday phishing and post-payment recovery saf
  assert.ok(html.includes('suspicious delivery texts'));assert.ok(html.includes('Use in ChatGPT'));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me/agents/scam-message-check"'));assert.ok(html.includes('content="index,follow"'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes('/agents/scam-message-check</loc>'));}
  if(sitemap.includes('<loc>'))assert.ok(sitemap.includes('/agents/scam-message-check</loc>'));
+});
+
+test('holiday tipping planner respects budget and recipient gift policies',()=>{
+ const a=json('prompt-agents/catalog.json').find(x=>x.slug==='holiday-tipping-budget-planner');
+ const html=read('dist/agents/holiday-tipping-budget-planner.html'),download=read('dist/downloads/holiday-tipping-budget-planner-agent.txt');
+ assert.ok(a.use_cases.includes('year-end tip calculator'));
+ for(const marker of ['Holiday tips are optional','USD 20 per occasion','USD 50 from the same customer','leaving USD 10','mark CHECK','https://news.usps.com/2026/11/24/'])assert.ok(download.includes(marker),marker);
+ assert.ok(html.includes('Holiday Tipping Budget Planner'));assert.ok(html.includes('Use in ChatGPT'));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me/agents/holiday-tipping-budget-planner"'));assert.ok(html.includes('content="index,follow"'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes('/agents/holiday-tipping-budget-planner</loc>'));}
+ if(sitemap.includes('<loc>'))assert.ok(sitemap.includes('/agents/holiday-tipping-budget-planner</loc>'));
 });
