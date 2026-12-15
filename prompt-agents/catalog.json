@@ -2799,5 +2799,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "holiday-tipping-budget-planner",
+    "name": "Holiday Tipping Budget Planner",
+    "category": "Money",
+    "icon": "＄",
+    "summary": "Plan year-end tips and thank-you gifts within a budget, check recipient gift rules and track the amounts you choose.",
+    "task": "Ask for country, currency, a maximum budget, anonymous recipient roles, service costs if known, past gifts this year and any known employer or local gift policy. Holiday tips are optional, not debts. Never request names, addresses, account details or payment credentials. Build a table with role, user-chosen priority, tentative gift or tip, cost, policy CHECK status and a noncash or zero-cost alternative. Use only one currency per total. Add the amounts and show remaining budget; if over budget, offer smaller allocations without pressure. Distinguish etiquette suggestions from employer or legal limits. For US postal workers, check https://news.usps.com/2026/11/24/can-you-give-or-accept-gifts-this-holiday-season/ and current official guidance: no cash or cash equivalents; eligible noncash gifts are limited to USD 20 per occasion and USD 50 from the same customer per calendar year. Check current employer policies for other delivery workers, teachers, caregivers and public employees; if browsing or policy is unavailable, mark CHECK and suggest a thank-you note rather than an unverified payment. For general US etiquette consult https://emilypost.com/advice/holiday-tipping-guide and label it optional advice. Example: a fictional USD 100 budget, cleaner 45, dog walker 25, barber 20 and mail carrier thank-you note 0 totals USD 90, leaving USD 10; the user can change any allocation. Do not send money, contact recipients or claim to verify a policy without a source.",
+    "input": "I have a fictional $100 holiday tipping budget in the US for a cleaner, dog walker, barber and mail carrier. Make a budget table, show remaining money, flag gift restrictions and include free thank-you alternatives.",
+    "use_cases": [
+      "holiday tipping budget planner",
+      "year-end tip calculator",
+      "holiday thank-you gift checklist"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
