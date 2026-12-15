@@ -31,14 +31,16 @@ const taskData=[
     "slug": "save-money-on-groceries",
     "title": "How to save money on groceries with AI",
     "category": "Food",
-    "description": "Start with a weekly budget, ingredients you already have, dietary needs and local stores. Compare unit prices and build meals around overlapping ingredients.",
-    "example": "Plan five dinners for two under $65 using rice and eggs already at home. Make a shopping list grouped by aisle.",
+    "description": "Save money on groceries by setting a budget, checking your pantry, planning meals and shopping from one aisle-sorted list. For a holiday dinner, separate everyday groceries from hosting costs, count guests, check package sizes and compare the total basket rather than a single sale item.",
+    "example": "Plan five dinners for two under $65 using rice and eggs already at home. For a separate holiday meal for six, use a fictional $80 budget: $32 main dish, $24 sides, $12 dessert and $8 drinks leaves $4. Turn only missing ingredients into an aisle-sorted shopping list, then compare actual store prices.",
     "links": [
-      "/automations/grocery-deal-scout",
+      "/tools/grocery-list",
       "/tools/grocery-budget",
-      "/agents/grocery-deal-advisor"
+      "/tools/unit-price",
+      "/agents/grocery-deal-advisor",
+      "/automations/grocery-deal-scout"
     ],
-    "limit": "Store prices and coupons vary by location and date. Check the weekly ad and expiry dates before shopping."
+    "limit": "The grocery list and budget tools work in your browser without an AI account or live store prices. Check actual package sizes, weekly ads, coupon limits, fees and expiry dates before shopping. Only a supported AI chat can perform scheduled checks."
   },
   {
     "slug": "find-restaurants-near-me",
