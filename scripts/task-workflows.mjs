@@ -510,6 +510,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/tools/bill-split",
         "Split other shared trip expenses"
+      ],
+      [
+        "/agents/winter-road-trip-checklist",
+        "Prepare for a winter road trip"
       ]
     ]
   },
