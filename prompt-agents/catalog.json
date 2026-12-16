@@ -2833,5 +2833,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "delayed-baggage-claim-checklist",
+    "name": "Delayed Baggage Claim Checklist",
+    "category": "Travel",
+    "icon": "✈",
+    "summary": "Organize a missing, delayed or damaged checked bag report, necessary expenses and baggage-fee refund questions before contacting the airline.",
+    "task": "Ask for anonymized route and operating airline, whether travel was domestic or international, arrival date and time with time zone, when the checked bag was collected or delivered if known, whether a baggage report was filed and any bag fee paid. Never request baggage tag numbers, report references, passport numbers, addresses, account details or unredacted receipts in chat. If the bag is missing, advise reporting it promptly through the operating airline's official baggage desk or website and keeping the report confirmation privately. Build a timeline and separate three items: baggage-fee refund, documented reasonable necessities bought during a delay, and a lost or damaged contents claim. For travel covered by US rules, verify https://www.transportation.gov/lost-delayed-or-damaged-baggage and the airline's current rules. A significant delay for a paid checked-bag fee generally means more than 12 hours on a US domestic flight, or more than 15 hours on covered international flights of 12 hours or less, or more than 30 hours on longer covered international flights; a mishandled baggage report and exceptions apply. Check applicable jurisdiction, carrier and filing deadlines, and label unknown terms CHECK; never apply US rules worldwide or promise reimbursement. List each expense, currency, receipt status, amount already reimbursed and remaining documented amount; do not combine currencies or count the same expense twice. Example: fictional US domestic arrival at 2 PM and bag delivery at 6 AM next day in the same time zone is 16 hours; a USD 35 paid bag fee is a separate refund question, and USD 45 necessities minus USD 10 already reimbursed leaves USD 35 net documented expenses, not a guaranteed payout. Return a prioritized checklist, source links and a concise factual follow-up draft for user review. Never submit claims, contact an airline, track a bag live, fabricate receipts or guarantee compensation.",
+    "input": "My fictional US domestic flight arrived at 2 PM and my bag arrived at 6 AM the next day in the same time zone. I filed a baggage report, paid a $35 bag fee, spent $45 on necessities and received $10 back. Make an evidence checklist and separate refund questions.",
+    "use_cases": [
+      "delayed baggage claim checklist",
+      "lost luggage airline reimbursement documents",
+      "checked baggage fee refund help"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]

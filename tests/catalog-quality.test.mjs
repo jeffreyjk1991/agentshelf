@@ -14,7 +14,7 @@ const groups=[['agents',json('catalog.json'),'Python starter'],['agents',json('p
 const home=read('dist/index.html'),sitemap=read('dist/sitemap.xml'),examples=json('everyday/examples.json');
 const all=groups.flatMap(([route,items,kind])=>items.map(a=>({route,kind,a})));
 test('complete catalog: each listing and each browser example occurs exactly once',()=>{
- assert.equal(all.length,242);assert.equal(new Set(all.map(x=>x.a.slug)).size,242);
+ assert.equal(all.length,243);assert.equal(new Set(all.map(x=>x.a.slug)).size,243);
  assert.equal(new Set(all.map(x=>editorialHandle(x.a.category))).size,22);assert.equal(examples.length,41);assert.equal(new Set(examples.map(x=>x.slug)).size,41);
 });
 for(const {route,kind,a} of all)test(kind+': '+a.slug,()=>{
@@ -77,4 +77,14 @@ test('year-end bookkeeping assistant organizes records without changing books or
  assert.ok(read('dist/categories/business.html').includes('/agents/year-end-bookkeeping-checklist'));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me/agents/year-end-bookkeeping-checklist"'));assert.ok(html.includes('content="index,follow"'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes('/agents/year-end-bookkeeping-checklist</loc>'));}
  if(sitemap.includes('<loc>'))assert.ok(sitemap.includes('/agents/year-end-bookkeeping-checklist</loc>'));
+});
+
+
+test('delayed baggage checklist separates paid bag fees from documented expenses',()=>{
+ const slug='delayed-baggage-claim-checklist', a=json('prompt-agents/catalog.json').find(x=>x.slug===slug), html=read('dist/agents/'+slug+'.html'), d=read('dist/downloads/'+slug+'-agent.txt');
+ assert.ok(a.use_cases.includes('checked baggage fee refund help'));
+ for(const m of ['16 hours','USD 35 net documented expenses','not a guaranteed payout','Never request baggage tag numbers','mishandled baggage report','https://www.transportation.gov/lost-delayed-or-damaged-baggage','never apply US rules worldwide'])assert.ok(d.includes(m),m);
+ assert.ok(html.includes('Use in ChatGPT'));assert.ok(html.includes('Delayed Baggage Claim Checklist'));assert.ok(read('dist/categories/travel.html').includes('/agents/'+slug));assert.ok(read('dist/how-to/track-cheap-flights.html').includes('/agents/'+slug));assert.ok(read('dist/agents/flight-disruption-help.html').includes('/agents/'+slug));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me/agents/'+slug+'"'));assert.ok(html.includes('content="index,follow"'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes('/agents/'+slug+'</loc>'));}
+ if(sitemap.includes('<loc>'))assert.ok(sitemap.includes('/agents/'+slug+'</loc>'));
 });
