@@ -770,7 +770,19 @@ export const taskWorkflows=Object.freeze({
       [
         "/tools/cheap-flight-finder",
         "Search alternative flights"
+      ],
+      [
+        "/agents/delayed-baggage-claim-checklist",
+        "Organize a delayed baggage claim"
       ]
+    ]
+  },
+  "/agents/delayed-baggage-claim-checklist": {
+    "heading": "Separate baggage claims from flight disruptions",
+    "copy": "Save the airline baggage report and redacted receipts. The bag fee and necessary purchases are separate questions; verify the airline policy and applicable rules before requesting reimbursement.",
+    "links": [
+      ["/agents/flight-disruption-help", "Flight disruption help"],
+      ["/agents/travel-delay-claim-checklist", "Travel delay insurance checklist"]
     ]
   },
   "/tools/cheap-flight-finder": {

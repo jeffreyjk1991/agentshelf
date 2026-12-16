@@ -10,7 +10,8 @@ const taskData=[
       "/tools/cheap-flight-finder",
       "/tools/flight-tracker",
       "/agents/flight-disruption-help",
-      "/agents/travel-delay-claim-checklist"
+      "/agents/travel-delay-claim-checklist",
+      "/agents/delayed-baggage-claim-checklist"
     ],
     "limit": "Scheduled checks require an AI chat that supports scheduling and current web access. Confirm fares and terms on the booking site; a template cannot guarantee continuous monitoring."
   },
