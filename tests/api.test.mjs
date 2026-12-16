@@ -51,7 +51,46 @@ test('trending is read-only and returns measured activity only',async()=>{
 });
 
 test('daily trending uses completed Eastern days and measured engagement, without changing the weekly API',async()=>{
- const sql=async(parts,...args)=>{const q=parts.join('');assert.ok(q.includes("America/Detroit"));assert.ok(q.includes("yesterday_actions DESC"));assert.ok(q.includes("'open_chat','copy','save'"));assert.deepEqual(args,['2026-12-02','2026-12-02','2026-12-02']);return [{slug:'flight-price-watcher',actions:'3',yesterday_actions:'2'}];};
+ const sql=async(parts,...args)=>{const q=parts.join('');assert.ok(q.includes("America/Detroit"));assert.ok(q.includes("yesterday_actions DESC"));assert.ok(q.includes("'open_chat','copy','save'"));assert.deepEqual(args,['2026-12-02',publicPromptSlugs,'2026-12-02','2026-12-02']);return [{slug:'flight-price-watcher',actions:'3',yesterday_actions:'2'}];};
  const handler=createTrendingHandler({getDatabase:async()=>sql,getNow:()=>new Date('2026-12-02T20:00:00Z')});const res={setHeader(){},status(n){this.code=n;return this;},json(v){this.value=v;return v;}};
  await handler({method:'GET',query:{window:'daily'}},res);assert.equal(res.code,200);assert.equal(res.value.day,'2026-12-02');assert.deepEqual(res.value.items,[{slug:'flight-price-watcher',actions:3,yesterdayActions:2}]);
+});
+
+import {publicPromptSlugs,isPublicPromptSlug} from '../lib/growth.mjs';
+import {createEngagementHandler} from '../api/engagement.js';
+import promptCatalog from '../prompt-agents/catalog.json' with {type:'json'};
+test('new public prompt agents are recognized without a manual analytics registry update',()=>{
+ assert.deepEqual(publicPromptSlugs,promptCatalog.map(x=>x.slug));
+ assert.ok(isPublicPromptSlug('delayed-baggage-claim-checklist'));
+ assert.ok(!isPublicPromptSlug('unpublished-private-example'));
+});
+test('traffic fallback preserves exact public prompt route and groups unknown or mismatched routes',async()=>{
+ const writes=[];
+ const sql=async(parts,...args)=>{if(parts[0].includes('SELECT 1'))return [];writes.push(args);return [];};
+ const h=createTrafficHandler({getDatabase:async()=>sql,limit:async()=>true,env:{VERCEL_ENV:'production'}});
+ for(const path of ['/agents/delayed-baggage-claim-checklist','/agents/unpublished-private-example','/tools/delayed-baggage-claim-checklist']){
+  const res={setHeader(){},status(n){this.code=n;return this;},json(v){return v;}};
+  await h({method:'POST',headers:{host:'www.aibin.me',origin:'https://www.aibin.me','content-type':'application/json','user-agent':'Mozilla/5.0'},body:{kind:'first_visit',path,source:'google'}},res);
+  assert.equal(res.code,201);
+ }
+ assert.deepEqual(writes.map(x=>x[0]),['/agents/delayed-baggage-claim-checklist','/other','/other']);
+});
+test('engagement accepts source allowlist, keeps registry and approved community checks, and rejects unknown slugs',async()=>{
+ const calls=[];
+ const sql=async(parts,...args)=>{calls.push({query:parts.join('?'),args});return args.includes(true)?[{id:1}]:[];};
+ const h=createEngagementHandler({getDatabase:async()=>sql,env:{VERCEL_ENV:'production'}});
+ for(const [slug,expected] of [['delayed-baggage-claim-checklist',201],['unpublished-private-example',429]]){
+  const res={setHeader(){},status(n){this.code=n;return this;},json(v){return v;}};
+  await h({method:'POST',headers:{host:'www.aibin.me',origin:'https://www.aibin.me','content-type':'application/json'},body:{type:'copy',slug,prompt:'discarded'}},res);
+  assert.equal(res.code,expected);
+ }
+ assert.ok(calls[0].query.includes('engagement_catalog'));
+ assert.ok(calls[0].query.includes("status='approved'"));
+ assert.ok(calls[0].query.includes("interval '1 minute'"));
+ assert.ok(!calls[0].args.includes('discarded'));
+});
+test('weekly trending includes current public prompts while still filtering unknown slugs',async()=>{
+ const sql=async(parts,...args)=>{assert.match(parts.join('?'),/LEFT JOIN engagement_catalog/);assert.match(parts.join('?'),/c.slug IS NOT NULL OR e.slug=ANY/);assert.deepEqual(args,[publicPromptSlugs]);return [{slug:'delayed-baggage-claim-checklist',actions:2}];};
+ const h=createTrendingHandler({getDatabase:async()=>sql});const res={setHeader(){},status(n){this.code=n;return this;},json(v){this.value=v;return v;}};
+ await h({method:'GET'},res);assert.equal(res.code,200);assert.deepEqual(res.value.items,[{slug:'delayed-baggage-claim-checklist',actions:2}]);
 });

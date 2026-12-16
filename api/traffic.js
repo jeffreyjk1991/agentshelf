@@ -1,5 +1,6 @@
 import {database,respond,validateRequest} from '../lib/api.mjs';
 import {rate} from '../lib/marketplace.mjs';
+import {isPublicPromptSlug} from '../lib/growth.mjs';
 import {blogPaths} from '../scripts/blog-data.mjs';
 
 const pages=new Set(['/','/open-source','/agent-teams','/agent-packs','/tools','/automations','/live-agents','/my-agents','/make-agent','/shared-agent','/community','/about','/privacy','/newsletter','/developers','/start','/how-to','/agent-research','/agent-runner','/popular-ai-agents','/competitor-research','/top-ai-agents','/agent-checks','/creators','/ai-agent-directory','/ai-marketplace-platforms','/ai-agents-for-chatgpt','/ai-agents-for-claude','/ai-agents-for-gemini','/categories','/tools/category','/offline']);
@@ -25,7 +26,7 @@ export function createTrafficHandler({getDatabase=database,limit=rate,env=proces
    const sql=await getDatabase();
    if(!await limit(sql,'traffic-page-view',800))return respond(res,429,'Temporarily limited.');
    // Only known catalog slugs can be stored as individual paths. Unknown routes are grouped.
-   if(e.slug){const known=await sql`SELECT 1 FROM engagement_catalog WHERE slug=${e.slug} LIMIT 1`;if(!known.length)e.path='/other';}
+   if(e.slug){const known=await sql`SELECT 1 FROM engagement_catalog WHERE slug=${e.slug} LIMIT 1`;if(!known.length&&!(e.path==='/agents/'+e.slug&&isPublicPromptSlug(e.slug)))e.path='/other';}
    await sql`INSERT INTO traffic_hourly (hour,page_path,country,device_type,source,visit_kind,views)
     VALUES (date_trunc('hour',now()),${e.path},${e.country},${e.device},${e.source},${e.kind},1)
     ON CONFLICT (hour,page_path,country,device_type,source,visit_kind) DO UPDATE SET views=traffic_hourly.views+1`;
