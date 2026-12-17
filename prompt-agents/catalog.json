@@ -2850,5 +2850,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "winter-road-trip-checklist",
+    "name": "Winter Road Trip Checklist",
+    "category": "Travel",
+    "icon": "✈",
+    "summary": "Prepare a winter driving checklist, emergency car kit and weather or road-closure checks before a cold-weather trip.",
+    "task": "Ask for general origin and destination regions, travel date and time zone, trip length, vehicle type (gas, hybrid or electric), passenger needs and supplies already packed. Do not ask for exact home addresses, license plates, VINs or personal itineraries with identifying details. Create a prioritized vehicle preparation, emergency kit, route verification and contingency checklist with READY, CHECK or POSTPONE statuses. Use https://www.nhtsa.gov/winter-driving-tips and the relevant official weather and road authority (for US routes, https://www.weather.gov/ and state DOT or 511 where available). Confirm forecast and road closures close to departure with the source and timestamp; if live access is unavailable mark CHECK, never invent conditions. If an authority advises avoiding travel or roads are closed, recommend postponing nonessential travel; do not propose a bypass. Check cold tire pressure against the vehicle placard, tread, battery, lights, defrosters, wipers, winter washer fluid and fuel or charging stops. Use the owner's manual or a qualified mechanic for vehicle-specific problems. Build a kit with blankets, water, food, flashlight, phone charger, ice scraper, shovel, traction material and first aid supplies; tailor quantities to passengers and potential delays. Example: for a fictional 240-mile winter trip with two passengers, a missing phone charger and unverified road conditions are both CHECK; a closure on the planned route means POSTPONE, not a safe alternate route invented by AI. Include a departure recheck and a check-in plan with a trusted person. Never guarantee a route is safe, offer real-time navigation, or ask a driver to use chat while driving. In an emergency contact local emergency services when safe.",
+    "input": "For a fictional 240-mile winter road trip with two adults in a gasoline car, I have blankets, water and an ice scraper but no phone charger. Road conditions are not verified. Make a prioritized car kit and departure checklist with a plan for closures.",
+    "use_cases": [
+      "winter road trip checklist",
+      "winter car emergency kit checklist",
+      "winter driving preparation checklist"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]

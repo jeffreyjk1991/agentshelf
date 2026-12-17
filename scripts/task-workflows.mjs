@@ -477,6 +477,24 @@ export const taskWorkflows=Object.freeze({
       ]
     ]
   },
+  "/agents/winter-road-trip-checklist": {
+    "heading": "Check winter road conditions before calculating departure time",
+    "copy": "Prepare your vehicle and supplies, then verify official weather alerts and road closures close to departure. If official guidance advises avoiding travel, postpone nonessential trips. A checklist cannot establish that a road is safe.",
+    "links": [
+      [
+        "/tools/road-trip-cost",
+        "Estimate fuel for a planned trip"
+      ],
+      [
+        "/tools/packing-list",
+        "Prepare a general travel packing list"
+      ],
+      [
+        "/tools/trip-budget",
+        "Estimate total trip expenses"
+      ]
+    ]
+  },
   "/tools/road-trip-cost": {
     "heading": "Calculate round-trip gas cost and the share per traveler",
     "copy": "Example: a 240-mile outbound drive and 240-mile return equal 480 miles. Enter 480 miles, 30 MPG, an illustrative $3.75 per gallon and three people. Fuel estimate = 480 divided by 30 multiplied by 3.75 = $60 total, or $20 per traveler. Enter the complete distance including detours and use your own current fuel price. This estimate excludes tolls, parking, lodging, maintenance and rental charges; calculate those separately for the full trip budget.",
@@ -492,6 +510,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/tools/bill-split",
         "Split other shared trip expenses"
+      ],
+      [
+        "/agents/winter-road-trip-checklist",
+        "Prepare for a winter road trip"
       ]
     ]
   },
@@ -546,6 +568,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/tools/packing-list",
         "Build a family packing checklist"
+      ],
+      [
+        "/agents/winter-road-trip-checklist",
+        "Prepare for a winter road trip"
       ]
     ]
   },
