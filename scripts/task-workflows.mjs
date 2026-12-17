@@ -27,6 +27,38 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/missing-package-claim-checklist": {
+    "heading": "Package marked delivered but not received? Start with these checks",
+    "copy": "For a fictional $45 order marked delivered yesterday, check official carrier tracking, safe delivery spots and building reception. Ask the seller and carrier to verify delivery evidence before assuming theft. Keep the delivery notice and case references privately. Confirm the reporting window; a replacement or refund is not guaranteed.",
+    "links": [
+      [
+        "/tools/package-tracker",
+        "Check official carrier tracking"
+      ],
+      [
+        "/agents/scam-message-check",
+        "Check a suspicious delivery message"
+      ],
+      [
+        "/agents/holiday-shipping-deadline-planner",
+        "Plan future gift shipping"
+      ]
+    ]
+  },
+  "/tools/package-tracker": {
+    "heading": "Tracking says delivered but the parcel is missing?",
+    "copy": "A delivered scan does not establish personal receipt. Check official tracking, safe delivery spots, household members and building reception. Contact the retailer and carrier through official channels. Use the checklist to organize evidence and a factual message rather than guessing a deadline.",
+    "links": [
+      [
+        "/agents/missing-package-claim-checklist",
+        "Prepare a missing package claim checklist"
+      ],
+      [
+        "/agents/scam-message-check",
+        "Check suspicious delivery texts"
+      ]
+    ]
+  },
   "/agents/scam-message-check": {
     "heading": "Check a suspicious delivery text without opening its link",
     "copy": "If a message claims you owe a small delivery fee or must update your address urgently, do not open its link, reply or pay. Try this fictional scenario: a text claims a parcel is on hold, demands a fee and includes an unfamiliar link (omitted here). A useful AI response should separate the warning signs (unexpected fee, pressure and unfamiliar destination) from what remains unknown (whether a real shipment exists). Remove your name, phone number, address, tracking number, payment details and any codes before sharing a message with an AI chat. Ask for a short list of warning signs and independent verification steps, not a definitive safe-or-unsafe verdict. Open your retailer order history or the carrier's official site yourself, using a tracking number from your original order, never the suspicious text. If you already entered payment details, contact your financial institution using a known official number. For US reporting guidance, consult the FTC or US Postal Inspection Service. AIBin provides reusable instructions; it does not scan links, authenticate senders or certify a message as safe.",
