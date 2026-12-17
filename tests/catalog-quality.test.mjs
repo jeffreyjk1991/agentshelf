@@ -14,7 +14,7 @@ const groups=[['agents',json('catalog.json'),'Python starter'],['agents',json('p
 const home=read('dist/index.html'),sitemap=read('dist/sitemap.xml'),examples=json('everyday/examples.json');
 const all=groups.flatMap(([route,items,kind])=>items.map(a=>({route,kind,a})));
 test('complete catalog: each listing and each browser example occurs exactly once',()=>{
- assert.equal(all.length,244);assert.equal(new Set(all.map(x=>x.a.slug)).size,244);
+ assert.equal(all.length,245);assert.equal(new Set(all.map(x=>x.a.slug)).size,245);
  assert.equal(new Set(all.map(x=>editorialHandle(x.a.category))).size,22);assert.equal(examples.length,41);assert.equal(new Set(examples.map(x=>x.slug)).size,41);
 });
 for(const {route,kind,a} of all)test(kind+': '+a.slug,()=>{
@@ -95,6 +95,16 @@ test('winter road trip checklist uses official sources and avoids unsafe route c
  assert.ok(a.use_cases.includes('winter car emergency kit checklist'));
  for(const m of ['https://www.nhtsa.gov/winter-driving-tips','https://www.weather.gov/','POSTPONE','never invent conditions','missing phone charger','Never guarantee a route is safe'])assert.ok(d.includes(m),m);
  assert.ok(html.includes('Use in ChatGPT'));assert.ok(html.includes('Winter Road Trip Checklist'));assert.ok(read('dist/categories/travel.html').includes('/agents/'+slug));assert.ok(read('dist/tools/road-trip-cost.html').includes('/agents/'+slug));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me/agents/'+slug+'"'));assert.ok(html.includes('content="index,follow"'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes('/agents/'+slug+'</loc>'));}
+ if(sitemap.includes('<loc>'))assert.ok(sitemap.includes('/agents/'+slug+'</loc>'));
+});
+
+
+test('missing package checklist distinguishes delivery states and protects sensitive details',()=>{
+ const slug='missing-package-claim-checklist',a=json('prompt-agents/catalog.json').find(x=>x.slug===slug),html=read('dist/agents/'+slug+'.html'),d=read('dist/downloads/'+slug+'-agent.txt');
+ assert.ok(a.use_cases.includes('package marked delivered but not received'));
+ for(const m of ['https://www.usps.com/help/missing-mail.htm','https://consumer.ftc.gov/articles/what-do-if-youre-billed-things-you-never-got-or-you-get-unordered-products','marked delivered but not received','do not request tracking numbers','mark deadlines CHECK','fictional $45 order','do not promise either'])assert.ok(d.includes(m),m);
+ assert.ok(html.includes('Use in ChatGPT'));assert.ok(html.includes('Missing Package Claim Checklist'));assert.ok(html.includes('/tools/package-tracker'));assert.ok(read('dist/categories/shopping.html').includes('/agents/'+slug));assert.ok(read('dist/tools/package-tracker.html').includes('/agents/'+slug));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me/agents/'+slug+'"'));assert.ok(html.includes('content="index,follow"'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes('/agents/'+slug+'</loc>'));}
  if(sitemap.includes('<loc>'))assert.ok(sitemap.includes('/agents/'+slug+'</loc>'));
 });

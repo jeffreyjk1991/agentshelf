@@ -2867,5 +2867,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "missing-package-claim-checklist",
+    "name": "Missing Package Claim Checklist",
+    "category": "Shopping",
+    "icon": "▤",
+    "summary": "Organize what to do when a package is marked delivered but missing, delayed or never shipped. Prepare a retailer or carrier claim checklist.",
+    "task": "Ask for the country, retailer or carrier name, delivery status, promised date, date of last status and steps already taken. Use placeholder order references; do not request tracking numbers, street addresses, payment details, passwords or delivery photos in chat. Separate not shipped, in transit past the estimated date, and marked delivered but not received. For marked delivered, check official tracking, safe delivery spots, household members and building reception; ask the seller and carrier to confirm delivery evidence. Do not accuse or confront anyone. For delayed or never shipped orders, confirm the retailer's promised shipping or delivery terms and ask for current status and available remedies. Verify retailer and carrier reporting windows and eligibility; use https://www.usps.com/help/missing-mail.htm for US mail and https://consumer.ftc.gov/articles/what-do-if-youre-billed-things-you-never-got-or-you-get-unordered-products for US consumer guidance. If browsing is unavailable, mark deadlines CHECK instead of guessing. Produce a chronological checklist with action, owner, evidence to retain privately, case reference placeholder, next follow-up and verified deadline. Draft a factual retailer message requesting investigation and asking whether a replacement or refund is available; do not promise either, file claims or submit disputes. If unresolved, explain how to check the applicable payment provider dispute process and deadline. If theft is suspected, preserve evidence safely and consult the appropriate local reporting authority. Example: a fictional $45 order shows delivered yesterday, the customer checked the mailbox and reception, and no delivery photo is available. Mark delivery evidence CHECK, request investigation, and record a response deadline only when confirmed. Use official channels directly for sensitive details; never follow unexpected delivery text links.",
+    "input": "A fictional $45 online order says delivered yesterday, but I checked the mailbox and reception and it is not there. I have no delivery photo. Make a prioritized checklist, draft a retailer message and mark unverified claim deadlines CHECK.",
+    "use_cases": [
+      "package marked delivered but not received",
+      "missing package claim checklist",
+      "online order not received refund request"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
