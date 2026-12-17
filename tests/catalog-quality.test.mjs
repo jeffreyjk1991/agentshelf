@@ -108,3 +108,11 @@ test('missing package checklist distinguishes delivery states and protects sensi
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me/agents/'+slug+'"'));assert.ok(html.includes('content="index,follow"'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes('/agents/'+slug+'</loc>'));}
  if(sitemap.includes('<loc>'))assert.ok(sitemap.includes('/agents/'+slug+'</loc>'));
 });
+
+
+test('holiday return workflow links the calculator and existing planner without guessing deadlines',()=>{
+ const planner=read('dist/agents/holiday-return-planner.html'),calc=read('dist/tools/return-deadline.html');
+ for(const marker of ['January 17, 2027','January 16','Organize multiple gift returns','href="/agents/holiday-return-planner"'])assert.ok(calc.includes(marker),marker);
+ for(const marker of ['Store B CHECK','January 12, 2027','href="/tools/return-deadline"','href="/agents/missing-package-claim-checklist"','Use in ChatGPT'])assert.ok(planner.includes(marker),marker);
+ for(const route of ['/agents/holiday-return-planner','/tools/return-deadline']){const html=read('dist'+route+'.html');if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}}
+});
