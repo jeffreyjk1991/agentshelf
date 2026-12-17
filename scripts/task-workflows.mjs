@@ -977,10 +977,28 @@ export const taskWorkflows=Object.freeze({
       ]
     ]
   },
+  "/agents/holiday-return-planner": {
+    "heading": "Example: sort gift returns by the verified deadline",
+    "copy": "Suppose two fictional gifts have different terms. Store A confirms a fixed January 12, 2027 deadline for an eligible gift. Store B has a 30-day window from delivery, but the delivery date is missing. Put Store A on the action list and mark Store B CHECK until you find the date. For each gift keep the receipt status, seller, item exceptions, expected refund method and whether the item must be shipped or received by the deadline. Check the official merchant policy before relying on a date. The planner organizes your instructions in a compatible AI chat; it does not initiate a return or send reminders.",
+    "links": [
+      [
+        "/tools/return-deadline",
+        "Calculate a confirmed calendar-day window"
+      ],
+      [
+        "/agents/missing-package-claim-checklist",
+        "Get help with an order that never arrived"
+      ]
+    ]
+  },
   "/tools/return-deadline": {
     "heading": "How to calculate a holiday return deadline",
-    "copy": "Enter the date that the retailer's policy uses, such as purchase or delivery, and the stated number of calendar days. Some stores use a fixed holiday deadline, different start-day conventions, exclusions or final-sale rules; use the policy's exact date instead when one is specified. Check whether the item must be shipped, received or brought to a store by that date. This calculator does not verify policies or send reminders.",
+    "copy": "Enter the date that the retailer's policy uses, such as purchase or delivery, and the stated number of calendar days. Some stores use a fixed holiday deadline, different start-day conventions, exclusions or final-sale rules; use the policy's exact date instead when one is specified. Check whether the item must be shipped, received or brought to a store by that date. For example, if a policy starts on December 18, 2026 and allows 30 days after that date, the calculator gives January 17, 2027; if the start date counts as day one, check whether January 16 applies instead. A verified fixed holiday deadline overrides this simple calculation. Keep the gift receipt, seller and item exceptions in a separate checklist. This calculator does not verify policies or send reminders.",
     "links": [
+      [
+        "/agents/holiday-return-planner",
+        "Organize multiple gift returns"
+      ],
       [
         "/blog/ai-agent-for-online-shopping",
         "Holiday shopping and deal checklist"
