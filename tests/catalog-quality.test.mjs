@@ -14,7 +14,7 @@ const groups=[['agents',json('catalog.json'),'Python starter'],['agents',json('p
 const home=read('dist/index.html'),sitemap=read('dist/sitemap.xml'),examples=json('everyday/examples.json');
 const all=groups.flatMap(([route,items,kind])=>items.map(a=>({route,kind,a})));
 test('complete catalog: each listing and each browser example occurs exactly once',()=>{
- assert.equal(all.length,245);assert.equal(new Set(all.map(x=>x.a.slug)).size,245);
+ assert.equal(all.length,246);assert.equal(new Set(all.map(x=>x.a.slug)).size,246);
  assert.equal(new Set(all.map(x=>editorialHandle(x.a.category))).size,22);assert.equal(examples.length,41);assert.equal(new Set(examples.map(x=>x.slug)).size,41);
 });
 for(const {route,kind,a} of all)test(kind+': '+a.slug,()=>{
@@ -131,3 +131,12 @@ test('holiday shipping deadline handoff distinguishes recommendations and servic
  assert.ok(tracker.includes('href="'+route+'"'));assert.ok(tracker.includes('Check current holiday mailing deadlines'));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
 });
+
+ test('holiday work handover flags unconfirmed coverage and protects private details',()=>{
+ const slug='holiday-work-handover-checklist',route='/agents/'+slug,a=json('prompt-agents/catalog.json').find(x=>x.slug===slug),html=read('dist'+route+'.html'),d=read('dist/downloads/'+slug+'-agent.txt');
+ assert.ok(a.use_cases.includes('holiday work handover checklist'));
+ for(const marker of ['hard deadline from a preference','backup role and acknowledgment status','mark unknown dates','first-day-back checklist','Do not send messages'])assert.ok(d.toLowerCase().includes(marker.toLowerCase()),marker);
+ for(const marker of ['Holiday Work Handover Checklist','Monday backup CHECK','Use in ChatGPT','Copy agent','href="/agents/process-documenter"','href="/agents/email-draft-assistant"','href="/automations/work-priority-planner"','href="/downloads/'+slug+'-agent.txt"'])assert.ok(html.includes(marker),marker);
+ assert.ok(read('dist/categories/business.html').includes(route));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
+ });
