@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/holiday-work-handover-checklist": {
+    "heading": "What should I finish, delegate or carry over before a holiday break?",
+    "copy": "Start with the last working day, time available and confirmed deadlines. In this fictional example there are two hours left Friday: a 90-minute report is due Friday, an approval is due Monday with no confirmed backup, and a research draft can wait until January. Reserve the remaining 30 minutes for checking the report and confirming coverage. Mark the Monday backup CHECK until someone accepts it; list the draft on the first-day-back checklist. A suggested handover is not an accepted assignment. Use anonymized task names and role labels; share actual access instructions only in approved systems. This template drafts a plan from supplied information, not a calendar update, email sender or automatic assignment tool.",
+    "links": [
+      [
+        "/agents/process-documenter",
+        "Document a repeatable handover process"
+      ],
+      [
+        "/agents/email-draft-assistant",
+        "Draft a coverage confirmation message"
+      ],
+      [
+        "/automations/work-priority-planner",
+        "Plan work priorities after returning"
+      ]
+    ]
+  },
   "/agents/holiday-shipping-deadline-planner": {
     "heading": "Can I still mail a Christmas gift on December 18 or 19?",
     "copy": "For delivery before December 25, 2026, USPS recommends December 17 for Ground Advantage and First-Class Mail, December 18 for Priority Mail, and December 19 for Priority Mail Express in the contiguous US. Source: USPS holiday mailing announcement, September 22, 2026; rechecked December 18: https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm. Check route-specific service commitments at https://postcalc.usps.com/ServiceCommitments. Example: if you have a fictional two-pound parcel on December 18, the Ground Advantage recommended date has passed. Check the official service commitment for your origin and destination ZIP codes and the local acceptance cutoff before choosing Priority Mail or Priority Mail Express. The recommended dates are not a guarantee, and a service may not be available for your route. If timing or price is unacceptable, consider verified local pickup or a digital gift. Check the actual carrier quote before paying. After mailing, use official tracking; if a delivery is marked delivered but missing, use the claim checklist. Do not paste full addresses or tracking numbers into an AI chat.",
