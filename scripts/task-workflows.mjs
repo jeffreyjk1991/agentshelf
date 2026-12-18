@@ -29,16 +29,8 @@ export const recurringExamples=Object.freeze({
 export const taskWorkflows=Object.freeze({
   "/agents/holiday-shipping-deadline-planner": {
     "heading": "Can I still mail a Christmas gift on December 18 or 19?",
-    "copy": "For delivery before December 25, 2026, USPS recommends December 17 for Ground Advantage and First-Class Mail, December 18 for Priority Mail, and December 19 for Priority Mail Express in the contiguous US. Source: USPS holiday mailing announcement, September 22, 2026; rechecked December 18. Example: if you have a fictional two-pound parcel on December 18, the Ground Advantage recommended date has passed. Check the official service commitment for your origin and destination ZIP codes and the local acceptance cutoff before choosing Priority Mail or Priority Mail Express. The recommended dates are not a guarantee, and a service may not be available for your route. If timing or price is unacceptable, consider verified local pickup or a digital gift. Check the actual carrier quote before paying. After mailing, use official tracking; if a delivery is marked delivered but missing, use the claim checklist. Do not paste full addresses or tracking numbers into an AI chat.",
+    "copy": "For delivery before December 25, 2026, USPS recommends December 17 for Ground Advantage and First-Class Mail, December 18 for Priority Mail, and December 19 for Priority Mail Express in the contiguous US. Source: USPS holiday mailing announcement, September 22, 2026; rechecked December 18: https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm. Check route-specific service commitments at https://postcalc.usps.com/ServiceCommitments. Example: if you have a fictional two-pound parcel on December 18, the Ground Advantage recommended date has passed. Check the official service commitment for your origin and destination ZIP codes and the local acceptance cutoff before choosing Priority Mail or Priority Mail Express. The recommended dates are not a guarantee, and a service may not be available for your route. If timing or price is unacceptable, consider verified local pickup or a digital gift. Check the actual carrier quote before paying. After mailing, use official tracking; if a delivery is marked delivered but missing, use the claim checklist. Do not paste full addresses or tracking numbers into an AI chat.",
     "links": [
-      [
-        "https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm",
-        "Official 2026 USPS recommended dates"
-      ],
-      [
-        "https://postcalc.usps.com/ServiceCommitments",
-        "Check USPS route-specific service commitments"
-      ],
       [
         "/tools/package-tracker",
         "Open official tracking after mailing"
