@@ -120,7 +120,7 @@ test('holiday return workflow links the calculator and existing planner without 
 
 test('flight weather waiver workflow distinguishes voluntary changes from airline cancellation',()=>{
  const agent=read('dist/agents/flight-disruption-help.html'),tracker=read('dist/tools/flight-tracker.html');
- for(const marker of ['fictional December 23 flight','permitted new travel dates','fare-difference rules','voluntary cancellation is refundable','transportation.gov/individuals/aviation-consumer-protection/refunds','href="/agents/travel-delay-claim-checklist"','Use in ChatGPT','mark unknown terms CHECK'])assert.ok(agent.includes(marker),marker);
+ for(const marker of ['fictional December 23 flight','permitted new travel dates','fare-difference rules','voluntary cancellation is refundable','transportation.gov/individuals/aviation-consumer-protection/refunds','href="/agents/travel-delay-claim-checklist"','Use in Gemini','Copy agent','href="/downloads/flight-disruption-help-agent.txt"','mark unknown terms CHECK'])assert.ok(agent.includes(marker),marker);
  for(const marker of ['official travel advisory','A weather waiver is not the same as a cancellation notice','href="/agents/flight-disruption-help"'])assert.ok(tracker.includes(marker),marker);
  for(const route of ['/agents/flight-disruption-help','/tools/flight-tracker']){const html=read('dist'+route+'.html');if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}}
 });
