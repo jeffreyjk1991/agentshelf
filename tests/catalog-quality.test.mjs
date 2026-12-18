@@ -124,3 +124,10 @@ test('flight weather waiver workflow distinguishes voluntary changes from airlin
  for(const marker of ['official travel advisory','A weather waiver is not the same as a cancellation notice','href="/agents/flight-disruption-help"'])assert.ok(tracker.includes(marker),marker);
  for(const route of ['/agents/flight-disruption-help','/tools/flight-tracker']){const html=read('dist'+route+'.html');if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}}
 });
+
+test('holiday shipping deadline handoff distinguishes recommendations and service commitments',()=>{
+ const route='/agents/holiday-shipping-deadline-planner',html=read('dist'+route+'.html'),tracker=read('dist/tools/package-tracker.html');
+ for(const marker of ['December 18 or 19','December 19 for Priority Mail Express','recommended dates are not a guarantee','postcalc.usps.com/ServiceCommitments','href="/tools/package-tracker"','href="/tools/gift-finder"','href="/agents/missing-package-claim-checklist"','Use in ChatGPT','Copy agent','href="/downloads/holiday-shipping-deadline-planner-agent.txt"'])assert.ok(html.includes(marker),marker);
+ assert.ok(tracker.includes('href="'+route+'"'));assert.ok(tracker.includes('Check current holiday mailing deadlines'));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
+});
