@@ -805,7 +805,7 @@ export const taskWorkflows=Object.freeze({
   },
   "/tools/flight-tracker": {
     "heading": "If your flight is delayed or canceled",
-    "copy": "Start with your airline's official flight status for your exact flight and travel date. If plans change, save the airline's notice and ask the assistant to compare rebooking or refund options. Rules depend on the airline, itinerary and applicable passenger protections; confirm before accepting a change.",
+    "copy": "Start with your airline's official flight status for your exact flight and travel date. If a storm threatens your trip but the flight is still scheduled, check the airline's official travel advisory for eligible airports, ticket dates, travel dates, rebooking deadline, fare difference and any conditions. A weather waiver is not the same as a cancellation notice or a refund entitlement. Save the advisory and compare alternatives before making a voluntary change. If the airline cancels, check refund and rebooking options separately.",
     "links": [
       [
         "/agents/flight-disruption-help",
@@ -819,7 +819,7 @@ export const taskWorkflows=Object.freeze({
   },
   "/agents/flight-disruption-help": {
     "heading": "Check flight status before rebooking",
-    "copy": "Look up your flight first, then give the assistant the airline notice, travel date and what you need to change. Ask for official policy links, realistic alternatives and a short checklist. Do not share booking references or payment details; the assistant does not rebook on your behalf.",
+    "copy": "Example: a fictional December 23 flight is still scheduled, but the airline issues a weather waiver covering that airport and date. Before changing it, confirm that your ticket qualifies, the change deadline, permitted new travel dates, cabin and fare-difference rules, and whether changing one segment affects the rest of your trip. Compare three choices: keep the flight and monitor notices, use the confirmed waiver, or wait for the airline to cancel. Do not assume a voluntary cancellation is refundable. For flights covered by US Department of Transportation rules, if the airline cancels and you choose not to travel or accept alternative compensation, check the official DOT refund guidance at transportation.gov/individuals/aviation-consumer-protection/refunds. Keep a timestamped record of offers and mark unknown terms CHECK. Do not share booking references or payment details; the assistant cannot rebook or guarantee reimbursement.",
     "links": [
       [
         "/tools/flight-tracker",
@@ -828,6 +828,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/tools/cheap-flight-finder",
         "Search alternative flights"
+      ],
+      [
+        "/agents/travel-delay-claim-checklist",
+        "Organize documented travel delay expenses"
       ],
       [
         "/agents/delayed-baggage-claim-checklist",
