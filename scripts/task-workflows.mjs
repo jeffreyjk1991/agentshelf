@@ -27,6 +27,32 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/holiday-shipping-deadline-planner": {
+    "heading": "Can I still mail a Christmas gift on December 18 or 19?",
+    "copy": "For delivery before December 25, 2026, USPS recommends December 17 for Ground Advantage and First-Class Mail, December 18 for Priority Mail, and December 19 for Priority Mail Express in the contiguous US. Source: USPS holiday mailing announcement, September 22, 2026; rechecked December 18. Example: if you have a fictional two-pound parcel on December 18, the Ground Advantage recommended date has passed. Check the official service commitment for your origin and destination ZIP codes and the local acceptance cutoff before choosing Priority Mail or Priority Mail Express. The recommended dates are not a guarantee, and a service may not be available for your route. If timing or price is unacceptable, consider verified local pickup or a digital gift. Check the actual carrier quote before paying. After mailing, use official tracking; if a delivery is marked delivered but missing, use the claim checklist. Do not paste full addresses or tracking numbers into an AI chat.",
+    "links": [
+      [
+        "https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm",
+        "Official 2026 USPS recommended dates"
+      ],
+      [
+        "https://postcalc.usps.com/ServiceCommitments",
+        "Check USPS route-specific service commitments"
+      ],
+      [
+        "/tools/package-tracker",
+        "Open official tracking after mailing"
+      ],
+      [
+        "/tools/gift-finder",
+        "Compare alternative gifts"
+      ],
+      [
+        "/agents/missing-package-claim-checklist",
+        "Prepare a missing delivery checklist"
+      ]
+    ]
+  },
   "/agents/missing-package-claim-checklist": {
     "heading": "Package marked delivered but not received? Start with these checks",
     "copy": "For a fictional $45 order marked delivered yesterday, check official carrier tracking, safe delivery spots and building reception. Ask the seller and carrier to verify delivery evidence before assuming theft. Keep the delivery notice and case references privately. Confirm the reporting window; a replacement or refund is not guaranteed.",
@@ -56,6 +82,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/agents/scam-message-check",
         "Check suspicious delivery texts"
+      ],
+      [
+        "/agents/holiday-shipping-deadline-planner",
+        "Check current holiday mailing deadlines"
       ]
     ]
   },
