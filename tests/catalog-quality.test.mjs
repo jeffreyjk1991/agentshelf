@@ -156,3 +156,11 @@ test('gift card scam response prioritizes immediate issuer contact and private e
  assert.ok(read('dist/categories/travel.html').includes(route));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
  });
+
+
+test('subscription renewal workflow distinguishes prospective savings from refunds',()=>{
+ const routes=['/agents/subscription-cancellation','/tools/subscription-audit'],agent=read('dist'+routes[0]+'.html'),tool=read('dist'+routes[1]+'.html');
+ for(const marker of ['$204 per year','potential $60 future charge','mark CHECK','save the confirmation privately','consumer.ftc.gov/articles/getting-and-out-free-trials-auto-renewals-and-negative-option-subscriptions','href="/tools/subscription-audit"','href="/automations/subscription-review"','Use in ChatGPT','Copy agent'])assert.ok(agent.includes(marker),marker);
+ for(const marker of ['$17 per month or $204 per year','not actual monthly charges','href="/agents/subscription-cancellation"'])assert.ok(tool.includes(marker),marker);
+ for(const route of routes){const html=read('dist'+route+'.html');if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}}
+});
