@@ -140,3 +140,10 @@ test('holiday shipping deadline handoff distinguishes recommendations and servic
  assert.ok(read('dist/categories/business.html').includes(route));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
  });
+
+test('gift card scam response prioritizes immediate issuer contact and private evidence',()=>{
+ const route='/agents/scam-message-check',html=read('dist'+route+'.html'),d=read('dist/downloads/scam-message-check-agent.txt');
+ for(const marker of ['do not wait for an AI assessment','Contact the gift card issuer immediately','balance can be frozen or refunded','keep the card and purchase receipt privately','Do not send additional codes or pay a recovery service','consumer.ftc.gov/avoiding-reporting-gift-card-scams','Recovery is not guaranteed','Use in ChatGPT','Copy agent','href="/downloads/scam-message-check-agent.txt"','href="/tools/package-tracker"'])assert.ok(html.includes(marker),marker);
+ assert.ok(d.includes('never promise recovery'));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
+});
