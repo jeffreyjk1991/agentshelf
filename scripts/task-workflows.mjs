@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/carry-on-battery-checklist": {
+    "heading": "Can I take a 20,000 mAh power bank on a plane?",
+    "copy": "For a power bank labeled 20,000 mAh and nominal battery voltage 3.7 V, 20,000 / 1,000 × 3.7 = 74 Wh. Under US FAA guidance, ordinary personal-use lithium-ion power banks up to 100 Wh generally belong in carry-on only, with terminals protected against short circuit. Above 100 through 160 Wh needs airline approval, with a maximum of two larger spares; above 160 Wh is not allowed for ordinary personal electronics. Airlines and countries may impose stricter limits or restrict onboard use. Do not guess voltage from the USB output label. If the label is unreadable, confirm the rating with the manufacturer and carrier before packing; leave damaged or recalled batteries out. If your bag is gate-checked, remove power banks and spare lithium batteries and keep them accessible in the cabin. Check the operating airline for every segment and the FAA passenger battery guidance (reviewed December 19, 2026): https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries. AIBin helps organize a checklist from your inputs; it cannot inspect your battery or approve it for a flight.",
+    "links": [
+      [
+        "/tools/packing-list",
+        "Build a general travel packing list"
+      ],
+      [
+        "/tools/baggage-weight",
+        "Check your luggage weight"
+      ],
+      [
+        "/agents/airport-connection-guide",
+        "Plan a connection or gate change"
+      ]
+    ]
+  },
   "/agents/holiday-work-handover-checklist": {
     "heading": "What should I finish, delegate or carry over before a holiday break?",
     "copy": "Start with the last working day, time available and confirmed deadlines. In this fictional example there are two hours left Friday: a 90-minute report is due Friday, an approval is due Monday with no confirmed backup, and a research draft can wait until January. Reserve the remaining 30 minutes for checking the report and confirming coverage. Mark the Monday backup CHECK until someone accepts it; list the draft on the first-day-back checklist. A suggested handover is not an accepted assignment. Use anonymized task names and role labels; share actual access instructions only in approved systems. This template drafts a plan from supplied information, not a calendar update, email sender or automatic assignment tool.",
