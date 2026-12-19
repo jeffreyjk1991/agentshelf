@@ -27,6 +27,38 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/subscription-cancellation": {
+    "heading": "How do I audit subscriptions before the next annual renewal?",
+    "copy": "Start with anonymous service labels, billing period, amount, next renewal date and whether you still use each service. In a fictional example, a $12 monthly music plan plus a $60 annual app costs $204 per year. Canceling only the annual app before its next renewal avoids a potential $60 future charge, not a guaranteed refund of past payments. If you cannot find the renewal date or cancellation terms, mark CHECK; annual commitments billed monthly may have early termination fees. Find the original billing channel (merchant, app store or reseller), use its official cancellation steps, save the confirmation privately and check the next statement. Do not share account numbers, passwords or raw financial statements in a chat. The FTC explains how to review auto-renewals and preserve cancellation records: https://consumer.ftc.gov/articles/getting-and-out-free-trials-auto-renewals-and-negative-option-subscriptions. This agent prepares a plan; it cannot cancel subscriptions or confirm refunds.",
+    "links": [
+      [
+        "/tools/subscription-audit",
+        "Calculate monthly and yearly subscription costs"
+      ],
+      [
+        "/automations/subscription-review",
+        "Set up a recurring subscription review in your AI chat"
+      ],
+      [
+        "/how-to/manage-subscriptions",
+        "Read the subscription management guide"
+      ]
+    ]
+  },
+  "/tools/subscription-audit": {
+    "heading": "How much could I save by canceling an annual subscription?",
+    "copy": "For a fictional $12 monthly music plan and $60 annual app, enter one row for each service using its actual billing period. The equivalent cost is $17 per month or $204 per year. Removing the annual app from a second calculation shows $60 less in prospective annual spending, assuming it would otherwise renew at that price. Monthly equivalents are budgeting figures, not actual monthly charges. Check the real renewal date, any contract commitment and cancellation confirmation before counting savings; the calculator does not access accounts or cancel anything.",
+    "links": [
+      [
+        "/agents/subscription-cancellation",
+        "Prepare a cancellation checklist and message"
+      ],
+      [
+        "/how-to/manage-subscriptions",
+        "Review recurring charges safely"
+      ]
+    ]
+  },
   "/agents/carry-on-battery-checklist": {
     "heading": "Can I take a 20,000 mAh power bank on a plane?",
     "copy": "For a power bank labeled 20,000 mAh and nominal battery voltage 3.7 V, 20,000 / 1,000 × 3.7 = 74 Wh. Under US FAA guidance, ordinary personal-use lithium-ion power banks up to 100 Wh generally belong in carry-on only, with terminals protected against short circuit. Above 100 through 160 Wh needs airline approval, with a maximum of two larger spares; above 160 Wh is not allowed for ordinary personal electronics. Airlines and countries may impose stricter limits or restrict onboard use. Do not guess voltage from the USB output label. If the label is unreadable, confirm the rating with the manufacturer and carrier before packing; leave damaged or recalled batteries out. If your bag is gate-checked, remove power banks and spare lithium batteries and keep them accessible in the cabin. Check the operating airline for every segment and the FAA passenger battery guidance (reviewed December 19, 2026): https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries. AIBin helps organize a checklist from your inputs; it cannot inspect your battery or approve it for a flight.",
