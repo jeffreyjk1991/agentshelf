@@ -2902,5 +2902,23 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "carry-on-battery-checklist",
+    "name": "Carry-on Battery Checklist",
+    "category": "Travel",
+    "icon": "✈",
+    "summary": "Plan where to pack power banks, spare lithium-ion batteries and battery-powered electronics before flying, including airline checks and gate-check preparation.",
+    "task": "Ask for the operating airlines, travel countries, item types, whether each lithium-ion battery is spare or installed, quantity, printed watt-hours (Wh), condition and any airline-specific limit. Use current official airline and aviation authority guidance for every leg. If browsing is unavailable, ask the traveler to consult those sources. For ordinary personal-use lithium-ion batteries on US passenger flights, spare batteries and power banks belong in carry-on only, protected from damage and short circuit; remove them before a bag is gate-checked. Up to 100 Wh is generally permitted, above 100 through 160 Wh requires airline approval, with at most two larger spares; above 160 Wh is not permitted for ordinary personal electronics. Airline and international rules may be stricter. Prefer carrying devices in the cabin; if checked, confirm they are permitted, fully powered off and protected against damage and activation. If a battery is damaged, swollen or recalled, do not pack it; consult the manufacturer and airline. Use printed Wh where available, otherwise calculate Wh = mAh / 1000 × labeled nominal battery voltage; do not assume the voltage from a USB output rating. If label or condition is unknown mark CHECK, not cleared. Example: a labeled 20,000 mAh, 3.7 V power bank is 74 Wh; carry it in the cabin, confirm the airline's quantity and onboard-use restrictions, and remove it before gate checking. Produce an item-by-item table with carry-on / check with airline / leave out, evidence needed and a gate-check checklist. Do not certify items as safe, advise concealment, or claim to provide live airline approval. Refer unusual batteries, mobility devices, and medical equipment to the carrier and official guidance rather than applying ordinary personal-electronics limits. Official US reference: https://www.faa.gov/hazmat/packsafe/airline-passengers-and-batteries.",
+    "input": "Fictional trip: I am flying with a phone, a labeled 20,000 mAh 3.7 V power bank and a spare camera battery with an unreadable label. My carry-on might be checked at the gate. Make a packing checklist and identify what I need to verify with the airline.",
+    "use_cases": [
+      "can you take a power bank on a plane",
+      "carry on battery packing checklist",
+      "lithium batteries checked luggage",
+      "power bank watt hours for flights"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
