@@ -302,3 +302,23 @@ test('scam message workflow requires independent verification and redaction',()=
   assert.ok(html.includes('href="'+path+'"'),path);
  }
 });
+
+
+test('delayed baggage workflow separates fee refunds from documented expenses',()=>{
+ const route='/agents/delayed-baggage-claim-checklist';
+ const html=fs.readFileSync('dist'+route+'.html','utf8');
+ const section=html.match(/<section class="related-section" data-task-workflow>[\s\S]*?<\/section>/);
+ assert.ok(section);
+ assert.ok(section[0].includes('What can I claim when my checked bag is delayed?'));
+ const copy=taskWorkflows[route].copy;
+ assert.equal((24-14)+6,16);
+ assert.equal(45-10,35);
+ for(const marker of ['more than 12 hours','more than 15 hours','more than 30 hours','16 hours','$35 paid bag fee','$35 in documented expenses','not a guaranteed $70 payout','https://www.transportation.gov/lost-delayed-or-damaged-baggage','cannot track luggage, file a claim or guarantee reimbursement']){
+  assert.ok(copy.includes(marker),marker);
+  assert.ok(section[0].includes(marker),marker);
+ }
+ assert.ok(html.includes('Download agent'));
+ assert.ok(html.includes('Use in ChatGPT'));
+ const sitemap=fs.readFileSync('dist/sitemap.xml','utf8');
+ if(sitemap.includes('<loc>'))assert.ok(sitemap.includes(route+'</loc>'));
+});

@@ -948,8 +948,8 @@ export const taskWorkflows=Object.freeze({
     ]
   },
   "/agents/delayed-baggage-claim-checklist": {
-    "heading": "Separate baggage claims from flight disruptions",
-    "copy": "Save the airline baggage report and redacted receipts. The bag fee and necessary purchases are separate questions; verify the airline policy and applicable rules before requesting reimbursement.",
+    "heading": "What can I claim when my checked bag is delayed?",
+    "copy": "If your checked bag does not arrive, file a mishandled baggage report promptly with the airline, save the confirmation privately, and record the flight arrival and actual bag delivery or pickup times in the same time zone. Under US DOT rules for covered flights, a paid checked-bag fee should be refunded automatically after a report is filed and the bag is significantly delayed (more than 12 hours for domestic flights, more than 15 hours for international flights of 12 hours or less, or more than 30 hours for longer international flights), subject to exceptions. Separately, reasonable, actual and verifiable incidental expenses may be reimbursable even before those thresholds, subject to liability limits. Fictional domestic example: arrival at 2 PM, bag delivered at 6 AM the next day = 16 hours. A $35 paid bag fee is one refund item; $45 in necessary purchases less $10 already reimbursed leaves $35 in documented expenses to request separately, not a guaranteed $70 payout. If a bag is declared lost, organize an itemized contents claim separately. Keep itemized receipts and verify the carrier's claim deadlines; never enter bag tags, claim references or unredacted receipts into an AI chat. Check the official DOT guidance at https://www.transportation.gov/lost-delayed-or-damaged-baggage and your airline's current instructions. AIBin helps organize evidence and draft a follow-up; it cannot track luggage, file a claim or guarantee reimbursement.",
     "links": [
       ["/agents/flight-disruption-help", "Flight disruption help"],
       ["/agents/travel-delay-claim-checklist", "Travel delay insurance checklist"]
