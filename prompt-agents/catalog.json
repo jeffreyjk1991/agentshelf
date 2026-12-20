@@ -2920,5 +2920,23 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "tsa-airport-id-checklist",
+    "name": "TSA Airport ID Checklist",
+    "category": "Travel",
+    "icon": "✈",
+    "summary": "Check acceptable identification for US domestic flights and plan next steps if your REAL ID or other airport ID is missing, lost or uncertain.",
+    "task": "Ask whether the flight is US domestic or international, departure date, adult or minor age group, and what type of identification is available (for example REAL ID, passport, or lost ID). Never ask for document numbers, images, legal names, addresses, or payment details. Verify current TSA acceptable identification guidance and the airline's requirements. For US domestic flights, an acceptable passport is an alternative to a REAL ID-compliant state ID; do not tell a traveler with an acceptable passport that they must pay a fee. If no acceptable ID is available, explain that TSA ConfirmID is an optional $45 non-refundable identity-verification attempt under current rules, valid for 10 days beginning on the date entered, with separate processing for each eligible adult. It does not guarantee clearance. Verify the fee and process on the official TSA site and follow only its official Pay.gov link; never collect payment or submit a form. For a child, check TSA and airline rules rather than applying adult ID requirements. International flights require separate passport, transit and destination-document checks; domestic checkpoint alternatives are not permission to cross borders. If official guidance cannot be checked, mark CHECK and provide the official links. Example: two adults flying domestically, one with a valid passport and one with a lost ID and no other acceptable ID: the first can bring the passport; the second should check for an acceptable alternative before considering ConfirmID. If that second adult chooses ConfirmID, the current fee is $45, not $90 for the pair. Save the official receipt privately, allow extra time and have a contingency plan if identity cannot be verified. Produce a traveler-by-traveler checklist, a list of unresolved checks and the next step before leaving home. Never claim identity verification or security clearance. Official references: https://www.tsa.gov/travel/security-screening/identification and https://www.tsa.gov/tsaconfirm-id.",
+    "input": "Fictional US domestic trip on December 23: two adults, one with a valid passport and another whose ID was lost, with no known alternative ID. What should each check before leaving home? Do not assume both need to pay.",
+    "use_cases": [
+      "can I fly without a REAL ID",
+      "TSA acceptable ID for domestic flight",
+      "lost ID before flight",
+      "TSA ConfirmID fee checklist"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]

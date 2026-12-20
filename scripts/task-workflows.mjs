@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/tsa-airport-id-checklist": {
+    "heading": "Can I fly domestically without a REAL ID?",
+    "copy": "A valid passport is one of the TSA alternatives to a REAL ID-compliant state ID for a US domestic checkpoint. In a fictional pair of adult travelers, one has an acceptable passport and the other lost their only ID. The first can bring the passport; the second should check for other acceptable identification. If none is available, TSA ConfirmID currently costs $45 per adult choosing the service, is non-refundable, and is valid for 10 days from the travel date entered. It is an attempt to verify identity, not guaranteed clearance. Follow only the official TSA instructions to Pay.gov and keep the receipt privately. Allow extra time and make a contingency plan. International flights have separate document requirements. Check current official guidance at https://www.tsa.gov/travel/security-screening/identification and https://www.tsa.gov/tsaconfirm-id. AIBin prepares a checklist; it cannot verify identity or make payments.",
+    "links": [
+      [
+        "/tools/packing-list",
+        "Prepare the rest of your travel packing list"
+      ],
+      [
+        "/agents/airport-connection-guide",
+        "Plan airport connections and screening time"
+      ],
+      [
+        "/agents/visa-document-checklist",
+        "Check international travel documents"
+      ]
+    ]
+  },
   "/agents/subscription-cancellation": {
     "heading": "How do I audit subscriptions before the next annual renewal?",
     "copy": "Start with anonymous service labels, billing period, amount, next renewal date and whether you still use each service. In a fictional example, a $12 monthly music plan plus a $60 annual app costs $204 per year. Canceling only the annual app before its next renewal avoids a potential $60 future charge, not a guaranteed refund of past payments. If you cannot find the renewal date or cancellation terms, mark CHECK; annual commitments billed monthly may have early termination fees. Find the original billing channel (merchant, app store or reseller), use its official cancellation steps, save the confirmation privately and check the next statement. Do not share account numbers, passwords or raw financial statements in a chat. The FTC explains how to review auto-renewals and preserve cancellation records: https://consumer.ftc.gov/articles/getting-and-out-free-trials-auto-renewals-and-negative-option-subscriptions. This agent prepares a plan; it cannot cancel subscriptions or confirm refunds.",
