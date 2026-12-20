@@ -27,6 +27,28 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/holiday-dinner-timeline": {
+    "heading": "How do I schedule Christmas dinner with one oven?",
+    "copy": "Work backward from the time guests will eat, using the actual recipe temperatures, durations and oven capacity. In a fictional 6 PM dinner with one tray slot, two recipe-provided oven slots of 30 and 40 minutes plus 10 minutes for temperature changeover require 80 minutes: 4:30 to 5:50 PM leaves a 10-minute buffer. This is only a scheduling example; confirm safe holding, doneness with a thermometer and the real recipe requirements before relying on it. If there is a conflict, choose compatible recipes, an approved alternate appliance or a later serving time. USDA says to refrigerate perishables within two hours (one hour above 90 F); see https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely. Never trade food safety for the schedule. AIBin provides reusable chat instructions, not an appliance controller or automatic timer.",
+    "links": [
+      [
+        "/tools/meal-planner",
+        "Choose dishes and build a grocery plan"
+      ],
+      [
+        "/tools/recipe-scaler",
+        "Scale the recipes for your guest count"
+      ],
+      [
+        "/tools/party-food",
+        "Estimate party food quantities"
+      ],
+      [
+        "/agents/recipe-adaptation",
+        "Review ingredient substitutions and recipe constraints"
+      ]
+    ]
+  },
   "/agents/tsa-airport-id-checklist": {
     "heading": "Can I fly domestically without a REAL ID?",
     "copy": "A valid passport is one of the TSA alternatives to a REAL ID-compliant state ID for a US domestic checkpoint. In a fictional pair of adult travelers, one has an acceptable passport and the other lost their only ID. The first can bring the passport; the second should check for other acceptable identification. If none is available, TSA ConfirmID currently costs $45 per adult choosing the service, is non-refundable, and is valid for 10 days from the travel date entered. It is an attempt to verify identity, not guaranteed clearance. Follow only the official TSA instructions to Pay.gov and keep the receipt privately. Allow extra time and make a contingency plan. International flights have separate document requirements. Check current official guidance at https://www.tsa.gov/travel/security-screening/identification and https://www.tsa.gov/tsaconfirm-id. AIBin prepares a checklist; it cannot verify identity or make payments.",
@@ -600,6 +622,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/automations/weekly-meal-planner",
         "Set up an optional weekly AI planning routine"
+      ],
+      [
+        "/agents/holiday-dinner-timeline",
+        "Plan an oven schedule for a special dinner"
       ]
     ]
   },

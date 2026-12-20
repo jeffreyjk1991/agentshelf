@@ -2938,5 +2938,23 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "holiday-dinner-timeline",
+    "name": "Holiday Dinner Cooking Timeline",
+    "category": "Home",
+    "icon": "⌂",
+    "summary": "Work backward from dinner time to schedule recipes, resolve one-oven conflicts and plan make-ahead tasks and safe food handling.",
+    "task": "Ask for the serving date and time, guest count, dietary restrictions, dishes, recipe-provided oven temperatures and durations, preheating and rest times, appliance and tray capacity, and make-ahead storage instructions. Do not assume an ingredient is allergen-safe; verify labels and cross-contact precautions. Use the supplied recipe times as estimates, not proof of doneness. Work backward from serving time and build a table with start, finish, dish, appliance, temperature, dependencies and CHECK items. Flag overlapping oven slots or incompatible temperatures, and propose an alternate appliance only if the recipe supports it, a different recipe, a make-ahead option with verified safe storage, or a later serving time. Allow for preheating, temperature changes and delays. Fictional planning example: dinner at 6 PM, one oven that fits one tray, two side dishes with supplied oven slots of 30 and 40 minutes, plus 10 minutes for changeover. Reserve 80 minutes from 4:30 to 5:50 PM and 10 minutes of buffer; verify safe holding and actual recipe timing or revise the plan. Do not shorten required cooking or assume that a cooked dish can safely sit at room temperature. Use a food thermometer and current official USDA guidance for safe internal temperatures and leftovers: https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart and https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely. Mark unknown recipe, allergy or safe holding details CHECK. Give a make-ahead checklist, a conflict-free proposed timeline, and a contingency if a dish is late. This is a planning template, not a timer, food safety guarantee or appliance controller.",
+    "input": "Fictional dinner for six at 6 PM. One oven, one tray at a time. Two recipes specify 30 and 40 minutes respectively, with 10 minutes for changing temperature. Help me work backward, reserve a buffer, flag what I must confirm about safe holding, and identify ways to handle a delay.",
+    "use_cases": [
+      "Christmas dinner cooking timeline",
+      "one oven dinner schedule",
+      "holiday meal prep timetable",
+      "work backward from serving time"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
