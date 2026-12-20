@@ -14,7 +14,7 @@ const groups=[['agents',json('catalog.json'),'Python starter'],['agents',json('p
 const home=read('dist/index.html'),sitemap=read('dist/sitemap.xml'),examples=json('everyday/examples.json');
 const all=groups.flatMap(([route,items,kind])=>items.map(a=>({route,kind,a})));
 test('complete catalog: each listing and each browser example occurs exactly once',()=>{
- assert.equal(all.length,248);assert.equal(new Set(all.map(x=>x.a.slug)).size,248);
+ assert.equal(all.length,249);assert.equal(new Set(all.map(x=>x.a.slug)).size,249);
  assert.equal(new Set(all.map(x=>editorialHandle(x.a.category))).size,22);assert.equal(examples.length,41);assert.equal(new Set(examples.map(x=>x.slug)).size,41);
 });
 for(const {route,kind,a} of all)test(kind+': '+a.slug,()=>{
@@ -172,5 +172,17 @@ test('TSA ID checklist distinguishes acceptable ID and optional verification',()
  for(const marker of ['acceptable passport','non-refundable','10 days','not $90','Never ask for document numbers','never collect payment','not permission to cross borders'])assert.ok(d.toLowerCase().includes(marker.toLowerCase()),marker);
  for(const marker of ['TSA Airport ID Checklist','not guaranteed clearance','Use in ChatGPT','Copy agent','href="/tools/packing-list"','href="/agents/visa-document-checklist"','href="/downloads/'+slug+'-agent.txt"'])assert.ok(html.includes(marker),marker);
  assert.ok(read('dist/categories/travel.html').includes(route));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
+});
+
+
+test('holiday dinner timeline resolves oven conflicts without guessing cooking safety',()=>{
+ const slug='holiday-dinner-timeline',route='/agents/'+slug,a=json('prompt-agents/catalog.json').find(x=>x.slug===slug),html=read('dist'+route+'.html'),d=read('dist/downloads/'+slug+'-agent.txt');
+ assert.ok(a.use_cases.includes('one oven dinner schedule'));
+ assert.equal(30+40+10,80);
+ for(const marker of ['80 minutes','4:30 to 5:50 PM','CHECK','food thermometer','not a timer','Do not shorten required cooking'])assert.ok(d.includes(marker),marker);
+ for(const marker of ['Holiday Dinner Cooking Timeline','10-minute buffer','Use in ChatGPT','Copy agent','href="/tools/recipe-scaler"','href="/tools/party-food"','href="/downloads/'+slug+'-agent.txt"'])assert.ok(html.includes(marker),marker);
+ assert.ok(read('dist/categories/home.html').includes(route));
+ assert.ok(read('dist/tools/meal-planner.html').includes('href="'+route+'"'));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
 });
