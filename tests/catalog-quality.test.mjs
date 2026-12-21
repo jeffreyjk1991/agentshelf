@@ -186,3 +186,10 @@ test('holiday dinner timeline resolves oven conflicts without guessing cooking s
  assert.ok(read('dist/tools/meal-planner.html').includes('href="'+route+'"'));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
 });
+
+
+test('winter storm travel decision example stays crawlable and never treats missing road data as safe',()=>{
+ const route='/agents/winter-road-trip-checklist',html=read('dist'+route+'.html');
+ for(const marker of ['Should I postpone a winter road trip','each state DOT or 511 road report','240-mile trip passes through two states','Mark the plan CHECK, not READY','mark POSTPONE','do not route around a closure','https://www.weather.gov/','https://www.nhtsa.gov/winter-driving-tips','href="/tools/road-trip-cost"','Use in ChatGPT','Copy agent'])assert.ok(html.includes(marker),marker);
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
+});
