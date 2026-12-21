@@ -27,6 +27,28 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/gift-card-spending-planner": {
+    "heading": "How can I use gift cards without overspending?",
+    "copy": "Start with the balances you verified privately and purchases you already need. Fictional example: a $40 Store A balance toward a $55 total leaves $15 extra cash if split payment is allowed. A $30 Store B balance toward a $24 total leaves $6 on that card and no extra cash. Together you spend $15 cash and retain $6 in Store B credit. Compare total prices including tax and shipping, check payment restrictions at each retailer and consider postponing unnecessary purchases. Never share card numbers, PINs, barcodes or photos with a chat or an unfamiliar balance-check site. Check the balance directly with the issuer. For suspicious requests for gift card codes or missing funds, contact the issuer and see https://consumer.ftc.gov/avoiding-reporting-gift-card-scams. AIBin supplies reusable instructions, not a live balance checker or payment service.",
+    "links": [
+      [
+        "/tools/price-compare",
+        "Compare total purchase prices"
+      ],
+      [
+        "/tools/discount-calculator",
+        "Calculate a discount"
+      ],
+      [
+        "/agents/scam-message-check",
+        "Check suspicious gift card requests"
+      ],
+      [
+        "/agents/holiday-return-planner",
+        "Plan gift returns"
+      ]
+    ]
+  },
   "/agents/holiday-dinner-timeline": {
     "heading": "How do I schedule Christmas dinner with one oven?",
     "copy": "Work backward from the time guests will eat, using the actual recipe temperatures, durations and oven capacity. In a fictional 6 PM dinner with one tray slot, two recipe-provided oven slots of 30 and 40 minutes plus 10 minutes for temperature changeover require 80 minutes: 4:30 to 5:50 PM leaves a 10-minute buffer. This is only a scheduling example; confirm safe holding, doneness with a thermometer and the real recipe requirements before relying on it. If there is a conflict, choose compatible recipes, an approved alternate appliance or a later serving time. USDA says to refrigerate perishables within two hours (one hour above 90 F); see https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely. Never trade food safety for the schedule. AIBin provides reusable chat instructions, not an appliance controller or automatic timer.",
@@ -1098,6 +1120,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/tools/return-deadline",
         "Return deadline calculator"
+      ],
+      [
+        "/agents/gift-card-spending-planner",
+        "Plan spending with gift card balances"
       ]
     ]
   },
