@@ -644,8 +644,8 @@ export const taskWorkflows=Object.freeze({
     ]
   },
   "/agents/winter-road-trip-checklist": {
-    "heading": "Check winter road conditions before calculating departure time",
-    "copy": "Prepare your vehicle and supplies, then verify official weather alerts and road closures close to departure. If official guidance advises avoiding travel, postpone nonessential trips. A checklist cannot establish that a road is safe.",
+    "heading": "Should I postpone a winter road trip because of snow or a storm?",
+    "copy": "Start with current official forecasts and alerts at https://www.weather.gov/ and each state DOT or 511 road report along the route, not just the destination forecast. Record the source, time checked, affected road segment and next update. Fictional example: a 240-mile trip passes through two states; the first road report is clear, but the second has not been checked. Mark the plan CHECK, not READY. If an official closure or avoid-travel advisory applies, mark POSTPONE and contact your lodging or hosts to adjust plans; do not route around a closure. If conditions change, recheck all segments before leaving. Pack a charged phone and car charger, blankets, food and water, and keep fuel or charge reserves. See https://www.nhtsa.gov/winter-driving-tips for official vehicle and emergency-kit guidance. AIBin organizes a decision checklist from verified information; it cannot monitor road conditions, certify a route is safe or navigate around a storm. Do not use chat while driving.",
     "links": [
       [
         "/tools/road-trip-cost",
