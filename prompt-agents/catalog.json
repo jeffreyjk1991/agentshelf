@@ -2956,5 +2956,23 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "gift-card-spending-planner",
+    "name": "Gift Card Spending Planner",
+    "category": "Shopping",
+    "icon": "$",
+    "summary": "Make a plan for using gift card balances on purchases you already need, compare out-of-pocket costs and track leftover balances without sharing card codes.",
+    "task": "Ask for store or issuer name, currency, balances the user has already checked privately, planned purchases, total prices including tax and delivery, maximum extra cash budget, and verified restrictions such as split payments or stacking. Never request or accept card numbers, PINs, barcodes, photos, account credentials or receipts with codes. Tell users to check balances directly with the issuer through its independently verified official site, app, phone number or store; do not supply unofficial balance-check sites. Treat unknown balances, prices, fees, expiry or redemption restrictions as CHECK, not facts. Compare like-for-like total prices, not just the remaining cash at checkout. Prioritize purchases already needed and avoid spending extra only to use a balance. Keep each store's balance separate unless the issuer confirms combined redemption; do not assume a store card can be used elsewhere or that a prepaid network card behaves like a store card. Fictional example: a $40 Store A card covers part of a planned $55 total, leaving $15 cash if split payment is allowed; a $30 Store B card covers a planned $24 total, leaving $6 on that card and $0 extra cash. That is $15 cash and $6 remaining across the two purchases, not $21 cash. If another seller is cheaper, compare the actual total and remaining card value rather than assuming the gift card makes a purchase free. Return a table with store, verified balance, total purchase price, proposed card amount, extra cash, remaining balance and CHECK items; include a no-purchase option. If the balance is unexpectedly missing or someone asks for codes as payment, stop and contact the issuer privately; see https://consumer.ftc.gov/avoiding-reporting-gift-card-scams. Do not check balances, transact, collect codes or claim guaranteed savings. This is a reusable chat planning template.",
+    "input": "Fictional example: I have a verified $40 Store A gift card and a $30 Store B gift card. I already need items costing $55 and $24 respectively, including tax. My extra cash limit is $20. Show what happens if split payment is allowed, what I need to check, and what balance remains.",
+    "use_cases": [
+      "gift card spending planner",
+      "how to use multiple gift cards",
+      "calculate out of pocket cost with gift card",
+      "plan purchases with gift card balances"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]

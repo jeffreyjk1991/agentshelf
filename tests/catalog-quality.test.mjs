@@ -14,7 +14,7 @@ const groups=[['agents',json('catalog.json'),'Python starter'],['agents',json('p
 const home=read('dist/index.html'),sitemap=read('dist/sitemap.xml'),examples=json('everyday/examples.json');
 const all=groups.flatMap(([route,items,kind])=>items.map(a=>({route,kind,a})));
 test('complete catalog: each listing and each browser example occurs exactly once',()=>{
- assert.equal(all.length,249);assert.equal(new Set(all.map(x=>x.a.slug)).size,249);
+ assert.equal(all.length,250);assert.equal(new Set(all.map(x=>x.a.slug)).size,250);
  assert.equal(new Set(all.map(x=>editorialHandle(x.a.category))).size,22);assert.equal(examples.length,41);assert.equal(new Set(examples.map(x=>x.slug)).size,41);
 });
 for(const {route,kind,a} of all)test(kind+': '+a.slug,()=>{
@@ -198,5 +198,15 @@ test('winter storm travel decision example stays crawlable and never treats miss
 test('holiday 2026 return snapshot includes category exceptions and official source dates',()=>{
  const route='/agents/holiday-return-planner',html=read('dist'+route+'.html');
  for(const marker of ['checked December 21, 2026','January 31, 2027','January 15, 2027','January 8, 2027','January 24','https://www.aboutamazon.com/news/retail/amazon-holiday-return-policy','https://www.bestbuy.com/site/help-topics/return-exchange-policy/','https://corporate.target.com/press/fact-sheet/2026/11/holiday-shopping-information','handle the Target Apple gift first','keep order numbers and payment details out of the chat','href="/tools/return-deadline"','Use in ChatGPT','Copy agent','href="/downloads/holiday-return-planner-agent.txt"'])assert.ok(html.includes(marker),marker);
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
+});
+
+
+test('gift card spending planner separates cash, remaining credit and private codes',()=>{
+ const slug='gift-card-spending-planner',route='/agents/'+slug,a=json('prompt-agents/catalog.json').find(x=>x.slug===slug),html=read('dist'+route+'.html'),d=read('dist/downloads/'+slug+'-agent.txt');
+ assert.ok(a.use_cases.includes('gift card spending planner'));assert.equal(55-40,15);assert.equal(30-24,6);
+ for(const marker of ['Never request or accept card numbers','CHECK','Do not check balances, transact','split payment','no-purchase option'])assert.ok(d.includes(marker),marker);
+ for(const marker of ['$15 cash and retain $6','Never share card numbers','Use in ChatGPT','Copy agent','href="/tools/price-compare"','href="/agents/scam-message-check"','href="/downloads/'+slug+'-agent.txt"'])assert.ok(html.includes(marker),marker);
+ assert.ok(read('dist/categories/shopping.html').includes(route));assert.ok(read('dist/tools/discount-calculator.html').includes('href="'+route+'"'));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
 });
