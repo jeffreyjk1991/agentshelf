@@ -193,3 +193,10 @@ test('winter storm travel decision example stays crawlable and never treats miss
  for(const marker of ['Should I postpone a winter road trip','each state DOT or 511 road report','240-mile trip passes through two states','Mark the plan CHECK, not READY','mark POSTPONE','do not route around a closure','https://www.weather.gov/','https://www.nhtsa.gov/winter-driving-tips','href="/tools/road-trip-cost"','Use in ChatGPT','Copy agent'])assert.ok(html.includes(marker),marker);
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
 });
+
+
+test('holiday 2026 return snapshot includes category exceptions and official source dates',()=>{
+ const route='/agents/holiday-return-planner',html=read('dist'+route+'.html');
+ for(const marker of ['checked December 21, 2026','January 31, 2027','January 15, 2027','January 8, 2027','January 24','https://www.aboutamazon.com/news/retail/amazon-holiday-return-policy','https://www.bestbuy.com/site/help-topics/return-exchange-policy/','https://corporate.target.com/press/fact-sheet/2026/11/holiday-shopping-information','handle the Target Apple gift first','keep order numbers and payment details out of the chat','href="/tools/return-deadline"','Use in ChatGPT','Copy agent','href="/downloads/holiday-return-planner-agent.txt"'])assert.ok(html.includes(marker),marker);
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
+});
