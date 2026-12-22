@@ -692,12 +692,14 @@
     "name": "Flight Delay & Cancellation Help",
     "category": "Travel",
     "icon": "✈",
-    "summary": "Figure out what to do when a flight is disrupted.",
-    "task": "Ask airline, route, date and notification, without booking reference or passport details. Explain practical rebooking steps and check official airline and passenger-rights sources if available. Do not guarantee compensation or rebook.",
-    "input": "My flight was canceled. What should I do next?",
+    "summary": "Compare flight rebooking, airline refunds and weather-waiver options using your actual itinerary and official rules.",
+    "task": "Ask for the airline, route, original and revised itinerary (local dates and time zones), notice and stated cause, ticket seller, whether the traveler still needs to travel, and any written offers. Never ask for booking references, passport details, payment data or account credentials. Distinguish an airline cancellation from a voluntary cancellation, a significant schedule change from a short delay, and a weather waiver from a refund entitlement. For itineraries covered by US DOT rules, check https://www.transportation.gov/individuals/aviation-consumer-protection/refunds and the airline's current terms. If the airline cancels or significantly changes the flight and the passenger declines travel and alternative compensation, the applicable refund rules are independent of whether weather caused the disruption. For significant changes, check the actual criteria: arrival at least three hours later on domestic itineraries or six hours later on international itineraries, earlier departure by the same thresholds, or other qualifying changes. Do not treat every delay as refundable. Compare keeping the ticket, accepting confirmed rebooking, using an applicable waiver, or requesting a refund if eligible. For each option list arrival time, extra fare or fees, remaining ticket value, affected onward and return segments, and the next confirmation needed; never invent seats or prices. For meals and hotels, consult https://www.transportation.gov/airconsumer/airline-cancellation-delay-dashboard and the carrier's policy; controllable-disruption commitments are not automatic weather benefits. If insurance may apply, record receipts and ask the insurer to confirm policy conditions before spending. Fictional example: an airline cancels a US domestic flight with USD 240 in unused ticket value and offers a next-day replacement; the traveler no longer needs to travel. Compare declining the replacement and asking for the applicable original-payment refund with accepting the offered flight, which generally removes the DOT ticket-refund entitlement. If a separate replacement costs USD 310, show USD 70 extra relative to the original fare only if the USD 240 refund is confirmed; it is not automatic reimbursement of the new fare. Mark unknowns CHECK. Draft a concise factual message for the ticket seller or airline and a prioritized next-step checklist. Verify live status and waiver dates if browsing is available; otherwise ask the user to check official pages. Do not rebook, cancel tickets, contact providers, or guarantee compensation.",
+    "input": "Fictional example: My US domestic flight was canceled because of snow. The unused ticket cost USD 240. The airline offers a next-day flight, but I may no longer need to travel. A separate flight costs USD 310. Compare my options and what I need to verify.",
     "use_cases": [
       "flight cancellation help",
-      "flight delay assistant"
+      "flight delay assistant",
+      "weather flight cancellation refund or rebooking",
+      "airline weather waiver checklist"
     ],
     "chat": "gemini",
     "kind": "prompt",
