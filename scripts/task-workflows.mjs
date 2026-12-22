@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/fsa-claim-deadline-checklist": {
+    "heading": "What should I do with unused FSA funds before year-end?",
+    "copy": "Check three separate plan rules before buying anything: the last day to incur eligible expenses, the last day to submit claims, and any grace period or carryover. A claim filing (run-out) period is not extra time to incur expenses. For a US health FSA, the IRS 2026 maximum carryover is $680 only if the employer plan permits it; your plan may allow less or none. A health FSA cannot offer both carryover and a grace period. See https://www.irs.gov/irb/2025-45_IRB and https://www.irs.gov/publications/p969; confirm your own plan rules with its administrator. Fictional example: your confirmed uncommitted balance is $300, a previously unreimbursed $80 expense has a receipt, and a $40 expense has missing evidence. If the $80 claim is eligible and approved, $220 remains; do not subtract the $40 until verified. If your plan allows $100 carryover and no grace period, $120 would be at risk after that approved claim, assuming no other eligible expenses or claims. Check past eligible expenses first, rather than buying things just to exhaust the balance. Keep diagnoses, member IDs and unredacted receipts out of chat; submit evidence only through the administrator's secure channel. AIBin provides instructions, not eligibility decisions, reimbursement or tax advice.",
+    "links": [
+      [
+        "/agents/receipt-to-spreadsheet",
+        "Organize anonymized receipt totals"
+      ],
+      [
+        "/agents/spending-review",
+        "Review planned spending"
+      ],
+      [
+        "/agents/health-plan-cost-comparison",
+        "Compare health plan costs separately"
+      ]
+    ]
+  },
   "/agents/lost-passport-abroad-checklist": {
     "heading": "What should I do if I lose my passport abroad before a flight?",
     "copy": "First make sure you are safe, then contact your own country's official consulate or embassy. A US citizen should follow https://travel.state.gov/en/international-travel/help-abroad/lost-stolen-passport.html; a reported lost passport cannot be used even if recovered. In a fictional case of a US citizen in Spain with a flight tomorrow during a holiday, ask the consulate about replacement availability, required documents and hours before changing the flight. Confirm acceptance of any emergency passport with every transit and destination country and the airline. Mark departure timing CHECK until confirmed. Keep passport scans and numbers out of chat. AIBin provides a checklist, not consular services.",
