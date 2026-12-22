@@ -2994,5 +2994,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "lost-passport-abroad-checklist",
+    "name": "Lost Passport Abroad Checklist",
+    "category": "Travel",
+    "icon": "✈",
+    "summary": "Plan the next steps after losing a passport abroad, including consular contact, replacement documents and travel changes.",
+    "task": "Ask citizenship, current country and city, whether the passport is lost or stolen, immediate safety, next travel date and transit countries. Do not request passport numbers, scans, booking codes, addresses, payment details or personal identifiers. If in immediate danger, contact local emergency services. Find the issuing country's official embassy or consulate and current lost-passport instructions; cite official links and date checked, or label CHECK if browsing is unavailable. For US citizens use https://travel.state.gov/en/international-travel/help-abroad/lost-stolen-passport.html: report the loss promptly, a reported passport is invalid even if found, and a replacement is needed before returning to the US. Check whether a police report is useful or required for the issuing country; do not claim it is always mandatory. Ask the consulate about appointment availability, proof of citizenship, ID, photos, fees and limited-validity emergency passport eligibility. Most US posts cannot issue passports on weekends or holidays; confirm hours and emergency contact directly. Verify whether a replacement or emergency passport is accepted by each transit and destination country and the airline before changing flights. Fictional example: a US citizen loses a passport in Spain on a holiday with a flight tomorrow. Prioritize official consular contact and a replacement appointment; mark flight eligibility and timing CHECK rather than guaranteeing next-day travel. Provide a prioritized checklist, a short factual message to the consulate and questions for the airline or insurer. Do not report loss, submit forms, book travel or promise issuance.",
+    "input": "Fictional example: I am a US citizen in Spain, lost my passport on a public holiday, and have a flight tomorrow. I am safe. What should I check with the consulate and airline first?",
+    "use_cases": [
+      "lost passport abroad what to do",
+      "emergency passport replacement checklist",
+      "lost passport overseas flight tomorrow"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]

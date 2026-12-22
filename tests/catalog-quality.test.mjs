@@ -14,7 +14,7 @@ const groups=[['agents',json('catalog.json'),'Python starter'],['agents',json('p
 const home=read('dist/index.html'),sitemap=read('dist/sitemap.xml'),examples=json('everyday/examples.json');
 const all=groups.flatMap(([route,items,kind])=>items.map(a=>({route,kind,a})));
 test('complete catalog: each listing and each browser example occurs exactly once',()=>{
- assert.equal(all.length,251);assert.equal(new Set(all.map(x=>x.a.slug)).size,251);
+ assert.equal(all.length,252);assert.equal(new Set(all.map(x=>x.a.slug)).size,252);
  assert.equal(new Set(all.map(x=>editorialHandle(x.a.category))).size,22);assert.equal(examples.length,41);assert.equal(new Set(examples.map(x=>x.slug)).size,41);
 });
 for(const {route,kind,a} of all)test(kind+': '+a.slug,()=>{
@@ -218,4 +218,12 @@ test('year-end reflection planner preserves facts, realistic weekly capacity and
  for(const marker of ['45 minutes for review or catch-up','Use in ChatGPT','Copy agent','href="/automations/monthly-goal-review"','href="/tools/habit-tracker"','href="/downloads/'+slug+'-agent.txt"'])assert.ok(html.includes(marker),marker);
  assert.ok(read('dist/categories/productivity.html').includes(route));assert.ok(read('dist/agents/personal-ai-assistant.html').includes('href="'+route+'"'));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
+});
+
+
+test('lost passport abroad checklist protects private data and verifies consular and transit requirements',()=>{
+ const slug='lost-passport-abroad-checklist',route='/agents/'+slug,a=json('prompt-agents/catalog.json').find(x=>x.slug===slug),html=read('dist'+route+'.html'),d=read('dist/downloads/'+slug+'-agent.txt');
+ assert.ok(a.use_cases.includes('lost passport abroad what to do'));for(const marker of ['Do not request passport numbers','a reported passport is invalid','weekends or holidays','transit and destination country','CHECK','Do not report loss'])assert.ok(d.includes(marker),marker);
+ for(const marker of ['What should I do if I lose my passport abroad before a flight?','Use in ChatGPT','Copy agent','href="/agents/visa-document-checklist"','href="/agents/flight-disruption-help"','href="/downloads/'+slug+'-agent.txt"'])assert.ok(html.includes(marker),marker);
+ assert.ok(read('dist/categories/travel.html').includes(route));if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
 });

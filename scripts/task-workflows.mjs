@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/lost-passport-abroad-checklist": {
+    "heading": "What should I do if I lose my passport abroad before a flight?",
+    "copy": "First make sure you are safe, then contact your own country's official consulate or embassy. A US citizen should follow https://travel.state.gov/en/international-travel/help-abroad/lost-stolen-passport.html; a reported lost passport cannot be used even if recovered. In a fictional case of a US citizen in Spain with a flight tomorrow during a holiday, ask the consulate about replacement availability, required documents and hours before changing the flight. Confirm acceptance of any emergency passport with every transit and destination country and the airline. Mark departure timing CHECK until confirmed. Keep passport scans and numbers out of chat. AIBin provides a checklist, not consular services.",
+    "links": [
+      [
+        "/agents/visa-document-checklist",
+        "Check entry and transit rules"
+      ],
+      [
+        "/agents/flight-disruption-help",
+        "Compare flight changes and refunds"
+      ],
+      [
+        "/agents/passport-photo-maker",
+        "Check replacement passport photo requirements"
+      ]
+    ]
+  },
   "/agents/year-end-reflection-planner": {
     "heading": "How do I turn a year-end review into a realistic 90-day plan?",
     "copy": "Start with a few facts from your own notes: what you finished, what stopped and what you learned. Separate actual results from assumptions. In a fictional example, four of eight planned language lessons were completed and 90 minutes per week are available next quarter. Set a six-lesson target, reserve one 45-minute session weekly and leave 45 minutes for review or catch-up; verify the actual lesson duration first. Choose one small action this week and a date to review progress, rather than planning every day for the whole year. Use anonymous notes, not private account exports. AIBin supplies editable chat instructions, not automatic access to your calendar or reminders.",
