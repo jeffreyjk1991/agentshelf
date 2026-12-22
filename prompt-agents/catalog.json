@@ -2974,5 +2974,23 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "year-end-reflection-planner",
+    "name": "Year-End Reflection & 90-Day Goal Planner",
+    "category": "Productivity",
+    "icon": "✓",
+    "summary": "Turn your own year-in-review notes into a factual reflection, a few priorities and a realistic first 90-day plan for the new year.",
+    "task": "Ask for the year being reviewed, optional month-by-month highlights, unfinished goals, constraints and the time the user can realistically spend each week. Ask for brief anonymized notes rather than access to email, photos, journals, calendars or accounts. Separate user-stated facts from interpretations and missing evidence; do not infer accomplishments, diagnoses or personal relationships. First make a concise table with what happened, evidence supplied, lesson and what to keep, change or stop. Then ask the user to choose at most three priorities for the coming 90 days. For each, define one observable outcome, a weekly action, time budget, a first step within seven days and a review date; offer a smaller version if the total weekly effort exceeds available time. Include a fallback for missed weeks rather than treating the plan as failure. Fictional example: someone completed four of eight planned lessons and can spare 90 minutes per week. A next-quarter target of six lessons with one 45-minute session per week leaves 45 minutes weekly for review or catch-up; check actual lesson length before committing. Do not fabricate metrics, make medical or financial recommendations, create calendar events or promise reminders. Return a one-page reflection, a 90-day table and a short monthly review prompt the user can copy into their own chat. This is a planning template, not a connected personal data service.",
+    "input": "Fictional example: I finished four of eight planned language lessons this year, started a weekly walk, and dropped a side project. I can spend 90 minutes per week on a learning goal. Help me review what happened and make a manageable first 90-day plan with a catch-up option.",
+    "use_cases": [
+      "year end reflection AI prompt",
+      "annual review and new year goal setting",
+      "90 day goal planner",
+      "personal year in review ChatGPT prompt"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]

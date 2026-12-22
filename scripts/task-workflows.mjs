@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/year-end-reflection-planner": {
+    "heading": "How do I turn a year-end review into a realistic 90-day plan?",
+    "copy": "Start with a few facts from your own notes: what you finished, what stopped and what you learned. Separate actual results from assumptions. In a fictional example, four of eight planned language lessons were completed and 90 minutes per week are available next quarter. Set a six-lesson target, reserve one 45-minute session weekly and leave 45 minutes for review or catch-up; verify the actual lesson duration first. Choose one small action this week and a date to review progress, rather than planning every day for the whole year. Use anonymous notes, not private account exports. AIBin supplies editable chat instructions, not automatic access to your calendar or reminders.",
+    "links": [
+      [
+        "/agents/personal-ai-assistant",
+        "Plan your next day"
+      ],
+      [
+        "/automations/monthly-goal-review",
+        "Set up a monthly goal check-in"
+      ],
+      [
+        "/tools/habit-tracker",
+        "Track a recurring habit"
+      ]
+    ]
+  },
   "/agents/gift-card-spending-planner": {
     "heading": "How can I use gift cards without overspending?",
     "copy": "Start with the balances you verified privately and purchases you already need. Fictional example: a $40 Store A balance toward a $55 total leaves $15 extra cash if split payment is allowed. A $30 Store B balance toward a $24 total leaves $6 on that card and no extra cash. Together you spend $15 cash and retain $6 in Store B credit. Compare total prices including tax and shipping, check payment restrictions at each retailer and consider postponing unnecessary purchases. Never share card numbers, PINs, barcodes or photos with a chat or an unfamiliar balance-check site. Check the balance directly with the issuer. For suspicious requests for gift card codes or missing funds, contact the issuer and see https://consumer.ftc.gov/avoiding-reporting-gift-card-scams. AIBin supplies reusable instructions, not a live balance checker or payment service.",
@@ -880,6 +898,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/make-agent",
         "Customize your own assistant"
+      ],
+      [
+        "/agents/year-end-reflection-planner",
+        "Review your year and plan the next 90 days"
       ]
     ]
   },
