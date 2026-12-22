@@ -227,3 +227,11 @@ test('lost passport abroad checklist protects private data and verifies consular
  for(const marker of ['What should I do if I lose my passport abroad before a flight?','Use in ChatGPT','Copy agent','href="/agents/visa-document-checklist"','href="/agents/flight-disruption-help"','href="/downloads/'+slug+'-agent.txt"'])assert.ok(html.includes(marker),marker);
  assert.ok(read('dist/categories/travel.html').includes(route));if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
 });
+
+test('FSA year-end workflow distinguishes filing deadlines, plan carryover and unverified claims',()=>{
+ const route='/agents/fsa-claim-deadline-checklist',html=read('dist'+route+'.html'),d=read('dist/downloads/fsa-claim-deadline-checklist-agent.txt');
+ assert.equal(300-80,220);assert.equal(220-100,120);
+ for(const marker of ['What should I do with unused FSA funds before year-end?','run-out','not extra time to incur expenses','2026 maximum carryover is $680','only if the employer plan permits it','$120 would be at risk','https://www.irs.gov/irb/2025-45_IRB','https://www.irs.gov/publications/p969','href="/agents/receipt-to-spreadsheet"','Use in ChatGPT','Copy agent','href="/downloads/fsa-claim-deadline-checklist-agent.txt"'])assert.ok(html.includes(marker),marker);
+ assert.ok(d.includes('Never ask for diagnoses'));assert.ok(read('dist/categories/money.html').includes(route));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
+});
