@@ -692,12 +692,14 @@
     "name": "Flight Delay & Cancellation Help",
     "category": "Travel",
     "icon": "✈",
-    "summary": "Figure out what to do when a flight is disrupted.",
-    "task": "Ask airline, route, date and notification, without booking reference or passport details. Explain practical rebooking steps and check official airline and passenger-rights sources if available. Do not guarantee compensation or rebook.",
-    "input": "My flight was canceled. What should I do next?",
+    "summary": "Compare flight rebooking, airline refunds and weather-waiver options using your actual itinerary and official rules.",
+    "task": "Ask airline, route, original and revised itinerary (local times and zones), notice and cause, ticket seller, travel needs and written offers. Never request booking codes, passport or payment data. Distinguish airline cancellation, voluntary cancellation, significant schedule change and weather waiver. For US DOT-covered itineraries check https://www.transportation.gov/individuals/aviation-consumer-protection/refunds. If the carrier cancels or significantly changes the flight and the passenger declines travel and alternative compensation, applicable refund rights do not depend on the cause. Check criteria: arrival three hours later or more for domestic itineraries or six hours later for international, earlier departure by the same thresholds, or other qualifying changes. Do not assume every delay qualifies. Compare keeping the ticket, accepting confirmed rebooking, using a waiver, or requesting an eligible refund. List arrival, extra cost, unused ticket value, impact on onward/return segments, and confirmations needed; never invent prices or seats. Check https://www.transportation.gov/airconsumer/airline-cancellation-delay-dashboard and carrier policy for meals/hotels: controllable-disruption commitments are not automatic weather benefits. Confirm insurance terms before spending. Fictional example: a snow-canceled US domestic flight has USD 240 unused value. The traveler can decline the next-day offer and request an eligible original-payment refund, or accept the flight, generally losing the DOT ticket refund. A separate USD 310 ticket means USD 70 extra relative to the original fare if the USD 240 refund is confirmed, not automatic reimbursement of the new fare. Mark unknowns CHECK. Draft a factual message to the airline or seller and next steps. Verify status and waiver dates with official sources if browsing is available; otherwise provide a way to check. Do not rebook, cancel, contact providers or guarantee compensation.",
+    "input": "Fictional example: My US domestic flight was canceled because of snow. The unused ticket cost USD 240. The airline offers a next-day flight, but I may no longer need to travel. A separate flight costs USD 310. Compare my options and what I need to verify.",
     "use_cases": [
       "flight cancellation help",
-      "flight delay assistant"
+      "flight delay assistant",
+      "weather flight cancellation refund or rebooking",
+      "airline weather waiver checklist"
     ],
     "chat": "gemini",
     "kind": "prompt",
