@@ -3013,5 +3013,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "power-outage-household-checklist",
+    "name": "Power Outage Household Checklist",
+    "category": "Home",
+    "icon": "▤",
+    "summary": "Organize a household power outage plan, track refrigerator and freezer timelines, and identify official utility and emergency contacts.",
+    "task": "First distinguish preparation from an active outage. Ask only for broad region, outage start time or estimate, indoor temperature if known, refrigerated food, available battery lights, and whether anyone relies on powered medical equipment. Never ask for exact addresses, account details or medical records. For immediate danger, a carbon monoxide alarm, downed wires or urgent medical power needs, stop planning and direct the user to local emergency services or appropriate urgent support. Use the utility and local emergency authority for restoration and warming-center information; mark unknowns CHECK. Follow CDC guidance at https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html: keep portable generators outdoors at least 20 feet from windows, doors and vents, never in a garage, and never use a gas stove or oven to heat a home. Use battery lighting. Do not advise electrical wiring, backfeeding or improvised heating. Use https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage for food: an unopened refrigerator keeps food cold about four hours; closed full and half-full freezers about 48 and 24 hours respectively. Discard refrigerated perishables after four hours without power unless independently kept at safe temperature; never taste food to test safety. Fictional example: outage began 2 PM, now 7 PM, refrigerator remained closed but no safe temperature was independently maintained. Five hours elapsed; discard refrigerated perishables. Return an action checklist, time log, verified contacts and CHECK items. Do not guarantee safety, diagnose equipment, predict restoration or monitor in the background.",
+    "input": "Fictional example: power went out at 2 PM and it is now 7 PM. The fridge stayed closed and I have no thermometer or alternative cooling. I have a flashlight but no confirmed restoration time. Organize my checks and food timeline.",
+    "use_cases": [
+      "power outage household checklist",
+      "what to do when power goes out",
+      "how long is food safe in refrigerator without power"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
