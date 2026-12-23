@@ -27,6 +27,28 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/airport-connection-guide": {
+    "heading": "Is a 90-minute layover enough for my connecting flight?",
+    "copy": "Use the airline's confirmed gate-ready deadline instead of the scheduled departure time. Fictional example: your inbound flight reaches the gate at 10:00, the onward flight departs at 11:30 and you must be at the next gate by 11:10. The usable window is 70 minutes. If deplaning takes 15 minutes, transfer 25 and screening 20, you have 10 minutes of buffer. An inbound delay of 20 minutes leaves a 10-minute shortfall. These durations are illustrative, not airport wait-time predictions. Check whether you have a through-ticket or separate tickets, which terminal you need, whether bags are checked through, and any earlier check-in or bag-drop deadlines. For a first US port of entry, confirm CBP clearance and preclearance exceptions at https://www.help.cbp.gov/s/article/Article-1188?language=en_US. At Heathrow, connecting passengers must clear security and separate-ticket travelers follow a different arrival and check-in process; see https://www.heathrow.com/connecting-flights. Ask airline staff about alternatives if your connection is at risk. The assistant estimates a buffer from your inputs; it does not guarantee boarding or rebook flights.",
+    "links": [
+      [
+        "/tools/flight-tracker",
+        "Check the inbound flight status"
+      ],
+      [
+        "/agents/flight-disruption-help",
+        "Compare missed-connection and rebooking options"
+      ],
+      [
+        "/agents/visa-document-checklist",
+        "Verify transit document requirements"
+      ],
+      [
+        "/agents/layover-planner",
+        "Plan a longer airport layover"
+      ]
+    ]
+  },
   "/agents/meal-prep-coach": {
     "heading": "How do I turn holiday leftovers into a safe meal prep plan?",
     "copy": "Start with the dish, number of portions, when it was cooked and chilled, refrigerator temperature, and any time it spent outside safe temperature control. For US home kitchens, follow USDA guidance: refrigerate perishables promptly in shallow containers at 40 F or below, within two hours (one hour above 90 F); discard food that exceeded those limits or has an uncertain storage history. Use refrigerated cooked leftovers within three to four days or freeze them sooner. Reheat to 165 F throughout using a food thermometer. See https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely and https://ask.fsis.usda.gov/article/How-do-I-reheat-leftovers-safely. Fictional example: six portions of cooked turkey were safely chilled on December 25. Plan two portions for December 26, two for December 27 and freeze the remaining two promptly on December 25 for another meal. Label the containers with the dish and storage date; do not restart the refrigerator clock by reheating. If storage conditions are unknown, do not include that food in the plan. AIBin provides editable planning instructions, not a food safety inspection or automatic reminders.",
@@ -1064,6 +1086,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/tools/flight-tracker",
         "Look up your flight"
+      ],
+      [
+        "/agents/airport-connection-guide",
+        "Calculate the usable connection buffer"
       ],
       [
         "/tools/cheap-flight-finder",
