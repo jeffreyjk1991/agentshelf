@@ -242,3 +242,12 @@ test('meal prep leftovers workflow provides sourced storage guardrails, example 
  assert.ok(d.includes('safe food-handling practices'));assert.ok(read('dist/agents/holiday-dinner-timeline.html').includes('href="'+route+'"'));assert.ok(read('dist/categories/home.html').includes(route));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
 });
+
+test('airport connection guide distinguishes departure from usable gate-ready time and self-transfers',()=>{
+ const slug='airport-connection-guide',route='/agents/'+slug,a=json('prompt-agents/catalog.json').find(x=>x.slug===slug),html=read('dist'+route+'.html'),d=read('dist/downloads/'+slug+'-agent.txt');
+ assert.ok(a.use_cases.includes('is a 90 minute layover enough'));
+ for(const marker of ['Never request booking codes','earliest applicable deadline','self-transfer','10 minutes of buffer','10-minute shortfall','Never rebook or promise boarding'])assert.ok(d.includes(marker),marker);
+ for(const marker of ['Is a 90-minute layover enough for my connecting flight?','usable window is 70 minutes','10-minute shortfall','https://www.heathrow.com/connecting-flights','href="/tools/flight-tracker"','href="/agents/flight-disruption-help"','Use in Gemini','Copy agent','href="/downloads/'+slug+'-agent.txt"'])assert.ok(html.includes(marker),marker);
+ assert.ok(read('dist/agents/flight-disruption-help.html').includes('href="'+route+'"'));assert.ok(read('dist/categories/travel.html').includes(route));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
+});
