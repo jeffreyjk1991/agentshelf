@@ -14,7 +14,7 @@ const groups=[['agents',json('catalog.json'),'Python starter'],['agents',json('p
 const home=read('dist/index.html'),sitemap=read('dist/sitemap.xml'),examples=json('everyday/examples.json');
 const all=groups.flatMap(([route,items,kind])=>items.map(a=>({route,kind,a})));
 test('complete catalog: each listing and each browser example occurs exactly once',()=>{
- assert.equal(all.length,252);assert.equal(new Set(all.map(x=>x.a.slug)).size,252);
+ assert.equal(all.length,253);assert.equal(new Set(all.map(x=>x.a.slug)).size,253);
  assert.equal(new Set(all.map(x=>editorialHandle(x.a.category))).size,22);assert.equal(examples.length,41);assert.equal(new Set(examples.map(x=>x.slug)).size,41);
 });
 for(const {route,kind,a} of all)test(kind+': '+a.slug,()=>{
@@ -249,5 +249,15 @@ test('airport connection guide distinguishes departure from usable gate-ready ti
  for(const marker of ['Never request booking codes','earliest applicable deadline','self-transfer','10 minutes of buffer','10-minute shortfall','Never rebook or promise boarding'])assert.ok(d.includes(marker),marker);
  for(const marker of ['Is a 90-minute layover enough for my connecting flight?','usable window is 70 minutes','10-minute shortfall','https://www.heathrow.com/connecting-flights','href="/tools/flight-tracker"','href="/agents/flight-disruption-help"','Use in Gemini','Copy agent','href="/downloads/'+slug+'-agent.txt"'])assert.ok(html.includes(marker),marker);
  assert.ok(read('dist/agents/flight-disruption-help.html').includes('href="'+route+'"'));assert.ok(read('dist/categories/travel.html').includes(route));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
+});
+
+
+test('power outage checklist provides sourced safety boundaries, useful timeline and discovery',()=>{
+ const slug='power-outage-household-checklist',route='/agents/'+slug,a=json('prompt-agents/catalog.json').find(x=>x.slug===slug),html=read('dist'+route+'.html'),d=read('dist/downloads/'+slug+'-agent.txt');
+ assert.ok(a.use_cases.includes('power outage household checklist'));
+ for(const marker of ['Never ask for exact addresses','local emergency services','at least 20 feet','never in a garage','Five hours elapsed','never taste food','CHECK','Do not guarantee safety'])assert.ok(d.includes(marker),marker);
+ for(const marker of ['What should I check when the power goes out at home?','Five hours have elapsed','https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage','href="/agents/winter-freeze-home-checklist"','Use in ChatGPT','Copy agent','href="/downloads/'+slug+'-agent.txt"'])assert.ok(html.includes(marker),marker);
+ assert.ok(read('dist/agents/meal-prep-coach.html').includes('href="'+route+'"'));assert.ok(read('dist/categories/home.html').includes(route));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
 });

@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/power-outage-household-checklist": {
+    "heading": "What should I check when the power goes out at home?",
+    "copy": "Start with immediate safety and official utility updates, not a guessed restoration time. Record when the outage started, keep refrigerator and freezer doors closed, and make a check-in plan. If someone depends on powered medical equipment, needs urgent help, or a carbon monoxide alarm sounds, contact appropriate emergency services promptly. Do not touch downed wires or attempt electrical repairs. CDC guidance says portable generators must stay outdoors at least 20 feet from windows, doors and vents; never use a gas range for heat. See https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html. FoodSafety.gov explains that a closed refrigerator keeps food cold for about four hours; a full closed freezer about 48 hours and a half-full one about 24 hours. Fictional example: outage starts at 2 PM and it is now 7 PM. Five hours have elapsed; without independently maintained safe cooling, discard refrigerated meat, eggs and leftovers. Never taste food to check safety. Consult the item-specific chart at https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage. AIBin offers a reusable planning checklist, not live outage monitoring or an emergency service.",
+    "links": [
+      [
+        "/agents/winter-freeze-home-checklist",
+        "Prepare your home for freezing weather"
+      ],
+      [
+        "/agents/meal-prep-coach",
+        "Plan meals with safely stored food"
+      ],
+      [
+        "/agents/winter-road-trip-checklist",
+        "Check winter travel conditions before leaving"
+      ]
+    ]
+  },
   "/agents/airport-connection-guide": {
     "heading": "Is a 90-minute layover enough for my connecting flight?",
     "copy": "Use the airline's confirmed gate-ready deadline instead of the scheduled departure time. Fictional example: your inbound flight reaches the gate at 10:00, the onward flight departs at 11:30 and you must be at the next gate by 11:10. The usable window is 70 minutes. If deplaning takes 15 minutes, transfer 25 and screening 20, you have 10 minutes of buffer. An inbound delay of 20 minutes leaves a 10-minute shortfall. These durations are illustrative, not airport wait-time predictions. Check whether you have a through-ticket or separate tickets, which terminal you need, whether bags are checked through, and any earlier check-in or bag-drop deadlines. For a first US port of entry, confirm CBP clearance and preclearance exceptions at https://www.help.cbp.gov/s/article/Article-1188?language=en_US. At Heathrow, connecting passengers must clear security and separate-ticket travelers follow a different arrival and check-in process; see https://www.heathrow.com/connecting-flights. Ask airline staff about alternatives if your connection is at risk. The assistant estimates a buffer from your inputs; it does not guarantee boarding or rebook flights.",
@@ -56,6 +74,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/agents/holiday-dinner-timeline",
         "Plan cooking and cooling around dinner"
+      ],
+      [
+        "/agents/power-outage-household-checklist",
+        "Check food storage after a power outage"
       ],
       [
         "/agents/recipe-adaptation",

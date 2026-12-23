@@ -26,7 +26,7 @@ test('homepage is discovery-only and the decorative robot and working builder mo
  assert.equal((agents.match(/ data-agent /g)||[]).length,181);assert.equal((tools.match(/ data-agent /g)||[]).length,47);
  assert.ok(agents.includes('class="agent-section-links"'));assert.ok(agents.includes('aria-label="Search AI assistants"'));assert.ok(tools.includes('aria-label="Search online tools"'));
  assert.ok(agents.includes('Ready for your AI chat'));assert.ok(tools.includes('Result in your browser'));
- assert.equal((home.match(/ data-agent /g)||[]).length,252);
+ assert.equal((home.match(/ data-agent /g)||[]).length,253);
 });
 
 test('each collection illustrates a different relevant task and preserves the real execution boundary',()=>{
