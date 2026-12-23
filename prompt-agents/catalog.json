@@ -742,12 +742,14 @@
     "name": "Airport Connection Guide",
     "category": "Travel",
     "icon": "✈",
-    "summary": "Prepare for a connection and reduce missed-flight risk.",
-    "task": "Ask airports, airlines, arrival and departure terminals, baggage and separate tickets. Explain connection process, immigration and security uncertainties, buffer and contingency steps. Verify airport guidance if available.",
-    "input": "Can I manage a 90-minute connection at this airport?",
+    "summary": "Estimate a realistic connecting-flight buffer, check baggage and immigration steps, and plan what to do if an inbound flight runs late.",
+    "task": "Ask for the connection airport, local scheduled gate arrival and onward departure (including dates), operating airlines, terminals, confirmed gate-ready deadline, ticket arrangement, checked bags, entry or transit requirements and mobility needs. Never request booking codes, passport numbers or payment details. Calculate usable time from gate arrival to the earliest applicable deadline, not departure; subtract deplaning, terminal transfer, required immigration, baggage collection/recheck and security using verified or explicitly hypothetical durations. Separate a through-ticket from a self-transfer; verify protection and bag handling with the airlines. US entry generally requires CBP clearance at the first US port unless already precleared: https://www.help.cbp.gov/s/article/Article-1188?language=en_US. Heathrow requires security for connecting passengers and separate-ticket travelers must enter, collect baggage if applicable and check in again: https://www.heathrow.com/connecting-flights. Check the airport and operating airline for current rules; mark unknowns CHECK. Fictional example: 10:00 gate arrival, 11:30 departure, confirmed gate-ready deadline 11:10, estimated steps 15+25+20 minutes, leaving 10 minutes of buffer. A 20-minute arrival delay creates a 10-minute shortfall. Do not treat estimates or published minimum connection times as guarantees. Return a timeline, remaining buffer, risks, questions and alternatives; if a connection becomes tight, contact airline staff. Never rebook or promise boarding.",
+    "input": "Fictional example: gate arrival 10:00, departure 11:30, confirmed gate-ready time 11:10, and estimated deplaning, transfer and security of 15, 25 and 20 minutes. How much buffer is left, and what if arrival is 20 minutes late?",
     "use_cases": [
       "airport connection assistant",
-      "connecting flights"
+      "connecting flights",
+      "is a 90 minute layover enough",
+      "connecting flight buffer and self transfer checklist"
     ],
     "chat": "gemini",
     "kind": "prompt",
