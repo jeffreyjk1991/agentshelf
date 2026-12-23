@@ -27,6 +27,28 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/meal-prep-coach": {
+    "heading": "How do I turn holiday leftovers into a safe meal prep plan?",
+    "copy": "Start with the dish, number of portions, when it was cooked and chilled, refrigerator temperature, and any time it spent outside safe temperature control. For US home kitchens, follow USDA guidance: refrigerate perishables promptly in shallow containers at 40 F or below, within two hours (one hour above 90 F); discard food that exceeded those limits or has an uncertain storage history. Use refrigerated cooked leftovers within three to four days or freeze them sooner. Reheat to 165 F throughout using a food thermometer. See https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely and https://ask.fsis.usda.gov/article/How-do-I-reheat-leftovers-safely. Fictional example: six portions of cooked turkey were safely chilled on December 25. Plan two portions for December 26, two for December 27 and freeze the remaining two promptly on December 25 for another meal. Label the containers with the dish and storage date; do not restart the refrigerator clock by reheating. If storage conditions are unknown, do not include that food in the plan. AIBin provides editable planning instructions, not a food safety inspection or automatic reminders.",
+    "links": [
+      [
+        "/agents/holiday-dinner-timeline",
+        "Plan cooking and cooling around dinner"
+      ],
+      [
+        "/agents/recipe-adaptation",
+        "Adapt recipes to available ingredients"
+      ],
+      [
+        "/tools/meal-planner",
+        "Plan meals and grocery needs"
+      ],
+      [
+        "/tools/recipe-scaler",
+        "Scale recipes for remaining portions"
+      ]
+    ]
+  },
   "/agents/fsa-claim-deadline-checklist": {
     "heading": "What should I do with unused FSA funds before year-end?",
     "copy": "Check three separate plan rules before buying anything: the last day to incur eligible expenses, the last day to submit claims, and any grace period or carryover. A claim filing (run-out) period is not extra time to incur expenses. For a US health FSA, the IRS 2026 maximum carryover is $680 only if the employer plan permits it; your plan may allow less or none. A health FSA cannot offer both carryover and a grace period. See https://www.irs.gov/irb/2025-45_IRB and https://www.irs.gov/publications/p969; confirm your own plan rules with its administrator. Fictional example: your confirmed uncommitted balance is $300, a previously unreimbursed $80 expense has a receipt, and a $40 expense has missing evidence. If the $80 claim is eligible and approved, $220 remains; do not subtract the $40 until verified. If your plan allows $100 carryover and no grace period, $120 would be at risk after that approved claim, assuming no other eligible expenses or claims. Check past eligible expenses first, rather than buying things just to exhaust the balance. Keep diagnoses, member IDs and unredacted receipts out of chat; submit evidence only through the administrator's secure channel. AIBin provides instructions, not eligibility decisions, reimbursement or tax advice.",
@@ -122,6 +144,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/agents/recipe-adaptation",
         "Review ingredient substitutions and recipe constraints"
+      ],
+      [
+        "/agents/meal-prep-coach",
+        "Plan safe storage and meals from leftovers"
       ]
     ]
   },

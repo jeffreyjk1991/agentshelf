@@ -235,3 +235,10 @@ test('FSA year-end workflow distinguishes filing deadlines, plan carryover and u
  assert.ok(d.includes('Never ask for diagnoses'));assert.ok(read('dist/categories/money.html').includes(route));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
 });
+
+test('meal prep leftovers workflow provides sourced storage guardrails, example and dinner handoff',()=>{
+ const route='/agents/meal-prep-coach',html=read('dist'+route+'.html'),d=read('dist/downloads/meal-prep-coach-agent.txt');
+ for(const marker of ['How do I turn holiday leftovers into a safe meal prep plan?','40 F or below','one hour above 90 F','three to four days','Reheat to 165 F','December 26','December 27','freeze the remaining two promptly','do not restart the refrigerator clock','https://ask.fsis.usda.gov/article/How-do-I-handle-leftovers-safely','https://ask.fsis.usda.gov/article/How-do-I-reheat-leftovers-safely','href="/agents/holiday-dinner-timeline"','href="/tools/recipe-scaler"','Use in ChatGPT','Copy agent','href="/downloads/meal-prep-coach-agent.txt"'])assert.ok(html.includes(marker),marker);
+ assert.ok(d.includes('safe food-handling practices'));assert.ok(read('dist/agents/holiday-dinner-timeline.html').includes('href="'+route+'"'));assert.ok(read('dist/categories/home.html').includes(route));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
+});
