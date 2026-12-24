@@ -14,7 +14,7 @@ const groups=[['agents',json('catalog.json'),'Python starter'],['agents',json('p
 const home=read('dist/index.html'),sitemap=read('dist/sitemap.xml'),examples=json('everyday/examples.json');
 const all=groups.flatMap(([route,items,kind])=>items.map(a=>({route,kind,a})));
 test('complete catalog: each listing and each browser example occurs exactly once',()=>{
- assert.equal(all.length,255);assert.equal(new Set(all.map(x=>x.a.slug)).size,255);
+ assert.equal(all.length,256);assert.equal(new Set(all.map(x=>x.a.slug)).size,256);
  assert.equal(new Set(all.map(x=>editorialHandle(x.a.category))).size,22);assert.equal(examples.length,41);assert.equal(new Set(examples.map(x=>x.slug)).size,41);
 });
 for(const {route,kind,a} of all)test(kind+': '+a.slug,()=>{
@@ -279,5 +279,15 @@ test('travel eSIM troubleshooting preserves installed profiles and verifies prov
  for(const marker of ['Never request QR activation codes','never invent APN values','Do not delete an eSIM','provider outage','Do not promise connectivity'])assert.ok(d.includes(marker),marker);
  for(const marker of ['Why is my travel eSIM installed but not working?','https://support.apple.com/en-us/118227','https://support.google.com/pixelphone/answer/16115741','Use in ChatGPT','Copy agent','href="/downloads/'+slug+'-agent.txt"'])assert.ok(html.includes(marker),marker);
  assert.ok(read('dist/agents/airport-connection-guide.html').includes('href="'+route+'"'));assert.ok(read('dist/categories/travel.html').includes(route));
+ if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
+});
+
+
+test('hotel cancellation assistant separates verified fees from unconfirmed options and preserves privacy',()=>{
+ const slug='hotel-cancellation-assistant',route='/agents/'+slug,a=json('prompt-agents/catalog.json').find(x=>x.slug===slug),html=read('dist'+route+'.html'),d=read('dist/downloads/'+slug+'-agent.txt');
+ assert.ok(a.use_cases.includes('hotel cancellation after flight cancellation'));
+ for(const marker of ['Never request booking references','do not assume a flight cancellation makes a hotel refundable','$200 expected refund','Do not cancel, book'])assert.ok(d.includes(marker),marker);
+ for(const marker of ['Can I get a hotel refund if my flight is canceled?','https://secure.booking.com/faq.html?aid=330843','Use in ChatGPT','Copy agent','href="/downloads/'+slug+'-agent.txt"'])assert.ok(html.includes(marker),marker);
+ assert.ok(read('dist/agents/flight-disruption-help.html').includes('href="'+route+'"'));assert.ok(read('dist/categories/travel.html').includes(route));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
 });

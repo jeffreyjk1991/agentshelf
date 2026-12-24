@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/hotel-cancellation-assistant": {
+    "heading": "Can I get a hotel refund if my flight is canceled?",
+    "copy": "A canceled flight does not automatically cancel your separate lodging reservation or make it refundable. Read the confirmation for the property's deadline, local time zone, cancellation fee, no-show terms and booking channel. Booking.com explains that cancellation charges vary by the property's policy: https://secure.booking.com/faq.html?aid=330843. Contact the channel that manages your reservation before the deadline and ask whether late arrival, a date change, credit or a discretionary waiver is available. Fictional example: $300 prepaid minus a verified $100 cancellation charge means $200 expected refund. A proposed $50 date-change fee is not confirmed; check any rate difference and credit restrictions. A verified $300 no-show charge would leave $0. Save confirmation and disruption evidence privately, and check separate travel insurance terms if relevant. Never travel in unsafe conditions to avoid a fee. AIBin provides reusable instructions and a message draft, not booking changes or guaranteed refunds.",
+    "links": [
+      [
+        "/agents/flight-disruption-help",
+        "Compare flight rebooking choices"
+      ],
+      [
+        "/agents/travel-delay-claim-checklist",
+        "Organize travel delay evidence"
+      ],
+      [
+        "/tools/trip-budget",
+        "Recalculate trip costs"
+      ]
+    ]
+  },
   "/agents/travel-esim-troubleshooter": {
     "heading": "Why is my travel eSIM installed but not working?",
     "copy": "First separate installation from activation and mobile data. Connect to Wi-Fi and confirm the plan covers your destination, is valid and is ready to activate. Check the phone's carrier lock, active SIM and preferred mobile-data line. Fictional example: your travel eSIM is installed in Japan, Wi-Fi works, but cellular data still uses your home SIM. Select the travel line for data and review home-line roaming and automatic switching; enable roaming on the travel line only when its provider requires it. Apple explains international eSIM and dual-line setup at https://support.apple.com/en-us/118227; Google explains Pixel eSIM compatibility and travel use at https://support.google.com/pixelphone/answer/16115741. If settings look correct, check provider outage notices before attempting changes; an airplane-mode refresh or restart may help. Verify any APN and supported network with the provider, not a generic value. Do not delete the profile unless support confirms it can be restored. If unresolved, contact the provider from Wi-Fi with the model, destination, symptoms and steps tried; keep activation codes and device identifiers private. AIBin provides instructions, not live network diagnostics or eSIM purchases.",
@@ -1164,6 +1182,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/agents/travel-delay-claim-checklist",
         "Organize documented travel delay expenses"
+      ],
+      [
+        "/agents/hotel-cancellation-assistant",
+        "Review hotel cancellation and refund options"
       ],
       [
         "/agents/delayed-baggage-claim-checklist",
