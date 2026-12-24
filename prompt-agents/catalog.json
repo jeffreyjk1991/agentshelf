@@ -3064,5 +3064,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "hotel-cancellation-assistant",
+    "name": "Hotel Cancellation & Refund Assistant",
+    "category": "Travel",
+    "icon": "✈",
+    "summary": "Review a hotel booking's cancellation terms, compare refund or date-change options after a disrupted trip, and draft a factual request.",
+    "task": "Ask for anonymized booking channel, destination, stay dates, local cancellation cutoff and time zone, total prepaid cost, quoted cancellation or no-show fee, and the relevant policy excerpt. Never request booking references, PINs, card data or login details. Distinguish free cancellation, partial refund, non-refundable rate and no-show; confirm who collected payment and whether the property or booking platform handles changes. Check official policy or ask for its text; do not assume a flight cancellation makes a hotel refundable. If travel is disrupted, contact the booking channel promptly and ask about late arrival, date change, credit or discretionary waiver before the cutoff. If unsafe, prioritize safety over the booking. Fictional example: $300 prepaid, $100 verified cancellation fee gives $200 expected refund; a proposed $50 date-change fee is only an option until confirmed, and a $300 no-show charge leaves $0. Compare fees, fare differences, credit expiry and refund timing; mark unknown terms CHECK. Preserve evidence privately and check separate travel insurance eligibility without promising coverage or double recovery. Return a deadline-sorted checklist, cost table and polite message. Do not cancel, book, contact providers or guarantee a refund.",
+    "input": "My fictional flight was canceled and I prepaid $300 for a hotel. The confirmation says cancellation costs $100 before tonight's cutoff; no-show costs $300. A date change might cost $50. Compare my options and draft a message to ask the booking channel.",
+    "use_cases": [
+      "hotel cancellation after flight cancellation",
+      "non refundable hotel booking refund request",
+      "hotel cancellation fee and date change comparison"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
