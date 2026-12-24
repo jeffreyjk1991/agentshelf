@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/airport-pickup-planner": {
+    "heading": "When should I leave home to pick someone up at the airport?",
+    "copy": "Work backward from the estimated time a passenger will be ready at the pickup point, not the moment their plane touches down. Fictional example: gate arrival 6:00 PM, estimated 25–45 minutes for deplaning and baggage, a 30-minute drive and 10 minutes of traffic buffer. Passenger-ready estimate: 6:25–6:45 PM; suggested departure window: 5:45–6:05 PM. These are example assumptions, not actual airport processing times. International arrivals, delayed bags, mobility needs or terminal changes may require more time. Confirm flight status and airport pickup rules before leaving; wait only in a designated lot or legal parking area, then approach the curb after the passenger confirms their terminal and pickup door. JFK describes active curbside loading and its free waiting lots at https://www.jfkairport.com/transportation/pick-up-drop-off; SFO publishes different lot hours and a maximum wait at https://www.flysfo.com/passengers/ground-transportation/cell-phone-waiting-lot. Check the airport's current rules rather than applying these examples everywhere. AIBin supplies reusable instructions, not live flight or traffic monitoring.",
+    "links": [
+      [
+        "/tools/flight-tracker",
+        "Check the arriving flight status"
+      ],
+      [
+        "/agents/delayed-baggage-claim-checklist",
+        "Plan next steps for a delayed checked bag"
+      ],
+      [
+        "/agents/flight-disruption-help",
+        "Check cancellation and rebooking options"
+      ]
+    ]
+  },
   "/agents/power-outage-household-checklist": {
     "heading": "What should I check when the power goes out at home?",
     "copy": "Start with immediate safety and official utility updates, not a guessed restoration time. Record when the outage started, keep refrigerator and freezer doors closed, and make a check-in plan. If someone depends on powered medical equipment, needs urgent help, or a carbon monoxide alarm sounds, contact appropriate emergency services promptly. Do not touch downed wires or attempt electrical repairs. CDC guidance says portable generators must stay outdoors at least 20 feet from windows, doors and vents; never use a gas range for heat. See https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html. FoodSafety.gov explains that a closed refrigerator keeps food cold for about four hours; a full closed freezer about 48 hours and a half-full one about 24 hours. Fictional example: outage starts at 2 PM and it is now 7 PM. Five hours have elapsed; without independently maintained safe cooling, discard refrigerated meat, eggs and leftovers. Never taste food to check safety. Consult the item-specific chart at https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage. AIBin offers a reusable planning checklist, not live outage monitoring or an emergency service.",
@@ -52,6 +70,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/tools/flight-tracker",
         "Check the inbound flight status"
+      ],
+      [
+        "/agents/airport-pickup-planner",
+        "Coordinate a pickup at the final airport"
       ],
       [
         "/agents/flight-disruption-help",
