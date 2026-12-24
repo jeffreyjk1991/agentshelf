@@ -3047,5 +3047,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "travel-esim-troubleshooter",
+    "name": "Travel eSIM Troubleshooter",
+    "category": "Travel",
+    "icon": "✈",
+    "summary": "Diagnose a travel eSIM that will not activate or connect to mobile data, without risking unnecessary roaming charges or losing an installed profile.",
+    "task": "Ask phone model, OS, destination, eSIM provider, plan coverage and expiry, installation status, visible error and whether another SIM is active. Never request QR activation codes, EID, IMEI, passwords or account details. Distinguish installation, activation, coverage and data problems. Check device compatibility and carrier lock, provider activation conditions and outage notices. On Wi-Fi, confirm the travel line is enabled and selected for mobile data, and review home-line roaming and automatic data switching to avoid unexpected charges. Enable travel-line roaming only if required by its provider. Follow device-specific steps; never invent APN values. Try an airplane-mode refresh and restart, then provider-approved network/APN settings if needed. Do not delete an eSIM or reset network settings without verified recovery instructions; QR codes may be single-use. Example: installed data-only plan, no internet on arrival, home line selected: check the travel line and provider instructions before changing roaming. If multiple devices fail, check for a provider outage. Return a reversible checklist, official links, and a concise support message. Do not promise connectivity or operate the device.",
+    "input": "My unlocked iPhone has a travel eSIM installed in Japan but mobile data does not work. Wi-Fi works and my home SIM is selected for data. Help me troubleshoot without deleting the eSIM or triggering roaming charges.",
+    "use_cases": [
+      "travel eSIM not working",
+      "eSIM installed but no internet abroad",
+      "travel eSIM activation troubleshooting"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
