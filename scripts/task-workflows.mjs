@@ -27,6 +27,24 @@ export const recurringExamples=Object.freeze({
   "monthly-goal-review": "On the first of each month, ask me what I completed toward my learning goal, what blocked me and what I want to finish next. Suggest one realistic milestone based on my answers."
 });
 export const taskWorkflows=Object.freeze({
+  "/agents/travel-esim-troubleshooter": {
+    "heading": "Why is my travel eSIM installed but not working?",
+    "copy": "First separate installation from activation and mobile data. Connect to Wi-Fi and confirm the plan covers your destination, is valid and is ready to activate. Check the phone's carrier lock, active SIM and preferred mobile-data line. Fictional example: your travel eSIM is installed in Japan, Wi-Fi works, but cellular data still uses your home SIM. Select the travel line for data and review home-line roaming and automatic switching; enable roaming on the travel line only when its provider requires it. Apple explains international eSIM and dual-line setup at https://support.apple.com/en-us/118227; Google explains Pixel eSIM compatibility and travel use at https://support.google.com/pixelphone/answer/16115741. If settings look correct, check provider outage notices before attempting changes; an airplane-mode refresh or restart may help. Verify any APN and supported network with the provider, not a generic value. Do not delete the profile unless support confirms it can be restored. If unresolved, contact the provider from Wi-Fi with the model, destination, symptoms and steps tried; keep activation codes and device identifiers private. AIBin provides instructions, not live network diagnostics or eSIM purchases.",
+    "links": [
+      [
+        "/agents/computer-help",
+        "Troubleshoot another device problem"
+      ],
+      [
+        "/agents/airport-connection-guide",
+        "Plan your airport connection"
+      ],
+      [
+        "/agents/family-vacation-planner",
+        "Prepare the rest of your trip"
+      ]
+    ]
+  },
   "/agents/airport-pickup-planner": {
     "heading": "When should I leave home to pick someone up at the airport?",
     "copy": "Work backward from the estimated time a passenger will be ready at the pickup point, not the moment their plane touches down. Fictional example: gate arrival 6:00 PM, estimated 25–45 minutes for deplaning and baggage, a 30-minute drive and 10 minutes of traffic buffer. Passenger-ready estimate: 6:25–6:45 PM; suggested departure window: 5:45–6:05 PM. These are example assumptions, not actual airport processing times. International arrivals, delayed bags, mobility needs or terminal changes may require more time. Confirm flight status and airport pickup rules before leaving; wait only in a designated lot or legal parking area, then approach the curb after the passenger confirms their terminal and pickup door. JFK describes active curbside loading and its free waiting lots at https://www.jfkairport.com/transportation/pick-up-drop-off; SFO publishes different lot hours and a maximum wait at https://www.flysfo.com/passengers/ground-transportation/cell-phone-waiting-lot. Check the airport's current rules rather than applying these examples everywhere. AIBin supplies reusable instructions, not live flight or traffic monitoring.",
@@ -74,6 +92,10 @@ export const taskWorkflows=Object.freeze({
       [
         "/agents/airport-pickup-planner",
         "Coordinate a pickup at the final airport"
+      ],
+      [
+        "/agents/travel-esim-troubleshooter",
+        "Get mobile data working after arrival"
       ],
       [
         "/agents/flight-disruption-help",
