@@ -3030,5 +3030,22 @@
     "chat": "chatgpt",
     "kind": "prompt",
     "evidence": []
+  },
+  {
+    "slug": "airport-pickup-planner",
+    "name": "Airport Pickup Planner",
+    "category": "Travel",
+    "icon": "✈",
+    "summary": "Plan when to leave for an airport pickup, where to wait, and how to coordinate curbside meeting with an arriving passenger.",
+    "task": "Ask airport, flight number or estimated gate arrival (local date and time zone), domestic or international arrival, checked bags, mobility needs, estimated drive time and traffic buffer. Never request private booking codes, passport details or exact home addresses. Check the operating airline and official airport arrivals, terminal pickup and parking pages if browsing; otherwise mark details CHECK. Distinguish landing from gate arrival and passenger-ready time; do not invent baggage or customs durations. Estimate passenger-ready time from user-provided ranges; subtract drive time and buffer to suggest a departure window. Use a designated waiting lot if allowed; check hours, capacity, maximum stay and vehicle rules. Do not wait on a roadway or at an active pickup curb. Use passenger confirmation with bags in hand and a verified terminal/door before approaching; park in a legal garage for an inside greeting. Example: gate arrival 6:00 PM, passenger-ready estimate 25-45 minutes later, 30-minute drive and 10-minute traffic buffer: leave around 5:45-6:05 PM, then adjust to flight status and actual passenger message. Return a timeline, verified links, waiting plan and a short message to coordinate pickup. Never promise live monitoring, parking availability or exact arrival times.",
+    "input": "A family member's domestic flight is due at the gate at 6 PM, with checked bags. Estimate 25-45 minutes until they are ready, a 30-minute drive and a 10-minute traffic buffer. When should I leave, and where should I wait?",
+    "use_cases": [
+      "when to leave for airport pickup",
+      "airport passenger pickup planner",
+      "airport cell phone waiting lot"
+    ],
+    "chat": "chatgpt",
+    "kind": "prompt",
+    "evidence": []
   }
 ]
