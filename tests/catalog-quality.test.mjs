@@ -291,3 +291,10 @@ test('hotel cancellation assistant separates verified fees from unconfirmed opti
  assert.ok(read('dist/agents/flight-disruption-help.html').includes('href="'+route+'"'));assert.ok(read('dist/categories/travel.html').includes(route));
  if(process.env.VERCEL_ENV==='production'){assert.ok(html.includes('rel="canonical" href="https://www.aibin.me'+route+'"'));assert.ok(html.includes('content="index,follow"'));assert.ok(sitemap.includes(route+'</loc>'));}else if(process.env.VERCEL_ENV==='preview'){assert.ok(html.includes('content="noindex,follow"'));assert.ok(!sitemap.includes(route+'</loc>'));}
 });
+
+
+test('holiday gift recipient instructions distinguish store credit and protect order identifiers',()=>{
+ const route='/agents/holiday-return-planner',html=read('dist'+route+'.html'),download=read('dist/downloads/holiday-return-planner-agent.txt');
+ for(const marker of ['https://www.aboutamazon.com/news/retail/amazon-gift-return','Amazon.com gift card credit','request a digital gift receipt','rather than $40 back to your card','mark the outcome CHECK'])assert.ok(html.includes(marker),marker);
+ for(const marker of ['Distinguish purchaser and gift recipient','mark refund method CHECK','never in the AI chat'])assert.ok(download.includes(marker),marker);
+});
